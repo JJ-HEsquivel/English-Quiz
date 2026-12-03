@@ -50,7 +50,7 @@
       docsTitle: "Documents", docsSub: "Read the unit text in English, in Spanish, or switch page by page.",
       docEn: "English document", docEnDesc: "The original document, complete.",
       docEs: "Spanish document", docEsDesc: "The complete translation into Spanish.",
-      reader: "Interactive reader", readerDesc: "Same format as the PDF, in English. Highlight the text, send it to your notes and translate only the page you are reading.",
+      reader: "Interactive reader", readerDesc: "Same format as the PDF. Highlight the text, send it to your notes and translate only the page you are reading.",
       pages: "pages", download: "Download PDF", pageOf: function (a, b) { return "Page " + a + " of " + b; },
       toEs: "Translate this page to Spanish", toEn: "Back to English", toEsShort: "Translate", toEnShort: "English",
       showingEn: "English", showingEs: "Spanish (this page only)",
@@ -65,10 +65,9 @@
       added: function (n) { return "Added to Note " + n; }, removeHl: "Remove highlight", hlRemoved: "Highlight removed",
       clearPageHl: "Remove highlights on this page", confirmPageHl: "Remove all the highlights on this page?",
       hlTitle: "My highlights", hlCount: function (n) { return n + " highlight" + (n === 1 ? "" : "s"); },
-      hlNone: "No highlights yet. Select English text in the reader to highlight it.",
-      selHint: "Select English text to highlight it, copy it or send it to your notes.",
+      hlNone: "No highlights yet. Select text in the reader to highlight it.",
+      selHint: "Select text to highlight it, copy it or send it to your notes.",
       selHintEs: "Select text to copy it or send it to your notes.",
-      esCopyHint: "This Spanish page is only an image. To copy text in Spanish, open the Spanish document.",
       goPage: "Go to page",
       exam: "Practice exam", examKicker: function (n) { return "Like the real exam · " + n + " questions"; },
       examDesc: "Same format and difficulty as the real exam: matching, word boxes, multiple choice and reading.",
@@ -122,7 +121,7 @@
       docsTitle: "Documentos", docsSub: "Lee el texto de la unidad en inglés, en español, o cambia página por página.",
       docEn: "Documento en inglés", docEnDesc: "El documento original, completo.",
       docEs: "Documento en español", docEsDesc: "La traducción completa al español.",
-      reader: "Lector dinámico", readerDesc: "Mismo formato que el PDF, en inglés. Subraya el texto, envíalo a tus apuntes y traduce solo la página que estás leyendo.",
+      reader: "Lector dinámico", readerDesc: "Mismo formato que el PDF. Subraya el texto, envíalo a tus apuntes y traduce solo la página que estás leyendo.",
       pages: "páginas", download: "Descargar PDF", pageOf: function (a, b) { return "Página " + a + " de " + b; },
       toEs: "Cambiar esta página al español", toEn: "Volver al inglés", toEsShort: "Traducir", toEnShort: "Inglés",
       showingEn: "Inglés", showingEs: "Español (solo esta página)",
@@ -137,10 +136,9 @@
       added: function (n) { return "Añadido al Apunte " + n; }, removeHl: "Quitar subrayado", hlRemoved: "Subrayado quitado",
       clearPageHl: "Quitar subrayados de esta página", confirmPageHl: "¿Quitar todos los subrayados de esta página?",
       hlTitle: "Mis subrayados", hlCount: function (n) { return n + " subrayado" + (n === 1 ? "" : "s"); },
-      hlNone: "Todavía no tienes subrayados. Selecciona texto en inglés en el lector para subrayarlo.",
-      selHint: "Selecciona texto en inglés para subrayarlo, copiarlo o enviarlo a tus apuntes.",
+      hlNone: "Todavía no tienes subrayados. Selecciona texto en el lector para subrayarlo.",
+      selHint: "Selecciona texto para subrayarlo, copiarlo o enviarlo a tus apuntes.",
       selHintEs: "Selecciona texto para copiarlo o enviarlo a tus apuntes.",
-      esCopyHint: "Esta página en español es solo imagen. Para copiar texto en español, abre el Documento en español.",
       goPage: "Ir a la página",
       exam: "Examen de práctica", examKicker: function (n) { return "Como el examen real · " + n + " preguntas"; },
       examDesc: "Mismo formato y dificultad que el examen real: relacionar, cuadros de palabras, opción múltiple y lectura.",
@@ -242,9 +240,11 @@
     var cur = getNote(u, k);
     setNote(u, k, cur ? cur.replace(/\s+$/, "") + "\n\n" + text : text);
   }
-  function hlOf(u, p) { return notesDb.hl[u + "-" + p] || []; }
-  function setHl(u, p, list) {
-    if (list.length) notesDb.hl[u + "-" + p] = list; else delete notesDb.hl[u + "-" + p];
+  function hlKey(u, p, l) { return u + "-" + p + (l === "es" ? "-es" : ""); }
+  function hlOf(u, p, l) { return notesDb.hl[hlKey(u, p, l)] || []; }
+  function setHl(u, p, l, list) {
+    var key = hlKey(u, p, l);
+    if (list.length) notesDb.hl[key] = list; else delete notesDb.hl[key];
     saveNotes();
   }
   function hlCountUnit(u) {
@@ -525,14 +525,16 @@
     function fillHl() {
       var rows = [];
       for (var p = 1; p <= (d ? d.reader : 0); p++) {
-        hlOf(u, p).forEach(function (hl) {
-          var pp = p;
+        ["en", "es"].forEach(function (l) { addPageRows(p, l); });
+      }
+      function addPageRows(pp, l) {
+        hlOf(u, pp, l).forEach(function (hl) {
           rows.push(h("div", { class: "hl-row hl--" + hl.c },
             h("div", { class: "hl-row__txt" },
-              h("small", null, h("a", { href: "#/" + u + "/read/" + pp, text: T("goPage") + " " + pp })),
+              h("small", null, h("a", { href: "#/" + u + "/read/" + pp + "/" + l, text: T("goPage") + " " + pp + " · " + l.toUpperCase() })),
               h("span", { text: hl.t })),
             h("button", { class: "iconbtn", type: "button", "aria-label": T("removeHl"), title: T("removeHl"), html: ICONS.x,
-              onclick: function () { removeHl(u, pp, hl.id); fillHl(); } })));
+              onclick: function () { removeHl(u, pp, l, hl.id); fillHl(); } })));
         });
       }
       hlBox.replaceChildren.apply(hlBox, rows.length ? rows : [h("p", { class: "muted", text: T("hlNone") })]);
@@ -638,7 +640,10 @@
   /* ---------- Text layer over the page images (select, copy, highlight) ---------- */
   var TEXT = window.QUIZ_TEXT || {};
   var HL_COLORS = ["y", "g", "b", "p"];
-  function pageData(u, l) { return TEXT[u] && TEXT[u][l]; }
+  function pageData(u, l) {
+    if (l === "es") return window.QUIZ_READER_ES && window.QUIZ_READER_ES[u];
+    return TEXT[u] && TEXT[u][l === "full-es" ? "es" : l];
+  }
   function pageImg(u, l, attrs) {
     var d = pageData(u, l);
     attrs.width = "1000"; attrs.height = String(Math.round(1000 * (d ? d.r : 1.294)));
@@ -647,12 +652,11 @@
   }
 
   // Page image with transparent, selectable text on top (same position as the words in the image).
-  // canHl: only the English pages can be highlighted.
   function textPage(u, l, p, img, canHl) {
     var data = pageData(u, l), items = data && data.p[p - 1];
     var wrap = h("div", { class: "pg" }, img);
     if (!items || !items.length) return wrap;
-    var layer = h("div", { class: "tl" + (canHl ? " tl--hl" : ""), lang: l });
+    var layer = h("div", { class: "tl" + (canHl ? " tl--hl" : ""), lang: l === "full-es" ? "es" : l });
     layer._tl = { u: u, l: l, p: p, items: items, r: data.r, canHl: canHl };
     var r = data.r;
     items.forEach(function (it, i) {
@@ -693,7 +697,7 @@
   window.addEventListener("resize", function () { clearTimeout(fitT); fitT = setTimeout(fitLayers, 150); });
 
   function paintHl(layer) {
-    var tl = layer._tl, list = hlOf(tl.u, tl.p);
+    var tl = layer._tl, list = hlOf(tl.u, tl.p, tl.l);
     Array.prototype.forEach.call(layer.children, function (sp) {
       var i = +sp.dataset.i, s = tl.items[i][4], cuts = [];
       list.forEach(function (hl) {
@@ -773,7 +777,7 @@
     return { layer: layer, s: a, e: b, text: text, rect: r.getBoundingClientRect() };
   }
 
-  /* Floating bar shown over selected text: highlight (English only), copy, send to a note */
+  /* Floating bar shown over selected text: highlight, copy, send to a note */
   var selBar = null, selCur = null;
   function hideSelBar() { if (selBar) selBar.hidden = true; selCur = null; }
   function showSelBar(info, hl) {
@@ -787,7 +791,7 @@
     function btn(label, fn, cls) { return h("button", { type: "button", class: "selbar__btn" + (cls ? " " + cls : ""), onclick: fn }, label); }
     if (hl) {
       kids.push(btn(T("removeHl"), function () {
-        removeHl(tl.u, tl.p, hl.id); paintHl(info.layer); hideSelBar(); toast(T("hlRemoved"));
+        removeHl(tl.u, tl.p, tl.l, hl.id); paintHl(info.layer); hideSelBar(); toast(T("hlRemoved"));
       }, "selbar__rm"));
     } else if (tl.canHl) {
       kids.push(h("span", { class: "selbar__lbl", title: T("highlight") }, h("span", { class: "btn-ico", html: ICONS.mark }), T("highlight")));
@@ -818,7 +822,7 @@
     var tl = info.layer._tl;
     // the new highlight goes on top: the parts of older highlights outside it are kept
     var list = [];
-    hlOf(tl.u, tl.p).forEach(function (x) {
+    hlOf(tl.u, tl.p, tl.l).forEach(function (x) {
       if (cmpPos(x.e, info.s) <= 0 || cmpPos(x.s, info.e) >= 0) { list.push(x); return; }
       if (cmpPos(x.s, info.s) < 0) keepPart(x, x.s, info.s, "a");
       if (cmpPos(x.e, info.e) > 0) keepPart(x, info.e, x.e, "b");
@@ -829,19 +833,19 @@
     }
     list.push({ id: Date.now().toString(36) + Math.random().toString(36).slice(2, 6), s: info.s, e: info.e, c: c, t: info.text });
     list.sort(function (x, y) { return cmpPos(x.s, y.s); });
-    setHl(tl.u, tl.p, list);
+    setHl(tl.u, tl.p, tl.l, list);
     paintHl(info.layer);
     window.getSelection().removeAllRanges();
     hideSelBar();
     refreshPageHlBtn();
   }
-  function removeHl(u, p, id) {
-    setHl(u, p, hlOf(u, p).filter(function (x) { return x.id !== id; }));
+  function removeHl(u, p, l, id) {
+    setHl(u, p, l, hlOf(u, p, l).filter(function (x) { return x.id !== id; }));
     refreshPageHlBtn();
   }
   function refreshPageHlBtn() {
     var b = app.querySelector(".clear-hl");
-    if (b) b.hidden = !hlOf(b.dataset.u, +b.dataset.p).length;
+    if (b) b.hidden = !hlOf(b.dataset.u, +b.dataset.p, b.dataset.lang).length;
   }
   function sendToNote(u, k, text) {
     flushEditors();
@@ -876,7 +880,7 @@
     var m = e.target.closest && e.target.closest(".tl mark.hl"), sel = window.getSelection();
     if (m && sel && sel.isCollapsed) {
       var layer = m.closest(".tl"), tl = layer._tl;
-      var hl = hlOf(tl.u, tl.p).filter(function (x) { return x.id === m.dataset.id; })[0];
+      var hl = hlOf(tl.u, tl.p, tl.l).filter(function (x) { return x.id === m.dataset.id; })[0];
       if (hl) { showSelBar({ layer: layer, s: hl.s, e: hl.e, text: hl.t, rect: m.getBoundingClientRect(), hl: true }, hl); return; }
     }
     if (selCur && selCur.hl) hideSelBar();
@@ -902,10 +906,10 @@
     var folder = isEs ? "full-es" : "en";
     var pages = [];
     for (var i = 1; i <= n; i++) {
-      var img = pageImg(u, isEs ? "es" : "en", { src: "docs/" + u + "/" + folder + "/p" + pad(i) + ".jpg", loading: i <= 2 ? "eager" : "lazy", decoding: "async",
+      var img = pageImg(u, isEs ? "full-es" : "en", { src: "docs/" + u + "/" + folder + "/p" + pad(i) + ".jpg", loading: i <= 2 ? "eager" : "lazy", decoding: "async",
         alt: (isEs ? T("docEs") : T("docEn")) + " — " + T("pageOf")(i, n) });
       pages.push(h("figure", { class: "page" },
-        textPage(u, isEs ? "es" : "en", i, img, !isEs),
+        textPage(u, isEs ? "full-es" : "en", i, img, !isEs),
         h("figcaption", { text: T("pageOf")(i, n) })));
     }
     app.replaceChildren(
@@ -924,15 +928,17 @@
   }
 
   var readerLang = {}; // "u1-3" -> "es" (per page, only for this session)
-  function viewReader(u, p) {
+  function viewReader(u, p, requestedLang) {
     var d = DOCS[u], unit = DATA[u];
     var n = d.reader;
     if (p < 1 || p > n) { location.hash = "#/" + u + "/read/1"; return; }
     var keyP = u + "-" + p;
+    if (requestedLang === "en" || requestedLang === "es") readerLang[keyP] = requestedLang;
     var showEs = readerLang[keyP] === "es";
+    var pageLang = showEs ? "es" : "en";
     function src(l, i) { return "docs/" + u + "/" + l + "/p" + pad(i) + ".jpg"; }
 
-    var img = pageImg(u, "en", { class: "reader__img", src: src(showEs ? "es" : "en", p), alt: T("pageOf")(p, n) + " — " + (showEs ? T("showingEs") : T("showingEn")),
+    var img = pageImg(u, pageLang, { class: "reader__img", src: src(pageLang, p), alt: T("pageOf")(p, n) + " — " + (showEs ? T("showingEs") : T("showingEn")),
       decoding: "async" });
     // preload the other language of this page and the next page, so switching is instant
     [src(showEs ? "en" : "es", p), p < n ? src("en", p + 1) : null].forEach(function (s) { if (s) { var im = new Image(); im.src = s; } });
@@ -947,25 +953,23 @@
     var strip = h("nav", { class: "nav-strip", "aria-label": T("pages") },
       Array.apply(null, Array(n)).map(function (_, i) {
         var cls = "dot" + (i + 1 === p ? " is-current" : "") + (readerLang[u + "-" + (i + 1)] === "es" ? " is-es" : "") +
-          (hlOf(u, i + 1).length ? " has-hl" : "");
+          (hlOf(u, i + 1, readerLang[u + "-" + (i + 1)]).length ? " has-hl" : "");
         return h("a", { class: cls, href: "#/" + u + "/read/" + (i + 1), text: String(i + 1), style: "display:grid;place-items:center;text-decoration:none" });
       }));
 
-    // English: selectable text (highlight / copy / notes). Spanish: image only.
     var stage = h("div", { class: "reader__stage" + (showEs ? " is-es" : "") },
       h("span", { class: "reader__flag", text: showEs ? "ES · " + T("showingEs") : "EN · " + T("showingEn") }),
-      showEs ? img : textPage(u, "en", p, img, true));
+      textPage(u, pageLang, p, img, true));
 
     var nav = h("div", { class: "q-actions reader__nav" },
       h("button", { class: "btn", type: "button", disabled: p === 1, onclick: function () { go(p - 1); } }, T("prev")),
       h("span", { class: "reader__count", text: T("pageOf")(p, n) }),
       h("button", { class: "btn", type: "button", disabled: p === n, onclick: function () { go(p + 1); } }, T("next")));
 
-    var hint = showEs
-      ? h("p", { class: "sel-hint" }, T("esCopyHint") + " ", h("a", { href: "#/" + u + "/doc/es", text: T("docEs") + " →" }))
-      : h("p", { class: "sel-hint" }, T("selHint") + " ",
-          h("button", { class: "linkbtn clear-hl", type: "button", "data-u": u, "data-p": String(p), hidden: !hlOf(u, p).length,
-            onclick: function () { if (confirm(T("confirmPageHl"))) { setHl(u, p, []); render(true); } } }, T("clearPageHl")));
+    var hint = h("p", { class: "sel-hint" }, T("selHint") + " ",
+      h("button", { class: "linkbtn clear-hl", type: "button", "data-u": u, "data-p": String(p), "data-lang": pageLang,
+        hidden: !hlOf(u, p, pageLang).length,
+        onclick: function () { if (confirm(T("confirmPageHl"))) { setHl(u, p, pageLang, []); render(true); } } }, T("clearPageHl")));
 
     app.replaceChildren(
       topbar({ back: "#/" + u, kicker: T("unit") + " " + unit.number + " · " + T("reader"), title: T("pageOf")(p, n), home: true, right: toggle }),
@@ -984,7 +988,8 @@
     if (cur && cur.scrollIntoView) cur.scrollIntoView({ block: "nearest", inline: "center" });
 
     function flip() {
-      if (showEs) delete readerLang[keyP]; else readerLang[keyP] = "es";
+      readerLang[keyP] = showEs ? "en" : "es";
+      if (requestedLang) history.replaceState(null, "", "#/" + u + "/read/" + p);
       render(true);
     }
     function go(i) { location.hash = "#/" + u + "/read/" + i; }
@@ -1505,7 +1510,7 @@
 
     if (!u || !DATA[u]) viewHome();
     else if (key === "doc" && DOCS[u]) viewDoc(u, n === "es" ? "es" : "en");
-    else if (key === "read" && DOCS[u]) viewReader(u, parseInt(n, 10) || 1);
+    else if (key === "read" && DOCS[u]) viewReader(u, parseInt(n, 10) || 1, parts[3]);
     else if (key === "notes") viewNotes(u, parseInt(n, 10) || 1);
     else if (key === "exam" && EXAMS[u]) viewExam(u);
     else if (!key || !LEVELS.some(function (L) { return L.key === key; })) viewUnit(u);

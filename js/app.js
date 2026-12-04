@@ -50,6 +50,8 @@
       docsTitle: "Documents", docsSub: "Read the unit text in English, in Spanish, or switch page by page.",
       docEn: "English document", docEnDesc: "The original document, complete.",
       docEs: "Spanish document", docEsDesc: "The complete translation into Spanish.",
+      syncReader: "Bilingual highlighting", syncDesc: "Highlight text in either language to also mark the corresponding passage in the translation.",
+      syncClear: "Remove this page’s linked highlights in both languages?", syncNoMatch: "No corresponding passage was found in the translation.",
       reader: "Interactive reader", readerDesc: "Same format as the PDF. Highlight the text, send it to your notes and translate only the page you are reading.",
       pages: "pages", download: "Download PDF", pageOf: function (a, b) { return "Page " + a + " of " + b; },
       toEs: "Translate this page to Spanish", toEn: "Back to English", toEsShort: "Translate", toEnShort: "English",
@@ -121,6 +123,8 @@
       docsTitle: "Documentos", docsSub: "Lee el texto de la unidad en inglés, en español, o cambia página por página.",
       docEn: "Documento en inglés", docEnDesc: "El documento original, completo.",
       docEs: "Documento en español", docEsDesc: "La traducción completa al español.",
+      syncReader: "Subrayado bilingüe", syncDesc: "Subraya el texto en cualquiera de los dos idiomas y marca también el pasaje correspondiente en la traducción.",
+      syncClear: "¿Quitar los subrayados vinculados de esta página en ambos idiomas?", syncNoMatch: "No se encontró el pasaje correspondiente en la traducción.",
       reader: "Lector dinámico", readerDesc: "Mismo formato que el PDF. Subraya el texto, envíalo a tus apuntes y traduce solo la página que estás leyendo.",
       pages: "páginas", download: "Descargar PDF", pageOf: function (a, b) { return "Página " + a + " de " + b; },
       toEs: "Cambiar esta página al español", toEn: "Volver al inglés", toEsShort: "Traducir", toEnShort: "Inglés",
@@ -525,17 +529,19 @@
     function fillHl() {
       var rows = [];
       for (var p = 1; p <= (d ? d.reader : 0); p++) {
-        ["en", "es"].forEach(function (l) { addPageRows(p, l); });
+        ["en", "es"].forEach(function (l) {
+          hlOf(u, p, l).forEach(function (hl) { addRow(p, l, hl, false); });
+        });
       }
-      function addPageRows(pp, l) {
-        hlOf(u, pp, l).forEach(function (hl) {
-          rows.push(h("div", { class: "hl-row hl--" + hl.c },
+      syncedOf(u).forEach(function (hl) { addRow(hl.p, hl.l, hl, true); });
+      function addRow(pp, l, hl, sync) {
+        rows.push(h("div", { class: "hl-row hl--" + hl.c },
             h("div", { class: "hl-row__txt" },
-              h("small", null, h("a", { href: "#/" + u + "/read/" + pp + "/" + l, text: T("goPage") + " " + pp + " · " + l.toUpperCase() })),
+              h("small", null, h("a", { href: "#/" + u + (sync ? "/sync/" : "/read/") + pp + "/" + l,
+                text: T("goPage") + " " + pp + " · " + (sync ? T("syncReader") : l.toUpperCase()) })),
               h("span", { text: hl.t })),
             h("button", { class: "iconbtn", type: "button", "aria-label": T("removeHl"), title: T("removeHl"), html: ICONS.x,
-              onclick: function () { removeHl(u, pp, l, hl.id); fillHl(); } })));
-        });
+              onclick: function () { removeHl(u, pp, l, hl.id, sync); fillHl(); } })));
       }
       hlBox.replaceChildren.apply(hlBox, rows.length ? rows : [h("p", { class: "muted", text: T("hlNone") })]);
     }
@@ -633,6 +639,7 @@
       h("p", { class: "muted", style: "margin:4px 0 0", text: T("docsSub") }),
       h("div", { class: "levels" },
         card("#/" + u + "/read/1", "EN ⇄ ES", T("reader"), T("readerDesc"), ICONS.swap),
+        card("#/" + u + "/sync/1", "EN ⇄ ES", T("syncReader"), T("syncDesc"), ICONS.mark),
         card("#/" + u + "/doc/en", "EN · " + d.reader + " " + T("pages"), T("docEn"), T("docEnDesc"), ICONS.book),
         card("#/" + u + "/doc/es", "ES · " + d.fullEs + " " + T("pages"), T("docEs"), T("docEsDesc"), ICONS.book)));
   }
@@ -652,12 +659,12 @@
   }
 
   // Page image with transparent, selectable text on top (same position as the words in the image).
-  function textPage(u, l, p, img, canHl) {
+  function textPage(u, l, p, img, canHl, sync) {
     var data = pageData(u, l), items = data && data.p[p - 1];
     var wrap = h("div", { class: "pg" }, img);
     if (!items || !items.length) return wrap;
     var layer = h("div", { class: "tl" + (canHl ? " tl--hl" : ""), lang: l === "full-es" ? "es" : l });
-    layer._tl = { u: u, l: l, p: p, items: items, r: data.r, canHl: canHl };
+    layer._tl = { u: u, l: l, p: p, items: items, r: data.r, canHl: canHl, sync: sync };
     var r = data.r;
     items.forEach(function (it, i) {
       layer.appendChild(h("span", { "data-i": String(i),
@@ -696,14 +703,55 @@
   var fitT = null;
   window.addEventListener("resize", function () { clearTimeout(fitT); fitT = setTimeout(fitLayers, 150); });
 
+  function syncedOf(u) { return notesDb.hl[u + "-sync"] || []; }
+  function saveSynced(u, list) {
+    if (list.length) notesDb.hl[u + "-sync"] = list; else delete notesDb.hl[u + "-sync"];
+    saveNotes();
+  }
+  function readerHighlights(u, p, l, sync) {
+    if (!sync) return hlOf(u, p, l);
+    var list = [];
+    syncedOf(u).forEach(function (hl) {
+      if (hl.l === l) {
+        if (hl.p === p) list.push(hl);
+        return;
+      }
+      hl.matches.forEach(function (match) {
+        if (match[0] !== p) return;
+        match[1].forEach(function (r) {
+          list.push({ id: hl.id, c: hl.c, s: r.slice(0, 2), e: r.slice(2) });
+        });
+      });
+    });
+    return list;
+  }
+  function translatedRanges(tl, start, end) {
+    var links = (window.QUIZ_READER_LINKS || {})[tl.u] || [];
+    var from = tl.l === "en" ? 0 : 2, to = 2 - from;
+    return links.filter(function (link) {
+      return link[from] === tl.p && link[from + 1].some(function (r) {
+        return cmpPos(start, r.slice(2)) < 0 && cmpPos(r.slice(0, 2), end) < 0;
+      });
+    }).map(function (link) { return [link[to], link[to + 1]]; });
+  }
   function paintHl(layer) {
-    var tl = layer._tl, list = hlOf(tl.u, tl.p, tl.l);
+    var tl = layer._tl, list = readerHighlights(tl.u, tl.p, tl.l, tl.sync);
     Array.prototype.forEach.call(layer.children, function (sp) {
       var i = +sp.dataset.i, s = tl.items[i][4], cuts = [];
       list.forEach(function (hl) {
         if (i < hl.s[0] || i > hl.e[0]) return;
         var a = i === hl.s[0] ? hl.s[1] : 0, b = i === hl.e[0] ? hl.e[1] : s.length;
-        if (b > a) cuts.push([a, b, hl]);
+        if (b <= a) return;
+        if (tl.sync) {
+          // Later marks take precedence wherever their ranges overlap.
+          var visible = [];
+          cuts.forEach(function (cut) {
+            if (cut[0] < a) visible.push([cut[0], Math.min(cut[1], a), cut[2]]);
+            if (cut[1] > b) visible.push([Math.max(cut[0], b), cut[1], cut[2]]);
+          });
+          cuts = visible;
+        }
+        cuts.push([a, b, hl]);
       });
       if (!cuts.length) { if (sp.children.length) sp.textContent = s; return; }
       cuts.sort(function (x, y) { return x[0] - y[0]; });
@@ -791,7 +839,7 @@
     function btn(label, fn, cls) { return h("button", { type: "button", class: "selbar__btn" + (cls ? " " + cls : ""), onclick: fn }, label); }
     if (hl) {
       kids.push(btn(T("removeHl"), function () {
-        removeHl(tl.u, tl.p, tl.l, hl.id); paintHl(info.layer); hideSelBar(); toast(T("hlRemoved"));
+        removeHl(tl.u, tl.p, tl.l, hl.id, tl.sync); paintHl(info.layer); hideSelBar(); toast(T("hlRemoved"));
       }, "selbar__rm"));
     } else if (tl.canHl) {
       kids.push(h("span", { class: "selbar__lbl", title: T("highlight") }, h("span", { class: "btn-ico", html: ICONS.mark }), T("highlight")));
@@ -820,32 +868,46 @@
   }
   function addHl(info, c) {
     var tl = info.layer._tl;
-    // the new highlight goes on top: the parts of older highlights outside it are kept
-    var list = [];
-    hlOf(tl.u, tl.p, tl.l).forEach(function (x) {
-      if (cmpPos(x.e, info.s) <= 0 || cmpPos(x.s, info.e) >= 0) { list.push(x); return; }
-      if (cmpPos(x.s, info.s) < 0) keepPart(x, x.s, info.s, "a");
-      if (cmpPos(x.e, info.e) > 0) keepPart(x, info.e, x.e, "b");
-    });
-    function keepPart(x, a, b, tag) {
-      var t = textBetween(tl, a, b).trim();
-      if (t) list.push({ id: x.id + tag, s: a, e: b, c: x.c, t: t });
+    var mark = { id: Date.now().toString(36) + Math.random().toString(36).slice(2, 6), s: info.s, e: info.e, c: c, t: info.text };
+    if (tl.sync) {
+      mark.p = tl.p;
+      mark.l = tl.l;
+      mark.matches = translatedRanges(tl, info.s, info.e);
+      saveSynced(tl.u, syncedOf(tl.u).concat(mark));
+      if (!mark.matches.length) toast(T("syncNoMatch"));
+    } else {
+      addIndependentHl(tl, mark);
     }
-    list.push({ id: Date.now().toString(36) + Math.random().toString(36).slice(2, 6), s: info.s, e: info.e, c: c, t: info.text });
-    list.sort(function (x, y) { return cmpPos(x.s, y.s); });
-    setHl(tl.u, tl.p, tl.l, list);
     paintHl(info.layer);
     window.getSelection().removeAllRanges();
     hideSelBar();
     refreshPageHlBtn();
   }
-  function removeHl(u, p, l, id) {
-    setHl(u, p, l, hlOf(u, p, l).filter(function (x) { return x.id !== id; }));
+  function addIndependentHl(tl, mark) {
+    // the new highlight goes on top: the parts of older highlights outside it are kept
+    var list = [];
+    hlOf(tl.u, tl.p, tl.l).forEach(function (x) {
+      if (cmpPos(x.e, mark.s) <= 0 || cmpPos(x.s, mark.e) >= 0) { list.push(x); return; }
+      if (cmpPos(x.s, mark.s) < 0) keepPart(x, x.s, mark.s, "a");
+      if (cmpPos(x.e, mark.e) > 0) keepPart(x, mark.e, x.e, "b");
+    });
+    function keepPart(x, a, b, tag) {
+      var t = textBetween(tl, a, b).trim();
+      if (t) list.push({ id: x.id + tag, s: a, e: b, c: x.c, t: t });
+    }
+    list.push(mark);
+    list.sort(function (x, y) { return cmpPos(x.s, y.s); });
+    setHl(tl.u, tl.p, tl.l, list);
+  }
+  function removeHl(u, p, l, id, sync) {
+    function keep(x) { return x.id !== id; }
+    if (sync) saveSynced(u, syncedOf(u).filter(keep));
+    else setHl(u, p, l, hlOf(u, p, l).filter(keep));
     refreshPageHlBtn();
   }
   function refreshPageHlBtn() {
     var b = app.querySelector(".clear-hl");
-    if (b) b.hidden = !hlOf(b.dataset.u, +b.dataset.p, b.dataset.lang).length;
+    if (b) b.hidden = !readerHighlights(b.dataset.u, +b.dataset.p, b.dataset.lang, b.dataset.sync === "true").length;
   }
   function sendToNote(u, k, text) {
     flushEditors();
@@ -880,8 +942,12 @@
     var m = e.target.closest && e.target.closest(".tl mark.hl"), sel = window.getSelection();
     if (m && sel && sel.isCollapsed) {
       var layer = m.closest(".tl"), tl = layer._tl;
-      var hl = hlOf(tl.u, tl.p, tl.l).filter(function (x) { return x.id === m.dataset.id; })[0];
-      if (hl) { showSelBar({ layer: layer, s: hl.s, e: hl.e, text: hl.t, rect: m.getBoundingClientRect(), hl: true }, hl); return; }
+      var hl = readerHighlights(tl.u, tl.p, tl.l, tl.sync).find(function (x) { return x.id === m.dataset.id; });
+      if (hl) {
+        var text = hl.t || textBetween(tl, hl.s, hl.e).trim();
+        showSelBar({ layer: layer, s: hl.s, e: hl.e, text: text, rect: m.getBoundingClientRect(), hl: true }, hl);
+        return;
+      }
     }
     if (selCur && selCur.hl) hideSelBar();
   });
@@ -928,11 +994,12 @@
   }
 
   var readerLang = {}; // "u1-3" -> "es" (per page, only for this session)
-  function viewReader(u, p, requestedLang) {
+  function viewReader(u, p, requestedLang, sync) {
     var d = DOCS[u], unit = DATA[u];
     var n = d.reader;
-    if (p < 1 || p > n) { location.hash = "#/" + u + "/read/1"; return; }
-    var keyP = u + "-" + p;
+    var base = "#/" + u + (sync ? "/sync/" : "/read/");
+    if (p < 1 || p > n) { location.hash = base + "1"; return; }
+    var keyP = sync ? u + "-sync" : u + "-" + p;
     if (requestedLang === "en" || requestedLang === "es") readerLang[keyP] = requestedLang;
     var showEs = readerLang[keyP] === "es";
     var pageLang = showEs ? "es" : "en";
@@ -952,27 +1019,36 @@
 
     var strip = h("nav", { class: "nav-strip", "aria-label": T("pages") },
       Array.apply(null, Array(n)).map(function (_, i) {
-        var cls = "dot" + (i + 1 === p ? " is-current" : "") + (readerLang[u + "-" + (i + 1)] === "es" ? " is-es" : "") +
-          (hlOf(u, i + 1, readerLang[u + "-" + (i + 1)]).length ? " has-hl" : "");
-        return h("a", { class: cls, href: "#/" + u + "/read/" + (i + 1), text: String(i + 1), style: "display:grid;place-items:center;text-decoration:none" });
+        var l = sync ? pageLang : readerLang[u + "-" + (i + 1)] || "en";
+        var cls = "dot" + (i + 1 === p ? " is-current" : "") + (l === "es" ? " is-es" : "") +
+          (readerHighlights(u, i + 1, l, sync).length ? " has-hl" : "");
+        return h("a", { class: cls, href: base + (i + 1), text: String(i + 1), style: "display:grid;place-items:center;text-decoration:none" });
       }));
 
     var stage = h("div", { class: "reader__stage" + (showEs ? " is-es" : "") },
       h("span", { class: "reader__flag", text: showEs ? "ES · " + T("showingEs") : "EN · " + T("showingEn") }),
-      textPage(u, pageLang, p, img, true));
+      textPage(u, pageLang, p, img, true, sync));
 
     var nav = h("div", { class: "q-actions reader__nav" },
       h("button", { class: "btn", type: "button", disabled: p === 1, onclick: function () { go(p - 1); } }, T("prev")),
       h("span", { class: "reader__count", text: T("pageOf")(p, n) }),
       h("button", { class: "btn", type: "button", disabled: p === n, onclick: function () { go(p + 1); } }, T("next")));
 
-    var hint = h("p", { class: "sel-hint" }, T("selHint") + " ",
-      h("button", { class: "linkbtn clear-hl", type: "button", "data-u": u, "data-p": String(p), "data-lang": pageLang,
-        hidden: !hlOf(u, p, pageLang).length,
-        onclick: function () { if (confirm(T("confirmPageHl"))) { setHl(u, p, pageLang, []); render(true); } } }, T("clearPageHl")));
+    var hint = h("p", { class: "sel-hint" }, T(sync ? "syncDesc" : "selHint") + " ",
+      h("button", { class: "linkbtn clear-hl", type: "button", "data-u": u, "data-p": String(p), "data-lang": pageLang, "data-sync": String(sync),
+        hidden: !readerHighlights(u, p, pageLang, sync).length,
+        onclick: function () {
+          if (!confirm(T(sync ? "syncClear" : "confirmPageHl"))) return;
+          if (sync) {
+            saveSynced(u, syncedOf(u).filter(function (hl) {
+              return hl.p !== p && !hl.matches.some(function (match) { return match[0] === p; });
+            }));
+          } else setHl(u, p, pageLang, []);
+          render(true);
+        } }, T("clearPageHl")));
 
     app.replaceChildren(
-      topbar({ back: "#/" + u, kicker: T("unit") + " " + unit.number + " · " + T("reader"), title: T("pageOf")(p, n), home: true, right: toggle }),
+      topbar({ back: "#/" + u, kicker: T("unit") + " " + unit.number + " · " + T(sync ? "syncReader" : "reader"), title: T("pageOf")(p, n), home: true, right: toggle }),
       h("main", { class: "wrap wrap--doc", style: "--c:" + unit.color },
         strip,
         h("div", { class: "reader__bar" },
@@ -989,10 +1065,10 @@
 
     function flip() {
       readerLang[keyP] = showEs ? "en" : "es";
-      if (requestedLang) history.replaceState(null, "", "#/" + u + "/read/" + p);
+      if (requestedLang) history.replaceState(null, "", base + p);
       render(true);
     }
-    function go(i) { location.hash = "#/" + u + "/read/" + i; }
+    function go(i) { location.hash = base + i; }
 
     // swipe to change page (ignored while pinch-zooming or selecting text)
     var sx = null, sy = null, multi = false;
@@ -1510,7 +1586,7 @@
 
     if (!u || !DATA[u]) viewHome();
     else if (key === "doc" && DOCS[u]) viewDoc(u, n === "es" ? "es" : "en");
-    else if (key === "read" && DOCS[u]) viewReader(u, parseInt(n, 10) || 1, parts[3]);
+    else if ((key === "read" || key === "sync") && DOCS[u]) viewReader(u, parseInt(n, 10) || 1, parts[3], key === "sync");
     else if (key === "notes") viewNotes(u, parseInt(n, 10) || 1);
     else if (key === "exam" && EXAMS[u]) viewExam(u);
     else if (!key || !LEVELS.some(function (L) { return L.key === key; })) viewUnit(u);

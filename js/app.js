@@ -716,7 +716,7 @@
         if (hl.p === p) list.push(hl);
         return;
       }
-      hl.matches.forEach(function (match) {
+      matchesFor(u, hl).forEach(function (match) {
         if (match[0] !== p) return;
         match[1].forEach(function (r) {
           list.push({ id: hl.id, c: hl.c, s: r.slice(0, 2), e: r.slice(2) });
@@ -725,14 +725,125 @@
     });
     return list;
   }
+  var translatedMarks = new WeakMap();
+  function matchesFor(u, hl) {
+    if (!translatedMarks.has(hl)) {
+      translatedMarks.set(hl, translatedRanges({ u: u, p: hl.p, l: hl.l }, hl.s, hl.e));
+    }
+    return translatedMarks.get(hl);
+  }
+  var alignmentByLink = new WeakMap();
+  var wordPattern = /[\p{L}\p{N}]+(?:[-?'][\p{L}\p{N}]+)*/gu;
+  function passageWords(items, ranges) {
+    var words = [];
+    ranges.forEach(function (r) {
+      for (var i = r[0]; i <= r[2]; i++) {
+        var a = i === r[0] ? r[1] : 0;
+        var b = i === r[2] ? r[3] : items[i][4].length;
+        var text = items[i][4].slice(a, b);
+        for (var word of text.matchAll(wordPattern)) {
+          var start = a + word.index;
+          words.push({ s: [i, start], e: [i, start + word[0].length], word: word[0].toLowerCase()
+            .replace(/([a-z])6(?=[a-z])/g, "$1o").normalize("NFD").replace(/\p{M}/gu, "") });
+        }
+      }
+    });
+    return words;
+  }
+  var translatedWords = {
+    accuracy: "exactitud", answer: "respuesta", brain: "cerebro", change: "cambio", code: "codigo",
+    computer: "computadora", control: "control", develop: "desarrollar", efficiency: "eficiencia",
+    engineer: "ingeniero", engineering: "ingenieria", feature: "caracteristica", high: "alto",
+    language: "lenguaje", learning: "aprendizaje", low: "bajo", machine: "maquina",
+    maintenance: "mantenimiento", network: "red", research: "investigacion", system: "sistema",
+    test: "prueba", tool: "herramienta", user: "usuario", work: "trabajo", write: "escribir"
+  };
+  function matchingWords(en, es) {
+    if (en.length < 4 || es.length < 4) return /^\d+$/.test(en) && en === es;
+    if (en === es || translatedWords[en] === es) return true;
+    var english = en.replace(/s$/, ""), spanish = es.replace(/s$/, "");
+    return translatedWords[english] === spanish || english.length >= 5 && english === spanish ||
+      english.length >= 6 && spanish.length >= 6 && english.slice(0, 5) === spanish.slice(0, 5) &&
+      Math.abs(english.length - spanish.length) <= 4;
+  }
+  function wordAnchors(en, es) {
+    // Ordered lexical matches keep surrounding selections close when the translation is longer.
+    var scores = Array.from({ length: en.length + 1 }, function () { return new Float64Array(es.length + 1); });
+    for (var i = en.length - 1; i >= 0; i--) {
+      for (var j = es.length - 1; j >= 0; j--) {
+        var next = Math.max(scores[i + 1][j], scores[i][j + 1]);
+        var weight = 2 - Math.abs(i / en.length - j / es.length);
+        scores[i][j] = matchingWords(en[i].word, es[j].word) ? Math.max(next, weight + scores[i + 1][j + 1]) : next;
+      }
+    }
+    var pairs = [[0, 0]];
+    for (var a = 0, b = 0; a < en.length && b < es.length;) {
+      if (scores[a][b] === scores[a + 1][b]) { a++; continue; }
+      if (scores[a][b] === scores[a][b + 1]) { b++; continue; }
+      // Only add boundaries with words on both sides of each gap.
+      if (a > 0 && b > 0 && a + 1 < en.length && b + 1 < es.length && a > pairs[pairs.length - 1][0] && b > pairs[pairs.length - 1][1]) {
+        pairs.push([a, b], [a + 1, b + 1]);
+      }
+      a++; b++;
+    }
+    pairs.push([en.length, es.length]);
+    return pairs;
+  }
+  function alignedPassage(u, link) {
+    if (!alignmentByLink.has(link)) {
+      var en = passageWords(pageData(u, "en").p[link[0] - 1], link[1]);
+      var es = passageWords(pageData(u, "es").p[link[2] - 1], link[3]);
+      // Manually paired phrases already provide the boundaries for both languages.
+      var anchors = link[4] ? [[0, 0], [en.length, es.length]] : wordAnchors(en, es);
+      alignmentByLink.set(link, { words: [en, es], anchors: anchors });
+    }
+    return alignmentByLink.get(link);
+  }
+  function projectBoundary(anchors, from, index) {
+    var to = 1 - from;
+    for (var i = 1; i < anchors.length; i++) {
+      var end = anchors[i];
+      if (index > end[from]) continue;
+      var start = anchors[i - 1];
+      return start[to] + (index - start[from]) * (end[to] - start[to]) / (end[from] - start[from]);
+    }
+    return anchors[anchors.length - 1][to];
+  }
+  function wordRanges(words, items) {
+    var ranges = [];
+    words.forEach(function (word) {
+      var last = ranges[ranges.length - 1];
+      var previous = last && items[last[2]][4];
+      var onlySeparator = last && (last[2] === word.s[0] ?
+        /^[^\p{L}\p{N}]*$/u.test(previous.slice(last[3], word.s[1])) && word.s[1] >= last[3] :
+        word.s[0] === last[2] + 1 && /^[^\p{L}\p{N}]*$/u.test(previous.slice(last[3]) + items[word.s[0]][4].slice(0, word.s[1])));
+      if (onlySeparator) { last[2] = word.e[0]; last[3] = word.e[1]; }
+      else ranges.push(word.s.concat(word.e));
+    });
+    return ranges;
+  }
   function translatedRanges(tl, start, end) {
     var links = (window.QUIZ_READER_LINKS || {})[tl.u] || [];
-    var from = tl.l === "en" ? 0 : 2, to = 2 - from;
-    return links.filter(function (link) {
-      return link[from] === tl.p && link[from + 1].some(function (r) {
+    var from = tl.l === "en" ? 0 : 1, to = 1 - from;
+    var target = pageData(tl.u, to === 0 ? "en" : "es");
+    var matches = [];
+    links.forEach(function (link) {
+      if (link[from * 2] !== tl.p || !link[from * 2 + 1].some(function (r) {
         return cmpPos(start, r.slice(2)) < 0 && cmpPos(r.slice(0, 2), end) < 0;
-      });
-    }).map(function (link) { return [link[to], link[to + 1]]; });
+      })) return;
+      var passage = alignedPassage(tl.u, link);
+      var sourceWords = passage.words[from], targetWords = passage.words[to];
+      if (!targetWords.length) return;
+      var first = sourceWords.findIndex(function (word) { return cmpPos(start, word.e) < 0 && cmpPos(word.s, end) < 0; });
+      if (first === -1) return;
+      var last = first + 1;
+      while (last < sourceWords.length && cmpPos(sourceWords[last].s, end) < 0) last++;
+      var a = Math.floor(projectBoundary(passage.anchors, from, first));
+      var b = Math.ceil(projectBoundary(passage.anchors, from, last));
+      var page = link[to * 2];
+      matches.push([page, wordRanges(targetWords.slice(a, b), target.p[page - 1])]);
+    });
+    return matches;
   }
   function paintHl(layer) {
     var tl = layer._tl, list = readerHighlights(tl.u, tl.p, tl.l, tl.sync);
@@ -872,9 +983,8 @@
     if (tl.sync) {
       mark.p = tl.p;
       mark.l = tl.l;
-      mark.matches = translatedRanges(tl, info.s, info.e);
       saveSynced(tl.u, syncedOf(tl.u).concat(mark));
-      if (!mark.matches.length) toast(T("syncNoMatch"));
+      if (!matchesFor(tl.u, mark).length) toast(T("syncNoMatch"));
     } else {
       addIndependentHl(tl, mark);
     }
@@ -1041,7 +1151,7 @@
           if (!confirm(T(sync ? "syncClear" : "confirmPageHl"))) return;
           if (sync) {
             saveSynced(u, syncedOf(u).filter(function (hl) {
-              return hl.p !== p && !hl.matches.some(function (match) { return match[0] === p; });
+              return hl.p !== p && !matchesFor(u, hl).some(function (match) { return match[0] === p; });
             }));
           } else setHl(u, p, pageLang, []);
           render(true);

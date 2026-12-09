@@ -50,6 +50,8 @@
       docsTitle: "Documents", docsSub: "Read the unit text in English, in Spanish, or switch page by page.",
       docEn: "English document", docEnDesc: "The original document, complete.",
       docEs: "Spanish document", docEsDesc: "The complete translation into Spanish.",
+      summaryTitle: "Study summary", summaryDesc: "Review the unit in English and Spanish with linked highlights.",
+      summaryClear: "Remove all highlights from this summary in both languages?", summaryClearButton: "Remove summary highlights",
       syncReader: "Bilingual highlighting", syncDesc: "Highlight text in either language to also mark the corresponding passage in the translation.",
       syncClear: "Remove this page’s linked highlights in both languages?", syncNoMatch: "No corresponding passage was found in the translation.",
       reader: "Interactive reader", readerDesc: "Same format as the PDF. Highlight the text, send it to your notes and translate only the page you are reading.",
@@ -123,6 +125,8 @@
       docsTitle: "Documentos", docsSub: "Lee el texto de la unidad en inglés, en español, o cambia página por página.",
       docEn: "Documento en inglés", docEnDesc: "El documento original, completo.",
       docEs: "Documento en español", docEsDesc: "La traducción completa al español.",
+      summaryTitle: "Resumen de estudio", summaryDesc: "Repasa la unidad en inglés y español con subrayados vinculados.",
+      summaryClear: "¿Quitar todos los subrayados del resumen en ambos idiomas?", summaryClearButton: "Quitar subrayados del resumen",
       syncReader: "Subrayado bilingüe", syncDesc: "Subraya el texto en cualquiera de los dos idiomas y marca también el pasaje correspondiente en la traducción.",
       syncClear: "¿Quitar los subrayados vinculados de esta página en ambos idiomas?", syncNoMatch: "No se encontró el pasaje correspondiente en la traducción.",
       reader: "Lector dinámico", readerDesc: "Mismo formato que el PDF. Subraya el texto, envíalo a tus apuntes y traduce solo la página que estás leyendo.",
@@ -534,14 +538,15 @@
         });
       }
       syncedOf(u).forEach(function (hl) { addRow(hl.p, hl.l, hl, true); });
-      function addRow(pp, l, hl, sync) {
+      syncedOf(u + "-summary").forEach(function (hl) { addRow(1, hl.l, hl, true, true); });
+      function addRow(pp, l, hl, sync, summary) {
         rows.push(h("div", { class: "hl-row hl--" + hl.c },
             h("div", { class: "hl-row__txt" },
-              h("small", null, h("a", { href: "#/" + u + (sync ? "/sync/" : "/read/") + pp + "/" + l,
-                text: T("goPage") + " " + pp + " · " + (sync ? T("syncReader") : l.toUpperCase()) })),
+              h("small", null, h("a", { href: "#/" + u + (summary ? "/summary/" + l : (sync ? "/sync/" : "/read/") + pp + "/" + l),
+                text: summary ? T("summaryTitle") + " · " + l.toUpperCase() : T("goPage") + " " + pp + " · " + (sync ? T("syncReader") : l.toUpperCase()) })),
               h("span", { text: hl.t })),
             h("button", { class: "iconbtn", type: "button", "aria-label": T("removeHl"), title: T("removeHl"), html: ICONS.x,
-              onclick: function () { removeHl(u, pp, l, hl.id, sync); fillHl(); } })));
+              onclick: function () { removeHl(summary ? u + "-summary" : u, pp, l, hl.id, sync); fillHl(); } })));
       }
       hlBox.replaceChildren.apply(hlBox, rows.length ? rows : [h("p", { class: "muted", text: T("hlNone") })]);
     }
@@ -640,14 +645,30 @@
       h("div", { class: "levels" },
         card("#/" + u + "/read/1", "EN ⇄ ES", T("reader"), T("readerDesc"), ICONS.swap),
         card("#/" + u + "/sync/1", "EN ⇄ ES", T("syncReader"), T("syncDesc"), ICONS.mark),
+        SUMMARIES[u] ? card("#/" + u + "/summary", "EN ⇄ ES", T("summaryTitle"), T("summaryDesc"), ICONS.mark) : null,
         card("#/" + u + "/doc/en", "EN · " + d.reader + " " + T("pages"), T("docEn"), T("docEnDesc"), ICONS.book),
         card("#/" + u + "/doc/es", "ES · " + d.fullEs + " " + T("pages"), T("docEs"), T("docEsDesc"), ICONS.book)));
   }
 
   /* ---------- Text layer over the page images (select, copy, highlight) ---------- */
   var TEXT = window.QUIZ_TEXT || {};
+  var SUMMARIES = window.QUIZ_SUMMARIES || {};
+  var summaryPages = {};
+  var summaryLinks = {};
+  Object.keys(SUMMARIES).forEach(function (u) {
+    var scope = u + "-summary", rows = SUMMARIES[u];
+    summaryPages[scope] = {};
+    ["en", "es"].forEach(function (l, i) {
+      // Same item shape as the image reader. The browser lays out summary text.
+      summaryPages[scope][l] = { p: [rows.map(function (row) { return [0, 0, 0, 0, row[i + 1]]; })] };
+    });
+    summaryLinks[scope] = rows.map(function (row, i) {
+      return [1, [[i, 0, i, row[1].length]], 1, [[i, 0, i, row[2].length]]];
+    });
+  });
   var HL_COLORS = ["y", "g", "b", "p"];
   function pageData(u, l) {
+    if (summaryPages[u]) return summaryPages[u][l];
     if (l === "es") return window.QUIZ_READER_ES && window.QUIZ_READER_ES[u];
     return TEXT[u] && TEXT[u][l === "full-es" ? "es" : l];
   }
@@ -805,6 +826,7 @@
     ["computer science", "ciencias de la computacion"],
     ["machine language", "lenguaje maquina"],
     ["source code", "codigo fuente"],
+    ["structured concurrency", "concurrencia estructurada"],
     ["machine learning", "aprendizaje automatico"],
     ["data structures", "estructuras de datos"],
     ["data science", "ciencia de datos"],
@@ -937,7 +959,7 @@
     return ranges;
   }
   function translatedRanges(tl, start, end) {
-    var links = (window.QUIZ_READER_LINKS || {})[tl.u] || [];
+    var links = summaryLinks[tl.u] || (window.QUIZ_READER_LINKS || {})[tl.u] || [];
     var from = tl.l === "en" ? 0 : 1, to = 1 - from;
     var target = pageData(tl.u, to === 0 ? "en" : "es");
     var matches = [];
@@ -996,7 +1018,7 @@
   function cmpPos(a, b) { return a[0] - b[0] || a[1] - b[1]; }
   function posIn(layer, node, off, isEnd) {
     var tl = layer._tl, el = node.nodeType === 3 ? node.parentNode : node;
-    var sp = el && el.closest ? el.closest("span[data-i]") : null;
+    var sp = el && el.closest ? el.closest(".tl > [data-i]") : null;
     if (sp && layer.contains(sp)) {
       var r = document.createRange();
       r.selectNodeContents(sp); r.setEnd(node, off);
@@ -1016,7 +1038,7 @@
     for (var i = a[0]; i <= b[0]; i++) {
       var it = tl.items[i], s = it[4];
       var piece = s.slice(i === a[0] ? a[1] : 0, i === b[0] ? b[1] : s.length);
-      if (prev) out += joiner(prev, it, tl.r, out);
+      if (prev) out += tl.noteUnit ? "\n" : joiner(prev, it, tl.r, out);
       out += piece; prev = it;
     }
     return out.replace(/[ \t]+\n/g, "\n").replace(/ {2,}/g, " ");
@@ -1074,8 +1096,8 @@
       kids.push(h("i", { class: "selbar__sep" }));
     }
     kids.push(btn(T("copy"), function () { copyText(info.text); hideSelBar(); }));
-    kids.push(btn(T("addTo")(1), function () { sendToNote(tl.u, 1, info.text); }));
-    kids.push(btn(T("addTo")(2), function () { sendToNote(tl.u, 2, info.text); }));
+    kids.push(btn(T("addTo")(1), function () { sendToNote(tl.noteUnit || tl.u, 1, info.text); }));
+    kids.push(btn(T("addTo")(2), function () { sendToNote(tl.noteUnit || tl.u, 2, info.text); }));
     selBar.replaceChildren.apply(selBar, kids);
     selBar.hidden = false;
     placeSelBar(info.rect);
@@ -1217,6 +1239,49 @@
   }
 
   var readerLang = {}; // "u1-3" -> "es" (per page, only for this session)
+  function viewSummary(u, requestedLang) {
+    var unit = DATA[u], rows = SUMMARIES[u], scope = u + "-summary";
+    var l = requestedLang === "es" ? "es" : "en", showEs = l === "es";
+    var data = pageData(scope, l);
+    var layer = h("article", { class: "card tl tl--hl summary-text", lang: l });
+    layer._tl = { u: scope, noteUnit: u, l: l, p: 1, items: data.p[0], canHl: true, sync: true };
+    rows.forEach(function (row, i) {
+      layer.appendChild(h(row[0] === "bullet" ? "p" : row[0], {
+        "data-i": String(i), class: row[0] === "bullet" ? "summary-bullet" : null
+      }, data.p[0][i][4]));
+    });
+    paintHl(layer);
+
+    var toggle = h("button", { class: "reader__toggle" + (showEs ? " is-es" : ""), type: "button",
+      "aria-label": T(showEs ? "toEn" : "toEs"), onclick: flip },
+      h("span", { class: "btn-ico", html: ICONS.swap }),
+      h("span", { class: "reader__toggle-long", text: T(showEs ? "toEnShort" : "toEsShort") }),
+      h("span", { class: "reader__toggle-short", text: showEs ? "EN" : "ES" }));
+    app.replaceChildren(
+      topbar({ back: "#/" + u, kicker: T("unit") + " " + unit.number, title: T("summaryTitle"), home: true, right: toggle }),
+      h("main", { class: "wrap wrap--doc", style: "--c:" + unit.color },
+        h("div", { class: "reader__bar" }, notesButton(u)),
+        h("p", { class: "sel-hint" }, T("syncDesc") + " ",
+          h("button", { class: "linkbtn clear-hl", type: "button", "data-u": scope, "data-p": "1", "data-lang": l,
+            "data-sync": "true", hidden: !syncedOf(scope).length, onclick: function () {
+              if (!confirm(T("summaryClear"))) return;
+              saveSynced(scope, []);
+              paintHl(layer);
+              refreshPageHlBtn();
+            } }, T("summaryClearButton"))),
+        layer));
+    mountDrawer(u);
+
+    function flip() {
+      var block = Array.prototype.find.call(layer.children, function (el) { return el.getBoundingClientRect().bottom > 80; });
+      var offset = block && block.getBoundingClientRect().top;
+      history.replaceState(null, "", "#/" + u + "/summary/" + (showEs ? "en" : "es"));
+      render(true);
+      var next = block && app.querySelector(".summary-text > [data-i='" + block.dataset.i + "']");
+      if (next) window.scrollBy(0, next.getBoundingClientRect().top - offset);
+    }
+  }
+
   function viewReader(u, p, requestedLang, sync) {
     var d = DOCS[u], unit = DATA[u];
     var n = d.reader;
@@ -1810,6 +1875,7 @@
     if (!u || !DATA[u]) viewHome();
     else if (key === "doc" && DOCS[u]) viewDoc(u, n === "es" ? "es" : "en");
     else if ((key === "read" || key === "sync") && DOCS[u]) viewReader(u, parseInt(n, 10) || 1, parts[3], key === "sync");
+    else if (key === "summary" && SUMMARIES[u]) viewSummary(u, n);
     else if (key === "notes") viewNotes(u, parseInt(n, 10) || 1);
     else if (key === "exam" && EXAMS[u]) viewExam(u);
     else if (!key || !LEVELS.some(function (L) { return L.key === key; })) viewUnit(u);

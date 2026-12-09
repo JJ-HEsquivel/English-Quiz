@@ -1303,19 +1303,8 @@
 
     function go(i) { location.hash = url(l, i); }
     function flip() {
-      var from = showEs ? 2 : 0, to = 2 - from, nextLang = showEs ? "en" : "es";
-      var spans = page.querySelectorAll(".tl > [data-i]");
-      var visible = Array.prototype.find.call(spans, function (span) { return span.getBoundingClientRect().bottom > 80; });
-      var index = visible ? +visible.dataset.i : 0;
-      var linkedPage = summaryLinks[scope].filter(function (link) { return link[from] === p; });
-      var pair = linkedPage.find(function (link) {
-        return link[from + 1].some(function (r) { return r[0] <= index && index <= r[2]; });
-      }) || linkedPage.find(function (link) { return link[from + 1][0][0] >= index; }) || linkedPage[linkedPage.length - 1];
-      var offset = visible && visible.getBoundingClientRect().top;
-      history.replaceState(null, "", url(nextLang, pair ? pair[to] : p));
-      render(!!pair);
-      var next = pair && app.querySelector(".tl > [data-i='" + pair[to + 1][0][0] + "']");
-      if (next && visible) window.scrollBy(0, next.getBoundingClientRect().top - offset);
+      history.replaceState(null, "", url(showEs ? "en" : "es", p));
+      render(true);
     }
     keyHandler = function (e) {
       if (e.key === "ArrowRight" && p < n) go(p + 1);

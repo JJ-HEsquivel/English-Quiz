@@ -752,7 +752,8 @@
   }
   var translatedWords = {
     accuracy: "exactitud", answer: "respuesta", brain: "cerebro", change: "cambio", code: "codigo",
-    computer: "computadora", control: "control", develop: "desarrollar", efficiency: "eficiencia",
+    computer: "computadora", different: "diferente", programming: "programacion",
+    paradigm: "paradigma", utilize: "utilizar", shift: "cambio", control: "control", develop: "desarrollar", efficiency: "eficiencia",
     engineer: "ingeniero", engineering: "ingenieria", feature: "caracteristica", high: "alto",
     language: "lenguaje", learning: "aprendizaje", low: "bajo", machine: "maquina",
     maintenance: "mantenimiento", network: "red", research: "investigacion", system: "sistema",
@@ -760,7 +761,7 @@
   };
   function matchingWords(en, es) {
     if (en.length < 4 || es.length < 4) return /^\d+$/.test(en) && en === es;
-    if (en === es || translatedWords[en] === es) return true;
+    if (en === es || translatedWords[en] === es || translatedWords[en] === es.replace(/s$/, "")) return true;
     var english = en.replace(/s$/, ""), spanish = es.replace(/s$/, "");
     return translatedWords[english] === spanish || english.length >= 5 && english === spanish ||
       english.length >= 6 && spanish.length >= 6 && english.slice(0, 5) === spanish.slice(0, 5) &&
@@ -789,13 +790,126 @@
     pairs.push([en.length, es.length]);
     return pairs;
   }
+  // These expressions can reverse the order of their content words in Spanish.
+  var reorderedPhrases = [
+    ["different programming paradigms", "diferentes paradigmas de programacion"],
+    ["programming paradigms", "paradigmas de programacion"],
+    ["high-level programming language", "lenguaje de programacion de alto nivel"],
+    ["low-level programming language", "lenguaje de programacion de bajo nivel"],
+    ["programming languages", "lenguajes de programacion"],
+    ["programming language", "lenguaje de programacion"],
+    ["computer language", "lenguaje de computadora"],
+    ["paradigm shift", "cambio de paradigma"],
+    ["software engineering", "ingenieria de software"],
+    ["systems engineering", "ingenieria de sistemas"],
+    ["computer science", "ciencias de la computacion"],
+    ["machine language", "lenguaje maquina"],
+    ["source code", "codigo fuente"],
+    ["machine learning", "aprendizaje automatico"],
+    ["data structures", "estructuras de datos"],
+    ["data science", "ciencia de datos"],
+    ["relational databases", "bases de datos relacionales"],
+    ["sensor fusion", "fusion de sensores"],
+    ["feedback loops", "bucles de retroalimentacion"]
+  ];
+  function phraseOffsets(words, phrase) {
+    var tokens = phrase.split(" ");
+    var offsets = [];
+    for (var i = 0; i <= words.length - tokens.length; i++) {
+      if (tokens.every(function (token, offset) { return words[i + offset].word === token; })) {
+        offsets.push([i, i + tokens.length]);
+      }
+    }
+    return offsets;
+  }
+  function phrasePairs(en, es) {
+    var pairs = [];
+    reorderedPhrases.forEach(function (phrase) {
+      var left = phraseOffsets(en, phrase[0]), right = phraseOffsets(es, phrase[1]);
+      // An unequal number of occurrences can make a match ambiguous.
+      if (left.length !== right.length) return;
+      left.forEach(function (range, i) {
+        var pair = [range, right[i]];
+        if (pairs.some(function (existing) {
+          return pair.some(function (r, l) { return r[0] < existing[l][1] && existing[l][0] < r[1]; });
+        })) return;
+        pairs.push(pair);
+      });
+    });
+    return pairs;
+  }
+  function passageAnchors(en, es, phrases) {
+    var starts = [0, 0], anchors = [[0, 0]];
+    function addGap(end) {
+      if (starts[0] >= end[0] || starts[1] >= end[1]) return;
+      wordAnchors(en.slice(starts[0], end[0]), es.slice(starts[1], end[1])).slice(1, -1).forEach(function (pair) {
+        anchors.push([pair[0] + starts[0], pair[1] + starts[1]]);
+      });
+    }
+    function push(pair) {
+      var previous = anchors[anchors.length - 1];
+      if (pair[0] > previous[0] && pair[1] > previous[1]) anchors.push(pair);
+    }
+    phrases.slice().sort(function (a, b) { return a[0][0] - b[0][0]; }).forEach(function (phrase) {
+      var start = [phrase[0][0], phrase[1][0]], end = [phrase[0][1], phrase[1][1]];
+      if (start[0] < starts[0] || start[1] < starts[1]) return;
+      addGap(start);
+      if (start[0] < en.length && start[1] < es.length) push(start);
+      if (end[0] < en.length && end[1] < es.length) push(end);
+      starts = end;
+    });
+    addGap([en.length, es.length]);
+    anchors.push([en.length, es.length]);
+    return anchors;
+  }
+  var connectingWords = /^(?:a|an|the|of|to|for|in|on|and|or|de|del|la|las|el|los|un|una|al|en|y|o|para)$/;
+  function lexicalRange(source, target, from, first, last) {
+    var indices = [];
+    for (var i = first; i < last; i++) {
+      if (connectingWords.test(source[i].word)) continue;
+      var matches = target.map(function (word, index) {
+        var a = source[i].word, b = word.word;
+        return (from === 0 ? matchingWords(a, b) : matchingWords(b, a)) ? index : -1;
+      }).filter(function (index) { return index !== -1; });
+      if (matches.length !== 1 || indices.includes(matches[0])) return null;
+      indices.push(matches[0]);
+    }
+    if (!indices.length) return null;
+    var a = Math.min.apply(null, indices), b = Math.max.apply(null, indices) + 1;
+    // A gap between translated words may contain articles or prepositions, but not unrelated content.
+    if (target.slice(a, b).some(function (word, index) {
+      return !indices.includes(a + index) && !connectingWords.test(word.word);
+    })) return null;
+    return [a, b];
+  }
+  function translatedWordRange(passage, from, first, last, manual) {
+    var source = passage.words[from], target = passage.words[1 - from];
+    if (first === 0 && last === source.length) return [0, target.length];
+    var phrase = passage.phrases.find(function (pair) {
+      return pair[from][0] <= first && last <= pair[from][1];
+    });
+    if (phrase) {
+      var a = phrase[from], b = phrase[1 - from];
+      if (first === a[0] && last === a[1]) return b;
+      var local = lexicalRange(source, target.slice(b[0], b[1]), from, first, last);
+      if (local) return [b[0] + local[0], b[0] + local[1]];
+    }
+    var start = Math.floor(projectBoundary(passage.anchors, from, first));
+    var end = Math.ceil(projectBoundary(passage.anchors, from, last));
+    if (!manual && last - first <= 8) {
+      var exact = lexicalRange(source, target, from, first, last);
+      if (exact && exact[0] <= end + 4 && exact[1] >= start - 4) return exact;
+    }
+    return [start, end];
+  }
   function alignedPassage(u, link) {
     if (!alignmentByLink.has(link)) {
       var en = passageWords(pageData(u, "en").p[link[0] - 1], link[1]);
       var es = passageWords(pageData(u, "es").p[link[2] - 1], link[3]);
       // Manually paired phrases already provide the boundaries for both languages.
-      var anchors = link[4] ? [[0, 0], [en.length, es.length]] : wordAnchors(en, es);
-      alignmentByLink.set(link, { words: [en, es], anchors: anchors });
+      var phrases = link[4] ? [] : phrasePairs(en, es);
+      var anchors = link[4] ? [[0, 0], [en.length, es.length]] : passageAnchors(en, es, phrases);
+      alignmentByLink.set(link, { words: [en, es], anchors: anchors, phrases: phrases });
     }
     return alignmentByLink.get(link);
   }
@@ -838,10 +952,9 @@
       if (first === -1) return;
       var last = first + 1;
       while (last < sourceWords.length && cmpPos(sourceWords[last].s, end) < 0) last++;
-      var a = Math.floor(projectBoundary(passage.anchors, from, first));
-      var b = Math.ceil(projectBoundary(passage.anchors, from, last));
+      var range = translatedWordRange(passage, from, first, last, link[4]);
       var page = link[to * 2];
-      matches.push([page, wordRanges(targetWords.slice(a, b), target.p[page - 1])]);
+      matches.push([page, wordRanges(targetWords.slice(range[0], range[1]), target.p[page - 1])]);
     });
     return matches;
   }

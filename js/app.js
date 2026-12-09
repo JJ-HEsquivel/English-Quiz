@@ -753,7 +753,7 @@
   var translatedWords = {
     accuracy: "exactitud", answer: "respuesta", brain: "cerebro", change: "cambio", code: "codigo",
     computer: "computadora", different: "diferente", programming: "programacion",
-    paradigm: "paradigma", utilize: "utilizar", shift: "cambio", control: "control", develop: "desarrollar", efficiency: "eficiencia",
+    paradigm: "paradigma", structured: "estructurada", utilize: "utilizar", shift: "cambio", control: "control", develop: "desarrollar", efficiency: "eficiencia",
     engineer: "ingeniero", engineering: "ingenieria", feature: "caracteristica", high: "alto",
     language: "lenguaje", learning: "aprendizaje", low: "bajo", machine: "maquina",
     maintenance: "mantenimiento", network: "red", research: "investigacion", system: "sistema",

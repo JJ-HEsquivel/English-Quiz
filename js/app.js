@@ -538,11 +538,11 @@
         });
       }
       syncedOf(u).forEach(function (hl) { addRow(hl.p, hl.l, hl, true); });
-      syncedOf(u + "-summary").forEach(function (hl) { addRow(1, hl.l, hl, true, true); });
+      syncedOf(u + "-summary").forEach(function (hl) { if (hl.p) addRow(hl.p, hl.l, hl, true, true); });
       function addRow(pp, l, hl, sync, summary) {
         rows.push(h("div", { class: "hl-row hl--" + hl.c },
             h("div", { class: "hl-row__txt" },
-              h("small", null, h("a", { href: "#/" + u + (summary ? "/summary/" + l : (sync ? "/sync/" : "/read/") + pp + "/" + l),
+              h("small", null, h("a", { href: "#/" + u + (summary ? "/summary/" + l + "/" + pp : (sync ? "/sync/" : "/read/") + pp + "/" + l),
                 text: summary ? T("summaryTitle") + " · " + l.toUpperCase() : T("goPage") + " " + pp + " · " + (sync ? T("syncReader") : l.toUpperCase()) })),
               h("span", { text: hl.t })),
             h("button", { class: "iconbtn", type: "button", "aria-label": T("removeHl"), title: T("removeHl"), html: ICONS.x,
@@ -656,15 +656,9 @@
   var summaryPages = {};
   var summaryLinks = {};
   Object.keys(SUMMARIES).forEach(function (u) {
-    var scope = u + "-summary", rows = SUMMARIES[u];
-    summaryPages[scope] = {};
-    ["en", "es"].forEach(function (l, i) {
-      // Same item shape as the image reader. The browser lays out summary text.
-      summaryPages[scope][l] = { p: [rows.map(function (row) { return [0, 0, 0, 0, row[i + 1]]; })] };
-    });
-    summaryLinks[scope] = rows.map(function (row, i) {
-      return [1, [[i, 0, i, row[1].length]], 1, [[i, 0, i, row[2].length]]];
-    });
+    var scope = u + "-summary", pdf = SUMMARIES[u];
+    summaryPages[scope] = { en: pdf.en, es: pdf.es };
+    summaryLinks[scope] = pdf.links;
   });
   var HL_COLORS = ["y", "g", "b", "p"];
   function pageData(u, l) {
@@ -680,12 +674,12 @@
   }
 
   // Page image with transparent, selectable text on top (same position as the words in the image).
-  function textPage(u, l, p, img, canHl, sync) {
+  function textPage(u, l, p, img, canHl, sync, noteUnit) {
     var data = pageData(u, l), items = data && data.p[p - 1];
     var wrap = h("div", { class: "pg" }, img);
     if (!items || !items.length) return wrap;
     var layer = h("div", { class: "tl" + (canHl ? " tl--hl" : ""), lang: l === "full-es" ? "es" : l });
-    layer._tl = { u: u, l: l, p: p, items: items, r: data.r, canHl: canHl, sync: sync };
+    layer._tl = { u: u, l: l, p: p, items: items, r: data.r, canHl: canHl, sync: sync, noteUnit: noteUnit };
     var r = data.r;
     items.forEach(function (it, i) {
       layer.appendChild(h("span", { "data-i": String(i),
@@ -724,7 +718,31 @@
   var fitT = null;
   window.addEventListener("resize", function () { clearTimeout(fitT); fitT = setTimeout(fitLayers, 150); });
 
-  function syncedOf(u) { return notesDb.hl[u + "-sync"] || []; }
+  function syncedOf(u) {
+    var key = u + "-sync", list = notesDb.hl[key] || [];
+    if (!summaryPages[u] || !list.some(function (hl) { return !hl.pdfLayout; })) return list;
+    var blocks = summaryPages[u];
+    var updated = list.flatMap(function (hl) {
+      if (hl.pdfLayout) return [hl];
+      var pages = new Map();
+      blocks[hl.l].blocks.slice(hl.s[0], hl.e[0] + 1).forEach(function (lines, i) {
+        var row = hl.s[0] + i;
+        lines.forEach(function (line) {
+          var a = Math.max(line[3], row === hl.s[0] ? hl.s[1] : 0);
+          var b = Math.min(line[4], row === hl.e[0] ? hl.e[1] : line[4]);
+          if (b <= a) return;
+          var start = [line[1], line[2] + a - line[3]], end = [line[1], line[2] + b - line[3]];
+          if (pages.has(line[0])) pages.get(line[0]).e = end;
+          else pages.set(line[0], { id: hl.id, l: hl.l, p: line[0], s: start, e: end, c: hl.c, t: hl.t, pdfLayout: true });
+        });
+      });
+      // Keep legacy marks that refer to content absent from the original PDF.
+      return pages.size ? Array.from(pages.values()) : [Object.assign({}, hl, { pdfLayout: true, p: 0 })];
+    });
+    notesDb.hl[key] = updated;
+    saveNotes();
+    return updated;
+  }
   function saveSynced(u, list) {
     if (list.length) notesDb.hl[u + "-sync"] = list; else delete notesDb.hl[u + "-sync"];
     saveNotes();
@@ -1038,7 +1056,7 @@
     for (var i = a[0]; i <= b[0]; i++) {
       var it = tl.items[i], s = it[4];
       var piece = s.slice(i === a[0] ? a[1] : 0, i === b[0] ? b[1] : s.length);
-      if (prev) out += tl.noteUnit ? "\n" : joiner(prev, it, tl.r, out);
+      if (prev) out += joiner(prev, it, tl.r, out);
       out += piece; prev = it;
     }
     return out.replace(/[ \t]+\n/g, "\n").replace(/ {2,}/g, " ");
@@ -1116,6 +1134,7 @@
     var tl = info.layer._tl;
     var mark = { id: Date.now().toString(36) + Math.random().toString(36).slice(2, 6), s: info.s, e: info.e, c: c, t: info.text };
     if (tl.sync) {
+      if (tl.noteUnit) mark.pdfLayout = true;
       mark.p = tl.p;
       mark.l = tl.l;
       saveSynced(tl.u, syncedOf(tl.u).concat(mark));
@@ -1152,7 +1171,8 @@
   }
   function refreshPageHlBtn() {
     var b = app.querySelector(".clear-hl");
-    if (b) b.hidden = !readerHighlights(b.dataset.u, +b.dataset.p, b.dataset.lang, b.dataset.sync === "true").length;
+    if (b) b.hidden = !(b.dataset.all === "true" ? syncedOf(b.dataset.u) :
+      readerHighlights(b.dataset.u, +b.dataset.p, b.dataset.lang, b.dataset.sync === "true")).length;
   }
   function sendToNote(u, k, text) {
     flushEditors();
@@ -1239,47 +1259,69 @@
   }
 
   var readerLang = {}; // "u1-3" -> "es" (per page, only for this session)
-  function viewSummary(u, requestedLang) {
-    var unit = DATA[u], rows = SUMMARIES[u], scope = u + "-summary";
+  function viewSummary(u, requestedLang, requestedPage) {
+    var unit = DATA[u], scope = u + "-summary";
     var l = requestedLang === "es" ? "es" : "en", showEs = l === "es";
-    var data = pageData(scope, l);
-    var layer = h("article", { class: "card tl tl--hl summary-text", lang: l });
-    layer._tl = { u: scope, noteUnit: u, l: l, p: 1, items: data.p[0], canHl: true, sync: true };
-    rows.forEach(function (row, i) {
-      layer.appendChild(h(row[0] === "bullet" ? "p" : row[0], {
-        "data-i": String(i), class: row[0] === "bullet" ? "summary-bullet" : null
-      }, data.p[0][i][4]));
-    });
-    paintHl(layer);
-
+    var data = pageData(scope, l), n = data.p.length;
+    var p = Math.min(n, Math.max(1, requestedPage || 1));
+    var base = "#/" + u + "/summary/";
+    function url(language, page) { return base + language + "/" + page; }
+    var img = pageImg(scope, l, { class: "reader__img",
+      src: "docs/" + u + "/summary/p" + pad(data.first + p - 1) + ".jpg",
+      alt: T("summaryTitle") + " · " + T("pageOf")(p, n), decoding: "async" });
+    var page = textPage(scope, l, p, img, true, true, u);
     var toggle = h("button", { class: "reader__toggle" + (showEs ? " is-es" : ""), type: "button",
       "aria-label": T(showEs ? "toEn" : "toEs"), onclick: flip },
       h("span", { class: "btn-ico", html: ICONS.swap }),
       h("span", { class: "reader__toggle-long", text: T(showEs ? "toEnShort" : "toEsShort") }),
       h("span", { class: "reader__toggle-short", text: showEs ? "EN" : "ES" }));
     app.replaceChildren(
-      topbar({ back: "#/" + u, kicker: T("unit") + " " + unit.number, title: T("summaryTitle"), home: true, right: toggle }),
+      topbar({ back: "#/" + u, kicker: T("unit") + " " + unit.number + " · " + T("summaryTitle"),
+        title: T("pageOf")(p, n), home: true, right: toggle }),
       h("main", { class: "wrap wrap--doc", style: "--c:" + unit.color },
+        h("nav", { class: "nav-strip", "aria-label": T("pages") }, data.p.map(function (_, i) {
+          return h("a", { class: "dot" + (i + 1 === p ? " is-current" : "") +
+              (readerHighlights(scope, i + 1, l, true).length ? " has-hl" : ""),
+            href: url(l, i + 1), "aria-current": i + 1 === p ? "page" : null,
+            text: String(i + 1), style: "display:grid;place-items:center;text-decoration:none" });
+        })),
         h("div", { class: "reader__bar" }, notesButton(u)),
         h("p", { class: "sel-hint" }, T("syncDesc") + " ",
-          h("button", { class: "linkbtn clear-hl", type: "button", "data-u": scope, "data-p": "1", "data-lang": l,
-            "data-sync": "true", hidden: !syncedOf(scope).length, onclick: function () {
+          h("button", { class: "linkbtn clear-hl", type: "button", "data-u": scope, "data-p": String(p), "data-lang": l,
+            "data-sync": "true", "data-all": "true", hidden: !syncedOf(scope).length, onclick: function () {
               if (!confirm(T("summaryClear"))) return;
               saveSynced(scope, []);
-              paintHl(layer);
-              refreshPageHlBtn();
+              render(true);
             } }, T("summaryClearButton"))),
-        layer));
+        page,
+        h("div", { class: "q-actions reader__nav" },
+          h("button", { class: "btn", type: "button", disabled: p === 1, onclick: function () { go(p - 1); } }, T("prev")),
+          h("span", { class: "reader__count", text: T("pageOf")(p, n) }),
+          h("button", { class: "btn", type: "button", disabled: p === n, onclick: function () { go(p + 1); } }, T("next")))));
     mountDrawer(u);
+    requestAnimationFrame(fitLayers);
 
+    function go(i) { location.hash = url(l, i); }
     function flip() {
-      var block = Array.prototype.find.call(layer.children, function (el) { return el.getBoundingClientRect().bottom > 80; });
-      var offset = block && block.getBoundingClientRect().top;
-      history.replaceState(null, "", "#/" + u + "/summary/" + (showEs ? "en" : "es"));
-      render(true);
-      var next = block && app.querySelector(".summary-text > [data-i='" + block.dataset.i + "']");
-      if (next) window.scrollBy(0, next.getBoundingClientRect().top - offset);
+      var from = showEs ? 2 : 0, to = 2 - from, nextLang = showEs ? "en" : "es";
+      var spans = page.querySelectorAll(".tl > [data-i]");
+      var visible = Array.prototype.find.call(spans, function (span) { return span.getBoundingClientRect().bottom > 80; });
+      var index = visible ? +visible.dataset.i : 0;
+      var linkedPage = summaryLinks[scope].filter(function (link) { return link[from] === p; });
+      var pair = linkedPage.find(function (link) {
+        return link[from + 1].some(function (r) { return r[0] <= index && index <= r[2]; });
+      }) || linkedPage.find(function (link) { return link[from + 1][0][0] >= index; }) || linkedPage[linkedPage.length - 1];
+      var offset = visible && visible.getBoundingClientRect().top;
+      history.replaceState(null, "", url(nextLang, pair ? pair[to] : p));
+      render(!!pair);
+      var next = pair && app.querySelector(".tl > [data-i='" + pair[to + 1][0][0] + "']");
+      if (next && visible) window.scrollBy(0, next.getBoundingClientRect().top - offset);
     }
+    keyHandler = function (e) {
+      if (e.key === "ArrowRight" && p < n) go(p + 1);
+      else if (e.key === "ArrowLeft" && p > 1) go(p - 1);
+      else if (e.key.toLowerCase() === "t" || e.key === " ") { e.preventDefault(); flip(); }
+    };
   }
 
   function viewReader(u, p, requestedLang, sync) {
@@ -1875,7 +1917,7 @@
     if (!u || !DATA[u]) viewHome();
     else if (key === "doc" && DOCS[u]) viewDoc(u, n === "es" ? "es" : "en");
     else if ((key === "read" || key === "sync") && DOCS[u]) viewReader(u, parseInt(n, 10) || 1, parts[3], key === "sync");
-    else if (key === "summary" && SUMMARIES[u]) viewSummary(u, n);
+    else if (key === "summary" && SUMMARIES[u]) viewSummary(u, n, parseInt(parts[3], 10));
     else if (key === "notes") viewNotes(u, parseInt(n, 10) || 1);
     else if (key === "exam" && EXAMS[u]) viewExam(u);
     else if (!key || !LEVELS.some(function (L) { return L.key === key; })) viewUnit(u);

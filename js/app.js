@@ -4,7 +4,7 @@
   /* ================= Data & constants ================= */
   var DATA = window.QUIZ_DATA || {};
   var ES = window.QUIZ_ES || {};
-  var UNIT_ORDER = ["u1", "u2", "u4", "u5", "u6", "u7"].filter(function (k) { return DATA[k]; });
+  var UNIT_ORDER = ["u1", "u2", "u3", "u4", "u5", "u6", "u7"].filter(function (k) { return DATA[k]; });
   var STORE_KEY = "tech-english-quiz-v1";
   var LANG_KEY = "tech-english-quiz-lang";
   var NOTES_KEY = "tech-english-quiz-notes-v1";
@@ -1237,7 +1237,7 @@
     var folder = isEs ? (d.fullEsFolder || "full-es") : "en";
     var pages = [];
     for (var i = 1; i <= n; i++) {
-      var img = pageImg(u, isEs ? "full-es" : "en", { src: "docs/" + u + "/" + folder + "/p" + pad(i) + ".jpg", loading: i <= 2 ? "eager" : "lazy", decoding: "async",
+      var img = pageImg(u, isEs ? "full-es" : "en", { src: "docs/" + u + "/" + folder + "/p" + pad(i) + "." + (d.imageExt || "jpg"), loading: i <= 2 ? "eager" : "lazy", decoding: "async",
         alt: (isEs ? T("docEs") : T("docEn")) + " — " + T("pageOf")(i, n) });
       pages.push(h("figure", { class: "page" },
         textPage(u, isEs ? "full-es" : "en", i, img, !isEs),
@@ -1267,7 +1267,7 @@
     var base = "#/" + u + "/summary/";
     function url(language, page) { return base + language + "/" + page; }
     var img = pageImg(scope, l, { class: "reader__img",
-      src: "docs/" + u + "/summary/p" + pad(data.first + p - 1) + ".jpg",
+      src: "docs/" + u + "/summary/p" + pad(data.first + p - 1) + "." + (data.ext || "jpg"),
       alt: T("summaryTitle") + " · " + T("pageOf")(p, n), decoding: "async" });
     var page = textPage(scope, l, p, img, true, true, u);
     var toggle = h("button", { class: "reader__toggle" + (showEs ? " is-es" : ""), type: "button",
@@ -1322,7 +1322,7 @@
     if (requestedLang === "en" || requestedLang === "es") readerLang[keyP] = requestedLang;
     var showEs = readerLang[keyP] === "es";
     var pageLang = showEs ? "es" : "en";
-    function src(l, i) { return "docs/" + u + "/" + l + "/p" + pad(i) + ".jpg"; }
+    function src(l, i) { return "docs/" + u + "/" + l + "/p" + pad(i) + "." + (d.imageExt || "jpg"); }
 
     var img = pageImg(u, pageLang, { class: "reader__img", src: src(pageLang, p), alt: T("pageOf")(p, n) + " — " + (showEs ? T("showingEs") : T("showingEn")),
       decoding: "async" });

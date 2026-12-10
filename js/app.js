@@ -4,7 +4,7 @@
   /* ================= Data & constants ================= */
   var DATA = window.QUIZ_DATA || {};
   var ES = window.QUIZ_ES || {};
-  var UNIT_ORDER = ["u1", "u2", "u4"].filter(function (k) { return DATA[k]; });
+  var UNIT_ORDER = ["u1", "u2", "u4", "u5"].filter(function (k) { return DATA[k]; });
   var STORE_KEY = "tech-english-quiz-v1";
   var LANG_KEY = "tech-english-quiz-lang";
   var NOTES_KEY = "tech-english-quiz-notes-v1";
@@ -1234,7 +1234,7 @@
     var d = DOCS[u], unit = DATA[u];
     var isEs = which === "es";
     var n = isEs ? d.fullEs : d.reader;
-    var folder = isEs ? "full-es" : "en";
+    var folder = isEs ? (d.fullEsFolder || "full-es") : "en";
     var pages = [];
     for (var i = 1; i <= n; i++) {
       var img = pageImg(u, isEs ? "full-es" : "en", { src: "docs/" + u + "/" + folder + "/p" + pad(i) + ".jpg", loading: i <= 2 ? "eager" : "lazy", decoding: "async",

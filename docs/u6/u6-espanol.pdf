@@ -1,0 +1,436 @@
+%PDF-1.4
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Count 10 /Kids [5 0 R 7 0 R 9 0 R 11 0 R 13 0 R 15 0 R 17 0 R 19 0 R 21 0 R 23 0 R] >>
+endobj
+3 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>
+endobj
+4 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>
+endobj
+5 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595.2756 841.8898] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 6 0 R >>
+endobj
+6 0 obj
+<< /Length 8464 >>
+stream
+0.09 0.32 0.46 rg BT /F2 9 Tf 1 0 0 1 49 790 Tm (INGLES TECNICO / UNIDAD 6 / BLOCKCHAIN) Tj ET
+0.09 0.32 0.46 rg 0 0 595.2756 9 re f
+0.09 0.32 0.46 rg BT /F2 15 Tf 1 0 0 1 49 750.00 Tm (UNIDAD 6 - CADENA DE BLOQUES) Tj ET
+0.09 0.32 0.46 rg BT /F2 15 Tf 1 0 0 1 49 720.00 Tm (Vocabulario) Tj ET
+0.09 0.32 0.46 rg 48 687 499 18 re f
+1 1 1 rg BT /F2 10 Tf 1 0 0 1 53 694.00 Tm (T\351rmino) Tj ET
+1 1 1 rg BT /F2 10 Tf 1 0 0 1 187 694.00 Tm (Definici\363n) Tj ET
+0.91 0.95 0.97 rg 48 656 499 27 re f
+0.09 0.32 0.46 rg BT /F2 9.4 Tf 1 0 0 1 53 675.00 Tm (1. Cadena de bloques) Tj ET
+0.14 0.17 0.21 rg BT /F1 9.4 Tf 1 0 0 1 187 675.00 Tm (Registro digital descentralizado y distribuido que registra transacciones en muchas) Tj ET
+0.14 0.17 0.21 rg BT /F1 9.4 Tf 1 0 0 1 187 664.00 Tm (computadoras, de modo que los registros no puedan modificarse retroactivamente.) Tj ET
+0.99 0.99 0.99 rg 48 618 499 38 re f
+0.09 0.32 0.46 rg BT /F2 9.4 Tf 1 0 0 1 53 648.00 Tm (2. Bloque) Tj ET
+0.14 0.17 0.21 rg BT /F1 9.4 Tf 1 0 0 1 187 648.00 Tm (Contenedor de datos, normalmente un lote de transacciones, que se a\361ade a la) Tj ET
+0.14 0.17 0.21 rg BT /F1 9.4 Tf 1 0 0 1 187 637.00 Tm (cadena. Incluye una marca de tiempo, los datos de las transacciones y el hash del) Tj ET
+0.14 0.17 0.21 rg BT /F1 9.4 Tf 1 0 0 1 187 626.00 Tm (bloque anterior.) Tj ET
+0.91 0.95 0.97 rg 48 591 499 27 re f
+0.09 0.32 0.46 rg BT /F2 9.4 Tf 1 0 0 1 53 610.00 Tm (3. Transacci\363n) Tj ET
+0.14 0.17 0.21 rg BT /F1 9.4 Tf 1 0 0 1 187 610.00 Tm (Unidad de transferencia de datos o valor registrada en la cadena de bloques, como) Tj ET
+0.14 0.17 0.21 rg BT /F1 9.4 Tf 1 0 0 1 187 599.00 Tm (el env\355o de criptomonedas de una direcci\363n a otra.) Tj ET
+0.99 0.99 0.99 rg 48 564 499 27 re f
+0.09 0.32 0.46 rg BT /F2 9.4 Tf 1 0 0 1 53 583.00 Tm (4. Nodo) Tj ET
+0.14 0.17 0.21 rg BT /F1 9.4 Tf 1 0 0 1 187 583.00 Tm (Computadora o servidor que participa en la red, mantiene una copia del registro y) Tj ET
+0.14 0.17 0.21 rg BT /F1 9.4 Tf 1 0 0 1 187 572.00 Tm (valida transacciones y bloques.) Tj ET
+0.91 0.95 0.97 rg 48 537 499 27 re f
+0.09 0.32 0.46 rg BT /F2 9.4 Tf 1 0 0 1 53 556.00 Tm (5. Descentralizaci\363n) Tj ET
+0.14 0.17 0.21 rg BT /F1 9.4 Tf 1 0 0 1 187 556.00 Tm (Distribuci\363n del poder y del control entre participantes independientes, apart\341ndolos) Tj ET
+0.14 0.17 0.21 rg BT /F1 9.4 Tf 1 0 0 1 187 545.00 Tm (de una autoridad central \372nica.) Tj ET
+0.99 0.99 0.99 rg 48 510 499 27 re f
+0.09 0.32 0.46 rg BT /F2 9.4 Tf 1 0 0 1 53 529.00 Tm (6. Registro distribuido) Tj ET
+0.14 0.17 0.21 rg BT /F1 9.4 Tf 1 0 0 1 187 529.00 Tm (Base de datos que se comparte, se replica y se sincroniza entre varias ubicaciones) Tj ET
+0.14 0.17 0.21 rg BT /F1 9.4 Tf 1 0 0 1 187 518.00 Tm (o participantes de una red.) Tj ET
+0.91 0.95 0.97 rg 48 483 499 27 re f
+0.09 0.32 0.46 rg BT /F2 9.4 Tf 1 0 0 1 53 502.00 Tm (7. Consenso) Tj ET
+0.14 0.17 0.21 rg BT /F1 9.4 Tf 1 0 0 1 187 502.00 Tm (Proceso por el que los nodos de una red acuerdan qu\351 transacciones son v\341lidas y) Tj ET
+0.14 0.17 0.21 rg BT /F1 9.4 Tf 1 0 0 1 187 491.00 Tm (cu\341l es el estado actual del registro.) Tj ET
+0.99 0.99 0.99 rg 48 445 499 38 re f
+0.09 0.32 0.46 rg BT /F2 9.4 Tf 1 0 0 1 53 475.00 Tm (8. Miner\355a) Tj ET
+0.14 0.17 0.21 rg BT /F1 9.4 Tf 1 0 0 1 187 475.00 Tm (Proceso por el que los nodos mineros compiten para resolver problemas) Tj ET
+0.14 0.17 0.21 rg BT /F1 9.4 Tf 1 0 0 1 187 464.00 Tm (matem\341ticos complejos, validar transacciones y agregar bloques en una cadena de) Tj ET
+0.14 0.17 0.21 rg BT /F1 9.4 Tf 1 0 0 1 187 453.00 Tm (prueba de trabajo.) Tj ET
+0.91 0.95 0.97 rg 48 418 499 27 re f
+0.09 0.32 0.46 rg BT /F2 9.4 Tf 1 0 0 1 53 437.00 Tm (9. Hash criptogr\341fico) Tj ET
+0.14 0.17 0.21 rg BT /F1 9.4 Tf 1 0 0 1 187 437.00 Tm (Funci\363n matem\341tica que convierte cualquier entrada en una cadena de caracteres) Tj ET
+0.14 0.17 0.21 rg BT /F1 9.4 Tf 1 0 0 1 187 426.00 Tm (de tama\361o fijo. Se utiliza para vincular bloques y proteger datos.) Tj ET
+0.99 0.99 0.99 rg 48 391 499 27 re f
+0.09 0.32 0.46 rg BT /F2 9.4 Tf 1 0 0 1 53 410.00 Tm (10. Inmutabilidad) Tj ET
+0.14 0.17 0.21 rg BT /F1 9.4 Tf 1 0 0 1 187 410.00 Tm (Propiedad que impide cambiar, alterar o eliminar los datos registrados una vez) Tj ET
+0.14 0.17 0.21 rg BT /F1 9.4 Tf 1 0 0 1 187 399.00 Tm (a\361adidos.) Tj ET
+0.91 0.95 0.97 rg 48 364 499 27 re f
+0.09 0.32 0.46 rg BT /F2 9.4 Tf 1 0 0 1 53 383.00 Tm (11. Transparencia) Tj ET
+0.14 0.17 0.21 rg BT /F1 9.4 Tf 1 0 0 1 187 383.00 Tm (Cualidad que permite a los participantes ver y verificar el mismo historial de) Tj ET
+0.14 0.17 0.21 rg BT /F1 9.4 Tf 1 0 0 1 187 372.00 Tm (transacciones.) Tj ET
+0.99 0.99 0.99 rg 48 337 499 27 re f
+0.09 0.32 0.46 rg BT /F2 9.4 Tf 1 0 0 1 53 356.00 Tm (12. Contrato inteligente) Tj ET
+0.14 0.17 0.21 rg BT /F1 9.4 Tf 1 0 0 1 187 356.00 Tm (Programa almacenado en una cadena de bloques que hace cumplir y ejecuta) Tj ET
+0.14 0.17 0.21 rg BT /F1 9.4 Tf 1 0 0 1 187 345.00 Tm (autom\341ticamente las condiciones de un acuerdo cuando se satisfacen los requisitos.) Tj ET
+0.91 0.95 0.97 rg 48 299 499 38 re f
+0.09 0.32 0.46 rg BT /F2 9.4 Tf 1 0 0 1 53 329.00 Tm (13. Billetera) Tj ET
+0.14 0.17 0.21 rg BT /F1 9.4 Tf 1 0 0 1 187 329.00 Tm (Herramienta de software o hardware que almacena las claves privadas necesarias) Tj ET
+0.14 0.17 0.21 rg BT /F1 9.4 Tf 1 0 0 1 187 318.00 Tm (para acceder a las criptomonedas o los activos digitales de un usuario y) Tj ET
+0.14 0.17 0.21 rg BT /F1 9.4 Tf 1 0 0 1 187 307.00 Tm (gestionarlos.) Tj ET
+0.99 0.99 0.99 rg 48 272 499 27 re f
+0.09 0.32 0.46 rg BT /F2 9.4 Tf 1 0 0 1 53 291.00 Tm (14. Clave privada) Tj ET
+0.14 0.17 0.21 rg BT /F1 9.4 Tf 1 0 0 1 187 291.00 Tm (C\363digo criptogr\341fico secreto que permite a su propietario controlar una direcci\363n de) Tj ET
+0.14 0.17 0.21 rg BT /F1 9.4 Tf 1 0 0 1 187 280.00 Tm (la cadena de bloques y firmar transacciones.) Tj ET
+0.91 0.95 0.97 rg 48 245 499 27 re f
+0.09 0.32 0.46 rg BT /F2 9.4 Tf 1 0 0 1 53 264.00 Tm (15. Clave p\372blica) Tj ET
+0.14 0.17 0.21 rg BT /F1 9.4 Tf 1 0 0 1 187 264.00 Tm (C\363digo criptogr\341fico derivado de la clave privada que se comparte p\372blicamente y) Tj ET
+0.14 0.17 0.21 rg BT /F1 9.4 Tf 1 0 0 1 187 253.00 Tm (se emplea para recibir transacciones o verificar firmas.) Tj ET
+0.99 0.99 0.99 rg 48 218 499 27 re f
+0.09 0.32 0.46 rg BT /F2 9.4 Tf 1 0 0 1 53 237.00 Tm (16. Prueba de trabajo) Tj ET
+0.14 0.17 0.21 rg BT /F1 9.4 Tf 1 0 0 1 187 237.00 Tm (Mecanismo de consenso en el que los mineros realizan trabajo computacional para) Tj ET
+0.14 0.17 0.21 rg BT /F1 9.4 Tf 1 0 0 1 187 226.00 Tm (resolver un problema y obtener el derecho a a\361adir un bloque.) Tj ET
+0.91 0.95 0.97 rg 48 191 499 27 re f
+0.09 0.32 0.46 rg BT /F2 9.4 Tf 1 0 0 1 53 210.00 Tm (17. Prueba de participaci\363n) Tj ET
+0.14 0.17 0.21 rg BT /F1 9.4 Tf 1 0 0 1 187 210.00 Tm (Mecanismo de consenso que selecciona validadores para crear bloques en funci\363n) Tj ET
+0.14 0.17 0.21 rg BT /F1 9.4 Tf 1 0 0 1 187 199.00 Tm (de la cantidad de criptomonedas que poseen y ponen en participaci\363n.) Tj ET
+0.99 0.99 0.99 rg 48 164 499 27 re f
+0.09 0.32 0.46 rg BT /F2 9.4 Tf 1 0 0 1 53 183.00 Tm (18. Bifurcaci\363n) Tj ET
+0.14 0.17 0.21 rg BT /F1 9.4 Tf 1 0 0 1 187 183.00 Tm (Situaci\363n en la que la cadena se divide en dos caminos, temporalmente debido a) Tj ET
+0.14 0.17 0.21 rg BT /F1 9.4 Tf 1 0 0 1 187 172.00 Tm (versiones distintas o de forma permanente al crear dos cadenas separadas.) Tj ET
+0.91 0.95 0.97 rg 48 137 499 27 re f
+0.09 0.32 0.46 rg BT /F2 9.4 Tf 1 0 0 1 53 156.00 Tm (19. Token) Tj ET
+0.14 0.17 0.21 rg BT /F1 9.4 Tf 1 0 0 1 187 156.00 Tm (Activo digital o unidad de valor emitida en una cadena de bloques, que suele) Tj ET
+0.14 0.17 0.21 rg BT /F1 9.4 Tf 1 0 0 1 187 145.00 Tm (representar una utilidad, un valor negociable o un activo espec\355fico.) Tj ET
+0.99 0.99 0.99 rg 48 110 499 27 re f
+0.09 0.32 0.46 rg BT /F2 9.4 Tf 1 0 0 1 53 129.00 Tm (20. Doble gasto) Tj ET
+0.14 0.17 0.21 rg BT /F1 9.4 Tf 1 0 0 1 187 129.00 Tm (Riesgo de usar la misma moneda digital o token m\341s de una vez. La cadena de) Tj ET
+0.14 0.17 0.21 rg BT /F1 9.4 Tf 1 0 0 1 187 118.00 Tm (bloques lo impide mediante el consenso y la validaci\363n de las transacciones.) Tj ET
+0.65 0.75 0.76 RG 49 38 m 547 38 l S
+0.09 0.32 0.46 rg BT /F1 9 Tf 1 0 0 1 49 23 Tm (Unidad 6 - Cadena de bloques) Tj ET
+BT /F1 9 Tf 1 0 0 1 533 23 Tm (1) Tj ET
+endstream
+endobj
+7 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595.2756 841.8898] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 8 0 R >>
+endobj
+8 0 obj
+<< /Length 3348 >>
+stream
+0.09 0.32 0.46 rg BT /F2 9 Tf 1 0 0 1 49 790 Tm (INGLES TECNICO / UNIDAD 6 / BLOCKCHAIN) Tj ET
+0.09 0.32 0.46 rg 0 0 595.2756 9 re f
+0.09 0.32 0.46 rg BT /F2 15 Tf 1 0 0 1 49 750.00 Tm (6.1. Definici\363n de cadena de bloques) Tj ET
+0.14 0.17 0.21 rg BT /F1 11 Tf 1 0 0 1 49 724.00 Tm (Una cadena de bloques es un registro digital descentralizado, distribuido y p\372blico que registra) Tj ET
+0.14 0.17 0.21 rg BT /F1 11 Tf 1 0 0 1 49 709.00 Tm (transacciones en muchas computadoras sin que puedan modificarse retroactivamente. Es una) Tj ET
+0.14 0.17 0.21 rg BT /F1 11 Tf 1 0 0 1 49 694.00 Tm (estructura matem\341tica que almacena datos de forma casi imposible de falsificar y funciona como un) Tj ET
+0.14 0.17 0.21 rg BT /F1 11 Tf 1 0 0 1 49 679.00 Tm (registro p\372blico y permanente al que solo se a\361aden datos.) Tj ET
+0.14 0.17 0.21 rg BT /F1 11 Tf 1 0 0 1 49 655.00 Tm (A diferencia de una base de datos tradicional controlada por una entidad, una cadena de bloques) Tj ET
+0.14 0.17 0.21 rg BT /F1 11 Tf 1 0 0 1 49 640.00 Tm (funciona en una red entre pares. Cada participante o nodo mantiene una copia del registro, y los) Tj ET
+0.14 0.17 0.21 rg BT /F1 11 Tf 1 0 0 1 49 625.00 Tm (mecanismos de consenso validan las actualizaciones sin depender de una autoridad central.) Tj ET
+0.14 0.17 0.21 rg BT /F1 11 Tf 1 0 0 1 49 601.00 Tm (La cadena de bloques almacena datos en computadoras conectadas y elimina la necesidad de que) Tj ET
+0.14 0.17 0.21 rg BT /F1 11 Tf 1 0 0 1 49 586.00 Tm (una sola autoridad controle los registros. El documento proyecta que el mercado mundial alcanzar\341) Tj ET
+0.14 0.17 0.21 rg BT /F1 11 Tf 1 0 0 1 49 571.00 Tm (los 47,96 mil millones de d\363lares en 2026, como se\361al de la r\341pida adopci\363n en distintas industrias.) Tj ET
+0.14 0.17 0.21 rg BT /F1 11 Tf 1 0 0 1 49 547.00 Tm (La criptograf\355a protege las transacciones y dificulta cambios no autorizados despu\351s del registro. La) Tj ET
+0.14 0.17 0.21 rg BT /F1 11 Tf 1 0 0 1 49 532.00 Tm (cadena de bloques se utiliza m\341s all\341 de las criptomonedas, en pagos, identidad digital, cadenas de) Tj ET
+0.14 0.17 0.21 rg BT /F1 11 Tf 1 0 0 1 49 517.00 Tm (suministro e infraestructura de inteligencia artificial.) Tj ET
+0.14 0.17 0.21 rg BT /F1 11 Tf 1 0 0 1 49 493.00 Tm (Es un sistema digital que registra datos en una red para que ninguna persona o empresa pueda) Tj ET
+0.14 0.17 0.21 rg BT /F1 11 Tf 1 0 0 1 49 478.00 Tm (alterar en secreto la informaci\363n hist\363rica. En t\351rminos sencillos, consiste en mantener un registro) Tj ET
+0.14 0.17 0.21 rg BT /F1 11 Tf 1 0 0 1 49 463.00 Tm (compartido en el que se verifica y almacena cada transacci\363n de manera que resulte muy dif\355cil) Tj ET
+0.14 0.17 0.21 rg BT /F1 11 Tf 1 0 0 1 49 448.00 Tm (manipularla.) Tj ET
+0.09 0.32 0.46 rg BT /F2 15 Tf 1 0 0 1 49 420.00 Tm (6.1.1. \277Cu\341l es el prop\363sito de la cadena de bloques?) Tj ET
+0.14 0.17 0.21 rg BT /F1 11 Tf 1 0 0 1 49 394.00 Tm (Su principal prop\363sito es almacenar y verificar datos de manera segura sin una autoridad central que) Tj ET
+0.14 0.17 0.21 rg BT /F1 11 Tf 1 0 0 1 49 379.00 Tm (controle el proceso. Crea registros transparentes que) Tj ET
+0.65 0.75 0.76 RG 49 38 m 547 38 l S
+0.09 0.32 0.46 rg BT /F1 9 Tf 1 0 0 1 49 23 Tm (Unidad 6 - Cadena de bloques) Tj ET
+BT /F1 9 Tf 1 0 0 1 533 23 Tm (2) Tj ET
+endstream
+endobj
+9 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595.2756 841.8898] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 10 0 R >>
+endobj
+10 0 obj
+<< /Length 2921 >>
+stream
+0.09 0.32 0.46 rg BT /F2 9 Tf 1 0 0 1 49 790 Tm (INGLES TECNICO / UNIDAD 6 / BLOCKCHAIN) Tj ET
+0.09 0.32 0.46 rg 0 0 595.2756 9 re f
+0.14 0.17 0.21 rg BT /F1 11 Tf 1 0 0 1 49 750.00 Tm (varios usuarios pueden comprobar con confianza, al tiempo que se reduce el riesgo de fraude,) Tj ET
+0.14 0.17 0.21 rg BT /F1 11 Tf 1 0 0 1 49 735.00 Tm (cambios no autorizados o puntos \372nicos de fallo.) Tj ET
+0.09 0.32 0.46 rg BT /F2 15 Tf 1 0 0 1 49 707.00 Tm (6.1.2. \277La cadena de bloques es lo mismo que Bitcoin?) Tj ET
+0.14 0.17 0.21 rg BT /F1 11 Tf 1 0 0 1 49 681.00 Tm (La cadena de bloques es la tecnolog\355a que registra y verifica transacciones, mientras que Bitcoin es) Tj ET
+0.14 0.17 0.21 rg BT /F1 11 Tf 1 0 0 1 49 666.00 Tm (una criptomoneda construida sobre ella. Bitcoin fue su primera aplicaci\363n pr\341ctica exitosa cuando) Tj ET
+0.14 0.17 0.21 rg BT /F1 11 Tf 1 0 0 1 49 651.00 Tm (Satoshi Nakamoto lo lanz\363 en 2009. Hoy la tecnolog\355a sirve para muchas otras aplicaciones.) Tj ET
+0.09 0.32 0.46 rg BT /F2 15 Tf 1 0 0 1 49 623.00 Tm (6.1.3. \277La cadena de bloques es lo mismo que una criptomoneda?) Tj ET
+0.14 0.17 0.21 rg BT /F1 11 Tf 1 0 0 1 49 597.00 Tm (Las criptomonedas son activos digitales utilizados para transferir valor. La cadena de bloques es la) Tj ET
+0.14 0.17 0.21 rg BT /F1 11 Tf 1 0 0 1 49 582.00 Tm (tecnolog\355a que registra y protege esas transacciones. Muchas empresas usan cadenas de bloques) Tj ET
+0.14 0.17 0.21 rg BT /F1 11 Tf 1 0 0 1 49 567.00 Tm (para administrar identidades, historiales m\351dicos, seguimiento log\355stico y verificaci\363n de documentos) Tj ET
+0.14 0.17 0.21 rg BT /F1 11 Tf 1 0 0 1 49 552.00 Tm (sin usar criptomonedas.) Tj ET
+0.09 0.32 0.46 rg BT /F2 15 Tf 1 0 0 1 49 524.00 Tm (6.2. \277C\363mo funciona la cadena de bloques?) Tj ET
+0.14 0.17 0.21 rg BT /F1 11 Tf 1 0 0 1 49 498.00 Tm (El funcionamiento se entiende a partir de sus elementos b\341sicos: el registro distribuido y el sistema) Tj ET
+0.14 0.17 0.21 rg BT /F1 11 Tf 1 0 0 1 49 483.00 Tm (de bloques, transacciones y cadenas.) Tj ET
+0.09 0.32 0.46 rg BT /F2 15 Tf 1 0 0 1 49 455.00 Tm (Paso 1. Se inicia una transacci\363n) Tj ET
+0.14 0.17 0.21 rg BT /F1 11 Tf 1 0 0 1 49 429.00 Tm (El proceso comienza cuando se inicia una transacci\363n en la red. Una transacci\363n consiste en enviar) Tj ET
+0.14 0.17 0.21 rg BT /F1 11 Tf 1 0 0 1 49 414.00 Tm (informaci\363n de una parte a otra. El tipo de datos depende de la aplicaci\363n. Si se env\355a Bitcoin a otro) Tj ET
+0.14 0.17 0.21 rg BT /F1 11 Tf 1 0 0 1 49 399.00 Tm (usuario, se registran detalles como la direcci\363n del remitente, la direcci\363n del destinatario y el) Tj ET
+0.14 0.17 0.21 rg BT /F1 11 Tf 1 0 0 1 49 384.00 Tm (importe. En otras aplicaciones,) Tj ET
+0.65 0.75 0.76 RG 49 38 m 547 38 l S
+0.09 0.32 0.46 rg BT /F1 9 Tf 1 0 0 1 49 23 Tm (Unidad 6 - Cadena de bloques) Tj ET
+BT /F1 9 Tf 1 0 0 1 533 23 Tm (3) Tj ET
+endstream
+endobj
+11 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595.2756 841.8898] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 12 0 R >>
+endobj
+12 0 obj
+<< /Length 2841 >>
+stream
+0.09 0.32 0.46 rg BT /F2 9 Tf 1 0 0 1 49 790 Tm (INGLES TECNICO / UNIDAD 6 / BLOCKCHAIN) Tj ET
+0.09 0.32 0.46 rg 0 0 595.2756 9 re f
+0.14 0.17 0.21 rg BT /F1 11 Tf 1 0 0 1 49 750.00 Tm (las transacciones podr\355an verificar la propiedad de un documento digital o registrar datos de una) Tj ET
+0.14 0.17 0.21 rg BT /F1 11 Tf 1 0 0 1 49 735.00 Tm (cadena de suministro en vez de transferir dinero. En esta etapa, son solicitudes pendientes de) Tj ET
+0.14 0.17 0.21 rg BT /F1 11 Tf 1 0 0 1 49 720.00 Tm (aprobaci\363n. La red necesita verificar de manera independiente la informaci\363n antes de aceptarla. As\355) Tj ET
+0.14 0.17 0.21 rg BT /F1 11 Tf 1 0 0 1 49 705.00 Tm (se evita depender de un banco o de una empresa para aprobar manualmente la transferencia.) Tj ET
+0.09 0.32 0.46 rg BT /F2 15 Tf 1 0 0 1 49 677.00 Tm (Paso 2. La transacci\363n se transmite a la red) Tj ET
+0.14 0.17 0.21 rg BT /F1 11 Tf 1 0 0 1 49 651.00 Tm (Tras enviar la transacci\363n, la informaci\363n se distribuye entre computadoras conectadas que se) Tj ET
+0.14 0.17 0.21 rg BT /F1 11 Tf 1 0 0 1 49 636.00 Tm (comunican continuamente. Los participantes reciben la misma solicitud casi al mismo tiempo. A) Tj ET
+0.14 0.17 0.21 rg BT /F1 11 Tf 1 0 0 1 49 621.00 Tm (diferencia de un sistema de pagos tradicional con procesamiento interno en un banco, la) Tj ET
+0.14 0.17 0.21 rg BT /F1 11 Tf 1 0 0 1 49 606.00 Tm (responsabilidad se reparte por toda la red. As\355 se dificulta que una parte altere los datos en secreto) Tj ET
+0.14 0.17 0.21 rg BT /F1 11 Tf 1 0 0 1 49 591.00 Tm (antes de la aprobaci\363n.) Tj ET
+0.09 0.32 0.46 rg BT /F2 15 Tf 1 0 0 1 49 563.00 Tm (Paso 3. Los nodos validan la transacci\363n) Tj ET
+0.14 0.17 0.21 rg BT /F1 11 Tf 1 0 0 1 49 537.00 Tm (Los nodos son las computadoras conectadas a la red. Examinan las transacciones y verifican que) Tj ET
+0.14 0.17 0.21 rg BT /F1 11 Tf 1 0 0 1 49 522.00 Tm (cumplan las reglas. Al enviar Bitcoin, por ejemplo, comprueban que la billetera tenga fondos) Tj ET
+0.14 0.17 0.21 rg BT /F1 11 Tf 1 0 0 1 49 507.00 Tm (suficientes y que el mismo activo digital no se est\351 gastando dos veces.) Tj ET
+0.14 0.17 0.21 rg BT /F1 11 Tf 1 0 0 1 49 483.00 Tm (La comprobaci\363n se realiza autom\341ticamente con reglas predefinidas. La transacci\363n no requiere) Tj ET
+0.14 0.17 0.21 rg BT /F1 11 Tf 1 0 0 1 49 468.00 Tm (revisi\363n manual por un empleado. La participaci\363n de miles de computadoras independientes ayuda) Tj ET
+0.14 0.17 0.21 rg BT /F1 11 Tf 1 0 0 1 49 453.00 Tm (a garantizar que los datos sean leg\355timos.) Tj ET
+0.09 0.32 0.46 rg BT /F2 15 Tf 1 0 0 1 49 425.00 Tm (Paso 4. La transacci\363n se agrega a un bloque) Tj ET
+0.65 0.75 0.76 RG 49 38 m 547 38 l S
+0.09 0.32 0.46 rg BT /F1 9 Tf 1 0 0 1 49 23 Tm (Unidad 6 - Cadena de bloques) Tj ET
+BT /F1 9 Tf 1 0 0 1 533 23 Tm (4) Tj ET
+endstream
+endobj
+13 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595.2756 841.8898] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 14 0 R >>
+endobj
+14 0 obj
+<< /Length 3323 >>
+stream
+0.09 0.32 0.46 rg BT /F2 9 Tf 1 0 0 1 49 790 Tm (INGLES TECNICO / UNIDAD 6 / BLOCKCHAIN) Tj ET
+0.09 0.32 0.46 rg 0 0 595.2756 9 re f
+0.14 0.17 0.21 rg BT /F1 11 Tf 1 0 0 1 49 750.00 Tm (Una vez aprobada, la transacci\363n se agrupa con otras ya verificadas. As\355 se forma un bloque, que) Tj ET
+0.14 0.17 0.21 rg BT /F1 11 Tf 1 0 0 1 49 735.00 Tm (funciona como una p\341gina digital con actividad nueva pendiente de incorporarse al registro) Tj ET
+0.14 0.17 0.21 rg BT /F1 11 Tf 1 0 0 1 49 720.00 Tm (permanente. En vez de guardar una transacci\363n a la vez, la red re\372ne varias en lotes antes de) Tj ET
+0.14 0.17 0.21 rg BT /F1 11 Tf 1 0 0 1 49 705.00 Tm (actualizarse. El bloque contiene informaci\363n que permite identificar cu\341ndo entraron los datos al) Tj ET
+0.14 0.17 0.21 rg BT /F1 11 Tf 1 0 0 1 49 690.00 Tm (sistema. Despu\351s se prepara para a\361adirse a la cadena. Agrupar registros de esta forma ayuda a) Tj ET
+0.14 0.17 0.21 rg BT /F1 11 Tf 1 0 0 1 49 675.00 Tm (ordenar mucha actividad y a mantener un historial preciso.) Tj ET
+0.09 0.32 0.46 rg BT /F2 15 Tf 1 0 0 1 49 647.00 Tm (Paso 5. El bloque se enlaza con la cadena) Tj ET
+0.14 0.17 0.21 rg BT /F1 11 Tf 1 0 0 1 49 621.00 Tm (Cuando el bloque est\341 listo, se enlaza con los anteriores que ya est\341n en la red. Un hash) Tj ET
+0.14 0.17 0.21 rg BT /F1 11 Tf 1 0 0 1 49 606.00 Tm (criptogr\341fico conecta el bloque nuevo con el anterior. Esto forma la cadena que da nombre a la) Tj ET
+0.14 0.17 0.21 rg BT /F1 11 Tf 1 0 0 1 49 591.00 Tm (tecnolog\355a. Si alguien modifica informaci\363n de un bloque anterior, cambia su hash y se rompen los) Tj ET
+0.14 0.17 0.21 rg BT /F1 11 Tf 1 0 0 1 49 576.00 Tm (enlaces posteriores, lo que permite detectar la alteraci\363n. La transacci\363n pasa a formar parte del) Tj ET
+0.14 0.17 0.21 rg BT /F1 11 Tf 1 0 0 1 49 561.00 Tm (registro permanente compartido. Cada computadora participante actualiza su copia para mantenerla) Tj ET
+0.14 0.17 0.21 rg BT /F1 11 Tf 1 0 0 1 49 546.00 Tm (sincronizada.) Tj ET
+0.09 0.32 0.46 rg BT /F2 15 Tf 1 0 0 1 49 518.00 Tm (6.2.1. Concepto de registro distribuido) Tj ET
+0.14 0.17 0.21 rg BT /F1 11 Tf 1 0 0 1 49 492.00 Tm (Un registro distribuido es una base de datos compartida y replicada entre varios nodos, sitios o) Tj ET
+0.14 0.17 0.21 rg BT /F1 11 Tf 1 0 0 1 49 477.00 Tm (instituciones. Sin una autoridad central, cada nodo actualiza su propia copia seg\372n un algoritmo de) Tj ET
+0.14 0.17 0.21 rg BT /F1 11 Tf 1 0 0 1 49 462.00 Tm (consenso que mantiene la replicaci\363n en la red. La cadena de bloques es un tipo de tecnolog\355a de) Tj ET
+0.14 0.17 0.21 rg BT /F1 11 Tf 1 0 0 1 49 447.00 Tm (registro distribuido \(DLT\). Otras tecnolog\355as DLT no organizan los registros en cadenas de bloques.) Tj ET
+0.14 0.17 0.21 rg BT /F1 11 Tf 1 0 0 1 49 432.00 Tm (La ventaja principal es proteger la seguridad y la integridad del registro entre participantes que) Tj ET
+0.14 0.17 0.21 rg BT /F1 11 Tf 1 0 0 1 49 417.00 Tm (podr\355an no confiar entre s\355, sin un intermediario central.) Tj ET
+0.09 0.32 0.46 rg BT /F2 15 Tf 1 0 0 1 49 389.00 Tm (6.2.2. Bloques, transacciones y cadenas) Tj ET
+0.65 0.75 0.76 RG 49 38 m 547 38 l S
+0.09 0.32 0.46 rg BT /F1 9 Tf 1 0 0 1 49 23 Tm (Unidad 6 - Cadena de bloques) Tj ET
+BT /F1 9 Tf 1 0 0 1 533 23 Tm (5) Tj ET
+endstream
+endobj
+15 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595.2756 841.8898] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 16 0 R >>
+endobj
+16 0 obj
+<< /Length 2984 >>
+stream
+0.09 0.32 0.46 rg BT /F2 9 Tf 1 0 0 1 49 790 Tm (INGLES TECNICO / UNIDAD 6 / BLOCKCHAIN) Tj ET
+0.09 0.32 0.46 rg 0 0 595.2756 9 re f
+0.14 0.17 0.21 rg BT /F1 11 Tf 1 0 0 1 49 750.00 Tm (Una cadena de bloques organiza los datos en bloques, es decir, lotes de transacciones. Al iniciar una) Tj ET
+0.14 0.17 0.21 rg BT /F1 11 Tf 1 0 0 1 49 735.00 Tm (transacci\363n, esta se difunde a los nodos, que la validan seg\372n reglas predefinidas. Los validadores o) Tj ET
+0.14 0.17 0.21 rg BT /F1 11 Tf 1 0 0 1 49 720.00 Tm (mineros agrupan las transacciones v\341lidas en un bloque. El bloque incluye el lote de transacciones,) Tj ET
+0.14 0.17 0.21 rg BT /F1 11 Tf 1 0 0 1 49 705.00 Tm (una marca de tiempo y el hash criptogr\341fico del bloque anterior, tambi\351n llamado hash padre.) Tj ET
+0.14 0.17 0.21 rg BT /F1 11 Tf 1 0 0 1 49 681.00 Tm (El hash padre crea la cadena. Como el hash del bloque previo se incluye en el actual, los bloques) Tj ET
+0.14 0.17 0.21 rg BT /F1 11 Tf 1 0 0 1 49 666.00 Tm (quedan enlazados criptogr\341ficamente. Al alterar los datos de un bloque anterior, cambiar\355a su hash,) Tj ET
+0.14 0.17 0.21 rg BT /F1 11 Tf 1 0 0 1 49 651.00 Tm (se romper\355a el enlace y quedar\355an invalidados los bloques posteriores. La estructura permite detectar) Tj ET
+0.14 0.17 0.21 rg BT /F1 11 Tf 1 0 0 1 49 636.00 Tm (alteraciones y hace que el registro sea, en la pr\341ctica, inmutable. En una red segura de prueba de) Tj ET
+0.14 0.17 0.21 rg BT /F1 11 Tf 1 0 0 1 49 621.00 Tm (trabajo, modificar el registro exigir\355a volver a calcular la prueba de trabajo de ese bloque y de todos) Tj ET
+0.14 0.17 0.21 rg BT /F1 11 Tf 1 0 0 1 49 606.00 Tm (los posteriores, lo que resulta computacionalmente inviable.) Tj ET
+0.09 0.32 0.46 rg BT /F2 15 Tf 1 0 0 1 49 578.00 Tm (6.2.3. \277Qu\351 son los nodos?) Tj ET
+0.14 0.17 0.21 rg BT /F1 11 Tf 1 0 0 1 49 552.00 Tm (Los nodos son computadoras conectadas a la cadena que verifican las transacciones y mantienen) Tj ET
+0.14 0.17 0.21 rg BT /F1 11 Tf 1 0 0 1 49 537.00 Tm (copias del registro compartido. Cuando se env\355an datos, comprueban que las transacciones cumplan) Tj ET
+0.14 0.17 0.21 rg BT /F1 11 Tf 1 0 0 1 49 522.00 Tm (las reglas del sistema. Tambi\351n se comunican para que sus participantes vean el estado actualizado) Tj ET
+0.14 0.17 0.21 rg BT /F1 11 Tf 1 0 0 1 49 507.00 Tm (de la red. Sin nodos, el sistema perder\355a su estructura descentralizada y depender\355a de una autoridad) Tj ET
+0.14 0.17 0.21 rg BT /F1 11 Tf 1 0 0 1 49 492.00 Tm (central.) Tj ET
+0.14 0.17 0.21 rg BT /F1 11 Tf 1 0 0 1 49 468.00 Tm (Los nodos son las computadoras o los servidores que participan en la red. Cada nodo mantiene una) Tj ET
+0.14 0.17 0.21 rg BT /F1 11 Tf 1 0 0 1 49 453.00 Tm (copia del registro y ayuda a validar y propagar transacciones y bloques.) Tj ET
+0.65 0.75 0.76 RG 49 38 m 547 38 l S
+0.09 0.32 0.46 rg BT /F1 9 Tf 1 0 0 1 49 23 Tm (Unidad 6 - Cadena de bloques) Tj ET
+BT /F1 9 Tf 1 0 0 1 533 23 Tm (6) Tj ET
+endstream
+endobj
+17 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595.2756 841.8898] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 18 0 R >>
+endobj
+18 0 obj
+<< /Length 2785 >>
+stream
+0.09 0.32 0.46 rg BT /F2 9 Tf 1 0 0 1 49 790 Tm (INGLES TECNICO / UNIDAD 6 / BLOCKCHAIN) Tj ET
+0.09 0.32 0.46 rg 0 0 595.2756 9 re f
+0.14 0.17 0.21 rg BT /F1 11 Tf 1 0 0 1 49 750.00 Tm (Miner\355a. En las cadenas de prueba de trabajo, como Bitcoin, los mineros compiten para resolver un) Tj ET
+0.14 0.17 0.21 rg BT /F1 11 Tf 1 0 0 1 49 735.00 Tm (problema matem\341tico complejo. El primero que encuentra una soluci\363n v\341lida obtiene el derecho a) Tj ET
+0.14 0.17 0.21 rg BT /F1 11 Tf 1 0 0 1 49 720.00 Tm (a\361adir el siguiente bloque y recibe criptomonedas reci\351n emitidas y comisiones de transacci\363n. Este) Tj ET
+0.14 0.17 0.21 rg BT /F1 11 Tf 1 0 0 1 49 705.00 Tm (proceso protege la red y hace costosa su alteraci\363n.) Tj ET
+0.14 0.17 0.21 rg BT /F1 11 Tf 1 0 0 1 49 681.00 Tm (Hash criptogr\341fico. Una funci\363n matem\341tica de hash toma cualquier entrada y produce una cadena) Tj ET
+0.14 0.17 0.21 rg BT /F1 11 Tf 1 0 0 1 49 666.00 Tm (de tama\361o fijo, llamada resumen o huella digital. Se usa para enlazar los bloques, generar) Tj ET
+0.14 0.17 0.21 rg BT /F1 11 Tf 1 0 0 1 49 651.00 Tm (direcciones y proteger datos. Incluso un cambio m\355nimo en la entrada produce una salida muy distinta) Tj ET
+0.14 0.17 0.21 rg BT /F1 11 Tf 1 0 0 1 49 636.00 Tm (e impredecible, lo que permite detectar manipulaciones.) Tj ET
+0.09 0.32 0.46 rg BT /F2 15 Tf 1 0 0 1 49 608.00 Tm (6.3. Tipos de cadenas de bloques) Tj ET
+0.14 0.17 0.21 rg BT /F1 11 Tf 1 0 0 1 49 582.00 Tm (El documento distingue al menos cuatro tipos destacados en 2024: cadenas p\372blicas, privadas,) Tj ET
+0.14 0.17 0.21 rg BT /F1 11 Tf 1 0 0 1 49 567.00 Tm (h\355bridas y de consorcio.) Tj ET
+0.14 0.17 0.21 rg BT /F1 11 Tf 1 0 0 1 49 543.00 Tm (Cadenas p\372blicas. Se puede acceder a la red sin solicitar aprobaci\363n. Las transacciones son visibles) Tj ET
+0.14 0.17 0.21 rg BT /F1 11 Tf 1 0 0 1 49 528.00 Tm (en el registro distribuido, lo que favorece la transparencia y reduce la dependencia del control central.) Tj ET
+0.14 0.17 0.21 rg BT /F1 11 Tf 1 0 0 1 49 513.00 Tm (El acceso abierto resulta \372til cuando la confianza debe provenir de la propia red.) Tj ET
+0.14 0.17 0.21 rg BT /F1 11 Tf 1 0 0 1 49 489.00 Tm (Cadenas privadas. Restringen el acceso a usuarios autorizados. Los registros de transacciones no) Tj ET
+0.14 0.17 0.21 rg BT /F1 11 Tf 1 0 0 1 49 474.00 Tm (son p\372blicos, lo que protege la informaci\363n sensible. El acceso controlado resulta \372til cuando la) Tj ET
+0.14 0.17 0.21 rg BT /F1 11 Tf 1 0 0 1 49 459.00 Tm (privacidad y la seguridad interna tienen prioridad sobre la descentralizaci\363n.) Tj ET
+0.65 0.75 0.76 RG 49 38 m 547 38 l S
+0.09 0.32 0.46 rg BT /F1 9 Tf 1 0 0 1 49 23 Tm (Unidad 6 - Cadena de bloques) Tj ET
+BT /F1 9 Tf 1 0 0 1 533 23 Tm (7) Tj ET
+endstream
+endobj
+19 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595.2756 841.8898] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 20 0 R >>
+endobj
+20 0 obj
+<< /Length 3014 >>
+stream
+0.09 0.32 0.46 rg BT /F2 9 Tf 1 0 0 1 49 790 Tm (INGLES TECNICO / UNIDAD 6 / BLOCKCHAIN) Tj ET
+0.09 0.32 0.46 rg 0 0 595.2756 9 re f
+0.14 0.17 0.21 rg BT /F1 11 Tf 1 0 0 1 49 750.00 Tm (Cadenas de consorcio. Distribuyen el control entre varios grupos de confianza en vez de concentrarlo) Tj ET
+0.14 0.17 0.21 rg BT /F1 11 Tf 1 0 0 1 49 735.00 Tm (en un propietario. El acceso sigue limitado, pero varias entidades comparten la gobernanza y la) Tj ET
+0.14 0.17 0.21 rg BT /F1 11 Tf 1 0 0 1 49 720.00 Tm (validaci\363n. Esto facilita la colaboraci\363n segura entre organizaciones.) Tj ET
+0.14 0.17 0.21 rg BT /F1 11 Tf 1 0 0 1 49 696.00 Tm (Cadenas h\355bridas. Combinan transparencia p\372blica y controles privados de acceso. Algunos registros) Tj ET
+0.14 0.17 0.21 rg BT /F1 11 Tf 1 0 0 1 49 681.00 Tm (est\341n abiertos a la verificaci\363n y otros permanecen restringidos seg\372n las reglas de la red. Esta) Tj ET
+0.14 0.17 0.21 rg BT /F1 11 Tf 1 0 0 1 49 666.00 Tm (arquitectura ayuda a equilibrar la privacidad con las ventajas de seguridad de la tecnolog\355a.) Tj ET
+0.09 0.32 0.46 rg BT /F2 15 Tf 1 0 0 1 49 638.00 Tm (6.4. Beneficios de la cadena de bloques) Tj ET
+0.14 0.17 0.21 rg BT /F1 11 Tf 1 0 0 1 49 612.00 Tm (La adopci\363n de la cadena de bloques sigue creciendo porque aborda problemas de confianza,) Tj ET
+0.14 0.17 0.21 rg BT /F1 11 Tf 1 0 0 1 49 597.00 Tm (seguridad y gesti\363n de datos. Sus principales ventajas se relacionan con verificar y almacenar) Tj ET
+0.14 0.17 0.21 rg BT /F1 11 Tf 1 0 0 1 49 582.00 Tm (informaci\363n sin depender de una autoridad \372nica.) Tj ET
+0.14 0.17 0.21 rg BT /F1 11 Tf 1 0 0 1 49 558.00 Tm (Descentralizaci\363n. Reduce la dependencia de una sola empresa que controle los datos o apruebe) Tj ET
+0.14 0.17 0.21 rg BT /F1 11 Tf 1 0 0 1 49 543.00 Tm (transacciones.) Tj ET
+0.14 0.17 0.21 rg BT /F1 11 Tf 1 0 0 1 49 519.00 Tm (Transparencia. Permite verificar los registros y facilita detectar cambios ocultos.) Tj ET
+0.14 0.17 0.21 rg BT /F1 11 Tf 1 0 0 1 49 495.00 Tm (Seguridad. Protege la informaci\363n con verificaci\363n criptogr\341fica y registros resistentes a) Tj ET
+0.14 0.17 0.21 rg BT /F1 11 Tf 1 0 0 1 49 480.00 Tm (manipulaciones.) Tj ET
+0.14 0.17 0.21 rg BT /F1 11 Tf 1 0 0 1 49 456.00 Tm (Inmutabilidad. Hace muy dif\355cil modificar registros hist\363ricos despu\351s de su confirmaci\363n.) Tj ET
+0.14 0.17 0.21 rg BT /F1 11 Tf 1 0 0 1 49 432.00 Tm (Automatizaci\363n. Utiliza contratos inteligentes para ejecutar acuerdos digitales sin demoras de) Tj ET
+0.14 0.17 0.21 rg BT /F1 11 Tf 1 0 0 1 49 417.00 Tm (procesamiento manual.) Tj ET
+0.14 0.17 0.21 rg BT /F1 11 Tf 1 0 0 1 49 393.00 Tm (Liquidaci\363n m\341s r\341pida. Reduce las esperas habituales en sistemas tradicionales de pago y) Tj ET
+0.14 0.17 0.21 rg BT /F1 11 Tf 1 0 0 1 49 378.00 Tm (verificaci\363n.) Tj ET
+0.65 0.75 0.76 RG 49 38 m 547 38 l S
+0.09 0.32 0.46 rg BT /F1 9 Tf 1 0 0 1 49 23 Tm (Unidad 6 - Cadena de bloques) Tj ET
+BT /F1 9 Tf 1 0 0 1 533 23 Tm (8) Tj ET
+endstream
+endobj
+21 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595.2756 841.8898] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 22 0 R >>
+endobj
+22 0 obj
+<< /Length 3690 >>
+stream
+0.09 0.32 0.46 rg BT /F2 9 Tf 1 0 0 1 49 790 Tm (INGLES TECNICO / UNIDAD 6 / BLOCKCHAIN) Tj ET
+0.09 0.32 0.46 rg 0 0 595.2756 9 re f
+0.14 0.17 0.21 rg BT /F1 11 Tf 1 0 0 1 49 750.00 Tm (Costos menores. Elimina intermediarios innecesarios que normalmente elevan las comisiones de) Tj ET
+0.14 0.17 0.21 rg BT /F1 11 Tf 1 0 0 1 49 735.00 Tm (transacci\363n.) Tj ET
+0.14 0.17 0.21 rg BT /F1 11 Tf 1 0 0 1 49 711.00 Tm (Trazabilidad. Crea registros permanentes que mejoran el seguimiento en cadenas de suministro y) Tj ET
+0.14 0.17 0.21 rg BT /F1 11 Tf 1 0 0 1 49 696.00 Tm (sistemas digitales.) Tj ET
+0.09 0.32 0.46 rg BT /F2 15 Tf 1 0 0 1 49 668.00 Tm (6.4.1. Limitaciones de la cadena de bloques) Tj ET
+0.14 0.17 0.21 rg BT /F1 11 Tf 1 0 0 1 49 642.00 Tm (Aunque la tecnolog\355a resuelve problemas importantes, persisten limitaciones t\351cnicas y pr\341cticas que) Tj ET
+0.14 0.17 0.21 rg BT /F1 11 Tf 1 0 0 1 49 627.00 Tm (ralentizan su adopci\363n.) Tj ET
+0.14 0.17 0.21 rg BT /F1 11 Tf 1 0 0 1 49 603.00 Tm (L\355mites de escalabilidad. La red suele ralentizarse cuando crece el volumen de transacciones durante) Tj ET
+0.14 0.17 0.21 rg BT /F1 11 Tf 1 0 0 1 49 588.00 Tm (per\355odos de alta demanda.) Tj ET
+0.14 0.17 0.21 rg BT /F1 11 Tf 1 0 0 1 49 564.00 Tm (Consumo elevado de energ\355a. Algunos sistemas de validaci\363n requieren gran potencia de c\363mputo) Tj ET
+0.14 0.17 0.21 rg BT /F1 11 Tf 1 0 0 1 49 549.00 Tm (para asegurar la red.) Tj ET
+0.14 0.17 0.21 rg BT /F1 11 Tf 1 0 0 1 49 525.00 Tm (Incertidumbre regulatoria. Las diferencias y cambios legislativos complican el cumplimiento para) Tj ET
+0.14 0.17 0.21 rg BT /F1 11 Tf 1 0 0 1 49 510.00 Tm (desarrolladores y empresas.) Tj ET
+0.14 0.17 0.21 rg BT /F1 11 Tf 1 0 0 1 49 486.00 Tm (Errores permanentes. Es dif\355cil revertir datos incorrectos una vez confirmados en el registro.) Tj ET
+0.09 0.32 0.46 rg BT /F2 15 Tf 1 0 0 1 49 458.00 Tm (6.5. Aplicaciones m\341s all\341 de las criptomonedas) Tj ET
+0.14 0.17 0.21 rg BT /F1 11 Tf 1 0 0 1 49 432.00 Tm (La descentralizaci\363n, la transparencia y la inmutabilidad hacen que esta tecnolog\355a sea \372til mucho) Tj ET
+0.14 0.17 0.21 rg BT /F1 11 Tf 1 0 0 1 49 417.00 Tm (m\341s all\341 del dinero digital.) Tj ET
+0.09 0.32 0.46 rg BT /F2 15 Tf 1 0 0 1 49 389.00 Tm (6.5.1. Gesti\363n de la cadena de suministro) Tj ET
+0.14 0.17 0.21 rg BT /F1 11 Tf 1 0 0 1 49 363.00 Tm (En las cadenas de suministro tradicionales puede haber poca transparencia, datos manipulables y) Tj ET
+0.14 0.17 0.21 rg BT /F1 11 Tf 1 0 0 1 49 348.00 Tm (trazabilidad limitada entre las partes. Un registro compartido en el que las alteraciones se detectan) Tj ET
+0.14 0.17 0.21 rg BT /F1 11 Tf 1 0 0 1 49 333.00 Tm (puede ser consultado por productores, distribuidores, comercios y clientes. Cada etapa del ciclo de) Tj ET
+0.14 0.17 0.21 rg BT /F1 11 Tf 1 0 0 1 49 318.00 Tm (vida de un producto, desde su fabricaci\363n hasta su entrega, se puede registrar de manera verificable) Tj ET
+0.14 0.17 0.21 rg BT /F1 11 Tf 1 0 0 1 49 303.00 Tm (y resistente a cambios. Esto facilita el seguimiento en tiempo real, ayuda a combatir las) Tj ET
+0.14 0.17 0.21 rg BT /F1 11 Tf 1 0 0 1 49 288.00 Tm (falsificaciones, especialmente en alimentos, medicamentos y art\355culos de lujo, y mejora la confianza y) Tj ET
+0.14 0.17 0.21 rg BT /F1 11 Tf 1 0 0 1 49 273.00 Tm (la rendici\363n de cuentas al eliminar puntos \372nicos de fallo.) Tj ET
+0.09 0.32 0.46 rg BT /F2 15 Tf 1 0 0 1 49 245.00 Tm (Identidad digital y sistemas de votaci\363n) Tj ET
+0.65 0.75 0.76 RG 49 38 m 547 38 l S
+0.09 0.32 0.46 rg BT /F1 9 Tf 1 0 0 1 49 23 Tm (Unidad 6 - Cadena de bloques) Tj ET
+BT /F1 9 Tf 1 0 0 1 533 23 Tm (9) Tj ET
+endstream
+endobj
+23 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595.2756 841.8898] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 24 0 R >>
+endobj
+24 0 obj
+<< /Length 2333 >>
+stream
+0.09 0.32 0.46 rg BT /F2 9 Tf 1 0 0 1 49 790 Tm (INGLES TECNICO / UNIDAD 6 / BLOCKCHAIN) Tj ET
+0.09 0.32 0.46 rg 0 0 595.2756 9 re f
+0.14 0.17 0.21 rg BT /F1 11 Tf 1 0 0 1 49 750.00 Tm (Identidad digital. Los sistemas tradicionales se basan en bases de datos centralizadas expuestas a) Tj ET
+0.14 0.17 0.21 rg BT /F1 11 Tf 1 0 0 1 49 735.00 Tm (filtraciones y robos de identidad. Los sistemas basados en cadenas de bloques permiten que las) Tj ET
+0.14 0.17 0.21 rg BT /F1 11 Tf 1 0 0 1 49 720.00 Tm (personas creen y controlen sus propios identificadores descentralizados \(DID\). Las identidades y) Tj ET
+0.14 0.17 0.21 rg BT /F1 11 Tf 1 0 0 1 49 705.00 Tm (credenciales se pueden almacenar como registros resistentes a alteraciones. Los contratos) Tj ET
+0.14 0.17 0.21 rg BT /F1 11 Tf 1 0 0 1 49 690.00 Tm (inteligentes automatizan la verificaci\363n y el control de acceso sin depender de terceros. Esto da a las) Tj ET
+0.14 0.17 0.21 rg BT /F1 11 Tf 1 0 0 1 49 675.00 Tm (personas m\341s control sobre sus datos y reduce el riesgo de falsificaci\363n.) Tj ET
+0.14 0.17 0.21 rg BT /F1 11 Tf 1 0 0 1 49 651.00 Tm (Sistemas de votaci\363n. La cadena de bloques se plantea como respuesta a problemas como el fraude,) Tj ET
+0.14 0.17 0.21 rg BT /F1 11 Tf 1 0 0 1 49 636.00 Tm (la falta de transparencia o la autenticaci\363n insuficiente de votantes. Un sistema de votaci\363n puede) Tj ET
+0.14 0.17 0.21 rg BT /F1 11 Tf 1 0 0 1 49 621.00 Tm (autenticar a los votantes mediante t\351cnicas criptogr\341ficas y verificaci\363n biom\351trica, por ejemplo,) Tj ET
+0.14 0.17 0.21 rg BT /F1 11 Tf 1 0 0 1 49 606.00 Tm (reconocimiento facial. Cada voto puede registrarse como una transacci\363n firmada criptogr\341ficamente) Tj ET
+0.14 0.17 0.21 rg BT /F1 11 Tf 1 0 0 1 49 591.00 Tm (en un registro inmutable, con un historial de auditor\355a permanente y resistente a manipulaciones.) Tj ET
+0.14 0.17 0.21 rg BT /F1 11 Tf 1 0 0 1 49 576.00 Tm (Separar la identidad del votante de los datos de la papeleta mediante enlaces basados en hashes) Tj ET
+0.14 0.17 0.21 rg BT /F1 11 Tf 1 0 0 1 49 561.00 Tm (puede preservar el anonimato y proteger la integridad del resultado.) Tj ET
+0.65 0.75 0.76 RG 49 38 m 547 38 l S
+0.09 0.32 0.46 rg BT /F1 9 Tf 1 0 0 1 49 23 Tm (Unidad 6 - Cadena de bloques) Tj ET
+BT /F1 9 Tf 1 0 0 1 533 23 Tm (10) Tj ET
+endstream
+endobj
+xref
+0 25
+0000000000 65535 f 
+0000000009 00000 n 
+0000000058 00000 n 
+0000000177 00000 n 
+0000000274 00000 n 
+0000000376 00000 n 
+0000000522 00000 n 
+0000009037 00000 n 
+0000009183 00000 n 
+0000012582 00000 n 
+0000012729 00000 n 
+0000015702 00000 n 
+0000015850 00000 n 
+0000018743 00000 n 
+0000018891 00000 n 
+0000022266 00000 n 
+0000022414 00000 n 
+0000025450 00000 n 
+0000025598 00000 n 
+0000028435 00000 n 
+0000028583 00000 n 
+0000031649 00000 n 
+0000031797 00000 n 
+0000035539 00000 n 
+0000035687 00000 n 
+trailer
+<< /Root 1 0 R /Size 25 >>
+startxref
+38072
+%%EOF

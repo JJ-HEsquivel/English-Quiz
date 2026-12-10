@@ -4,7 +4,7 @@
   /* ================= Data & constants ================= */
   var DATA = window.QUIZ_DATA || {};
   var ES = window.QUIZ_ES || {};
-  var UNIT_ORDER = ["u1", "u2", "u4", "u5", "u6"].filter(function (k) { return DATA[k]; });
+  var UNIT_ORDER = ["u1", "u2", "u4", "u5", "u6", "u7"].filter(function (k) { return DATA[k]; });
   var STORE_KEY = "tech-english-quiz-v1";
   var LANG_KEY = "tech-english-quiz-lang";
   var NOTES_KEY = "tech-english-quiz-notes-v1";

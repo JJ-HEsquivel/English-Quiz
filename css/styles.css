@@ -551,6 +551,9 @@ a { color: inherit; }
 .xq.is-ok { background: var(--ok-bg); border-color: var(--ok); }
 .xq.is-bad { background: var(--bad-bg); border-color: var(--bad); }
 .xq__fix { margin-top: 6px; font-size: 14px; font-weight: 650; color: var(--ok); }
+.mesa-source { margin-top: 6px; font-size: 14px; color: var(--ink-2); }
+.mesa-source a { color: var(--ink); text-underline-offset: 2px; }
+.mesa-source .linkbtn { padding: 0; }
 .real-badge {
   display: inline-block; margin-bottom: 6px;
   font-size: 12px; font-weight: 750; letter-spacing: .02em;

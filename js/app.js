@@ -80,6 +80,7 @@
       realLegend: "= this question was on the real exam (Inglés III, 13/08/2026).",
       onlyReal: function (n) { return "Show only the " + n + " questions from the real exam"; },
       examIntro: "Answer everything, then tap \u201cGrade my exam\u201d at the end to see your score and the correct answers.",
+      mesaTitle: "Mesa exam", mesaCopy: "Copy results for review", mesaUnscored: "Not scored. The printed options contain no correct definition.", mesaUnitSource: "Unit", mesaPageSource: "page",
       answeredOf: function (a, b) { return a + " of " + b + " answered"; },
       p1: "Part 1 · Matching", p2: "Part 2 · Word box", p3: "Part 3 · Multiple choice", p4: "Part 4 · Reading comprehension",
       grade: "Grade my exam", retry: "Try again", examScore: "Your score", correctIs: "Correct answer: ",
@@ -155,6 +156,7 @@
       realLegend: "= esta pregunta estuvo en el examen real (Inglés III, 13/08/2026).",
       onlyReal: function (n) { return "Mostrar solo las " + n + " preguntas del examen real"; },
       examIntro: "Responde todo y al final toca \u201cCalificar mi examen\u201d para ver tu nota y las respuestas correctas.",
+      mesaTitle: "Examen de mesa", mesaCopy: "Copiar resultados para revisión", mesaUnscored: "Sin puntaje. Las opciones impresas no incluyen una definición correcta.", mesaUnitSource: "Unidad", mesaPageSource: "página",
       answeredOf: function (a, b) { return a + " de " + b + " respondidas"; },
       p1: "Parte 1 · Relacionar", p2: "Parte 2 · Cuadro de palabras", p3: "Parte 3 · Opción múltiple", p4: "Parte 4 · Comprensión lectora",
       grade: "Calificar mi examen", retry: "Intentar de nuevo", examScore: "Tu nota", correctIs: "Respuesta correcta: ",
@@ -249,9 +251,14 @@
     setNote(u, k, cur ? cur.replace(/\s+$/, "") + "\n\n" + text : text);
   }
   function hlKey(u, p, l) { return u + "-" + p + (l === "es" ? "-es" : ""); }
-  function hlOf(u, p, l) { return notesDb.hl[hlKey(u, p, l)] || []; }
+  function hlOf(u, p, l) {
+    var key = hlKey(u, p, l), list = notesDb.hl[key] || [];
+    return l === "es" ? reviseSpanishHighlights(u, key, list, p) : list;
+  }
   function setHl(u, p, l, list) {
     var key = hlKey(u, p, l);
+    var revision = l === "es" && spanishRevision(u);
+    if (revision) list.forEach(function (mark) { mark.translationRevision = revision; });
     if (list.length) notesDb.hl[key] = list; else delete notesDb.hl[key];
     saveNotes();
   }
@@ -430,6 +437,7 @@
           h("h1", { text: T("appTitle") }),
           h("p", { text: T("hero") })),
         h("section", { class: "units" }, cards),
+        EXAMS.mesa ? h("section", { class: "docs-sec" }, examCard("mesa")) : null,
         h("p", { class: "foot" },
           T("saved"),
           h("button", { class: "linkbtn", type: "button", text: T("resetAll"), onclick: function () {
@@ -666,6 +674,43 @@
     if (l === "es") return window.QUIZ_READER_ES && window.QUIZ_READER_ES[u];
     return TEXT[u] && TEXT[u][l === "full-es" ? "es" : l];
   }
+  function spanishRevision(u) {
+    var data = pageData(u, "es");
+    return data && data.revision;
+  }
+  function reviseSpanishHighlights(u, key, list, page) {
+    var revision = spanishRevision(u);
+    if (!revision) return list;
+    var changed = false;
+    var updated = list.filter(function (mark) {
+      if ((!page && mark.l !== "es") || mark.translationRevision === revision) return true;
+      changed = true;
+      var items = pageData(u, "es").p[(page || mark.p) - 1];
+      var last = items && items.length - 1;
+      var selection = passageWords([[0, 0, 0, 0, mark.t || ""]], [[0, 0, 0, (mark.t || "").length]]);
+      var tokens = last >= 0 ? passageWords(items, [[0, 0, last, items[last][4].length]]) : [];
+      var matches = [];
+      if (selection.length) tokens.forEach(function (_, i) {
+        if (selection.every(function (word, j) { return tokens[i + j] && word.word === tokens[i + j].word; })) matches.push(i);
+      });
+      if (matches.length === 1) {
+        var start = matches[0];
+        mark.s = tokens[start].s;
+        mark.e = tokens[start + selection.length - 1].e;
+        mark.translationRevision = revision;
+        return true;
+      }
+      // Keep ambiguous or rewritten selections in exported backups.
+      if (!notesDb.retiredHighlights) notesDb.retiredHighlights = [];
+      notesDb.retiredHighlights.push({ key: key, mark: mark });
+      return false;
+    });
+    if (changed) {
+      notesDb.hl[key] = updated;
+      saveNotes();
+    }
+    return updated;
+  }
   function pageImg(u, l, attrs) {
     var d = pageData(u, l);
     attrs.width = "1000"; attrs.height = String(Math.round(1000 * (d ? d.r : 1.294)));
@@ -720,6 +765,7 @@
 
   function syncedOf(u) {
     var key = u + "-sync", list = notesDb.hl[key] || [];
+    list = reviseSpanishHighlights(u, key, list);
     if (!summaryPages[u] || !list.some(function (hl) { return !hl.pdfLayout; })) return list;
     var blocks = summaryPages[u];
     var updated = list.flatMap(function (hl) {
@@ -1133,6 +1179,8 @@
   function addHl(info, c) {
     var tl = info.layer._tl;
     var mark = { id: Date.now().toString(36) + Math.random().toString(36).slice(2, 6), s: info.s, e: info.e, c: c, t: info.text };
+    var revision = tl.l === "es" && spanishRevision(tl.u);
+    if (revision) mark.translationRevision = revision;
     if (tl.sync) {
       if (tl.noteUnit) mark.pdfLayout = true;
       mark.p = tl.p;
@@ -1235,12 +1283,14 @@
     var isEs = which === "es";
     var n = isEs ? d.fullEs : d.reader;
     var folder = isEs ? (d.fullEsFolder || "full-es") : "en";
+    var pageLang = isEs ? "full-es" : "en";
+    var ext = pageData(u, pageLang).ext || d.imageExt || "jpg";
     var pages = [];
     for (var i = 1; i <= n; i++) {
-      var img = pageImg(u, isEs ? "full-es" : "en", { src: "docs/" + u + "/" + folder + "/p" + pad(i) + "." + (d.imageExt || "jpg"), loading: i <= 2 ? "eager" : "lazy", decoding: "async",
+      var img = pageImg(u, pageLang, { src: "docs/" + u + "/" + folder + "/p" + pad(i) + "." + ext, loading: i <= 2 ? "eager" : "lazy", decoding: "async",
         alt: (isEs ? T("docEs") : T("docEn")) + " — " + T("pageOf")(i, n) });
       pages.push(h("figure", { class: "page" },
-        textPage(u, isEs ? "full-es" : "en", i, img, !isEs),
+        textPage(u, pageLang, i, img, !isEs),
         h("figcaption", { text: T("pageOf")(i, n) })));
     }
     app.replaceChildren(
@@ -1322,7 +1372,9 @@
     if (requestedLang === "en" || requestedLang === "es") readerLang[keyP] = requestedLang;
     var showEs = readerLang[keyP] === "es";
     var pageLang = showEs ? "es" : "en";
-    function src(l, i) { return "docs/" + u + "/" + l + "/p" + pad(i) + "." + (d.imageExt || "jpg"); }
+    function src(l, i) {
+      return "docs/" + u + "/" + l + "/p" + pad(i) + "." + (pageData(u, l).ext || d.imageExt || "jpg");
+    }
 
     var img = pageImg(u, pageLang, { class: "reader__img", src: src(pageLang, p), alt: T("pageOf")(p, n) + " — " + (showEs ? T("showingEs") : T("showingEn")),
       decoding: "async" });
@@ -1679,10 +1731,11 @@
   /* ---------- Practice exam (same format as the real exam) ---------- */
   var EXAMS = window.QUIZ_EXAMS || {};
   var examOnlyReal = false;
+  var MESA_COLOR = "#297895";
   // flat list of every question: id, number (1-55), part (0-3), answer key, real-exam number
   function examItems(u) {
     var ex = EXAMS[u], out = [], n = 0;
-    ex.match.a.forEach(function (it, i) { out.push({ id: "m" + i, n: ++n, sec: 0, k: it.k, real: it.real }); });
+    ex.match.a.forEach(function (it, i) { out.push({ id: "m" + i, n: ++n, sec: 0, k: it.k, real: it.real, accept: it.accept }); });
     ex.fill.forEach(function (bx, b) {
       bx.items.forEach(function (it, i) { out.push({ id: "f" + b + "_" + i, n: ++n, sec: 1, k: it.k, real: it.real }); });
     });
@@ -1696,33 +1749,40 @@
     if (!progress[u].exam) progress[u].exam = { a: {}, g: false };
     return progress[u].exam;
   }
+  function examCorrect(it, answer) {
+    return it.k !== null && (answer === it.k || !!(it.accept && it.accept.includes(answer)));
+  }
   function examScore(u) {
-    var st = examState(u), r = { c: 0, total: 0, answered: 0, by: [0, 0, 0, 0], tot: [0, 0, 0, 0] };
+    var st = examState(u), r = { c: 0, total: 0, max: 0, answered: 0, by: [0, 0, 0, 0], tot: [0, 0, 0, 0] };
     examItems(u).forEach(function (it) {
-      r.total++; r.tot[it.sec]++;
+      r.total++;
+      if (it.k !== null) { r.max++; r.tot[it.sec]++; }
       if (st.a[it.id] !== undefined) r.answered++;
-      if (st.a[it.id] === it.k) { r.c++; r.by[it.sec]++; }
+      if (examCorrect(it, st.a[it.id])) { r.c++; r.by[it.sec]++; }
     });
     return r;
   }
   function examCard(u) {
-    var unit = DATA[u], s = examScore(u), st = examState(u);
+    var mesa = u === "mesa", unit = DATA[u], s = examScore(u), st = examState(u);
+    var color = mesa ? MESA_COLOR : unit.color;
     var nReal = examItems(u).filter(function (x) { return x.real; }).length;
-    return h("a", { class: "level-card exam-card", href: "#/" + u + "/exam", style: "--c:" + unit.color },
+    return h("a", { class: "level-card exam-card", href: "#/" + u + "/exam", style: "--c:" + color },
       h("div", { class: "level-card__icon", html: ICONS.exam }),
       h("div", { class: "level-card__body" },
-        h("small", { text: T("examKicker")(s.total) }),
-        h("h3", { text: T("exam") }),
-        h("div", { class: "muted", style: "font-size:14px", text: T("examDesc") }),
+        h("small", { text: mesa ? "Inglés III · " + EXAMS[u].date + " · " + s.total : T("examKicker")(s.total) }),
+        h("h3", { text: T(mesa ? "mesaTitle" : "exam") }),
+        h("div", { class: "muted", style: "font-size:14px", text: mesa ? (lang === "es" ? "Examen digitalizado con corrección y referencias." : "Digitized exam with grading and source references.") : T("examDesc") }),
         nReal ? h("div", { class: "real-note", text: "📌 " + T("examReal")(nReal) }) : null,
-        h("div", { class: "bar-row" }, bar(s.answered / s.total, unit.color),
-          h("span", { text: st.g ? T("examScore") + ": " + s.c + "/" + s.total : s.answered + "/" + s.total }))),
+        h("div", { class: "bar-row" }, bar(s.answered / s.total, color),
+          h("span", { text: st.g ? T("examScore") + ": " + s.c + "/" + s.max : s.answered + "/" + s.total }))),
       h("span", { class: "chev", html: ICONS.chev }));
   }
 
   function viewExam(u) {
-    var unit = DATA[u], ex = EXAMS[u], st = examState(u), graded = st.g;
+    var mesa = u === "mesa", unit = DATA[u], ex = EXAMS[u], st = examState(u), graded = st.g;
+    var color = mesa ? MESA_COLOR : unit.color;
     var items = examItems(u), byId = {};
+    var report = [];
     items.forEach(function (it) { byId[it.id] = it; });
     var nReal = items.filter(function (x) { return x.real; }).length;
     var s = examScore(u);
@@ -1735,13 +1795,32 @@
     // one numbered question; fix = correct answer, shown after grading when the answer was wrong
     function item(id, body, fix) {
       var it = byId[id], a = st.a[id], cls = "xq" + (it.real ? " is-real" : "");
-      if (graded) cls += a === it.k ? " is-ok" : " is-bad";
+      var correct = examCorrect(it, a), gradeable = it.k !== null;
+      if (graded && gradeable) cls += correct ? " is-ok" : " is-bad";
+      var source = mesa && ex.sources[it.n], sourceLabel = source && sourceName(source);
+      if (graded && mesa) {
+        var answer = typeof a === "number" ? "ABCD".charAt(a) : typeof a === "boolean" ? (a ? "T" : "F") : a || "—";
+        report[it.n - 1] = it.n + ". " + answer + " · " + (!gradeable ? T("mesaUnscored") : correct ? "✓" : T("correctIs") + fix)
+          + "\n" + sourceLabel + ". " + source[3];
+      }
       return h("div", { class: cls },
         h("div", { class: "xq__n", text: it.n + "." }),
         h("div", { class: "xq__body" },
           it.real ? h("span", { class: "real-badge", title: T("realBadge") }, "📌 " + T("realQ")(it.real)) : null,
           body,
-          graded && a !== it.k ? h("div", { class: "xq__fix", text: T("correctIs") + fix }) : null));
+          graded && !gradeable ? h("p", { class: "muted", text: T("mesaUnscored") }) : null,
+          graded && gradeable && !correct ? h("div", { class: "xq__fix", text: T("correctIs") + fix }) : null,
+          graded && source ? h("p", { class: "mesa-source" }, sourceLink(source, sourceLabel), " ", source[3]) : null));
+    }
+    function sourceName(source) {
+      return source[0] ? T("mesaUnitSource") + " " + source[0] + " · " + T("mesaPageSource") + " " + source[1] + " · " + source[2] : source[2];
+    }
+    function sourceLink(source, label) {
+      if (source[0]) return h("a", { href: "#/u" + source[0] + "/read/" + source[1] + "/en", text: label });
+      if (source[1]) return h("button", { class: "linkbtn", type: "button", text: label, onclick: function () {
+        document.getElementById("mesa-reading-" + source[1]).scrollIntoView({ block: "center" });
+      } });
+      return h("strong", { text: label });
     }
     function pick(id, map, short) {
       var a = st.a[id];
@@ -1777,7 +1856,7 @@
           h("h4", { text: "Column A" }),
           ex.match.a.map(function (m, i) {
             return item("m" + i, h("div", { class: "xrow" }, h("span", { class: "xterm", text: m.t }), pick("m" + i, ex.match.b, true)),
-              m.k + " · " + ex.match.b[m.k]);
+              (m.accept || [m.k]).join(" / ") + " · " + ex.match.b[m.k]);
           })),
         h("div", { class: "xmatch__col" },
           h("h4", { text: "Column B" }),
@@ -1814,7 +1893,9 @@
     // Part 4 · Reading comprehension
     var R = ex.reading;
     var p4 = section(T("p4"), "Read the text, then answer the questions.", false, [
-      h("article", { class: "xread" }, h("h3", { text: R.title }), R.text.map(function (t) { return h("p", { text: t }); })),
+      h("article", { class: "xread" }, h("h3", { text: R.title }), R.text.map(function (t, i) {
+        return h("p", { id: mesa ? "mesa-reading-" + (i + 1) : null, text: t });
+      })),
       h("h3", { class: "xsub", text: "Section 1: True or False" }),
       h("p", { class: "xsec__i", text: "Read the following statements and decide if they are True (T) or False (F) based on the text." }),
       R.tf.map(function (q, i) {
@@ -1839,18 +1920,22 @@
       graded
         ? h("div", null,
             h("div", { class: "muted", text: T("examScore") }),
-            h("div", { class: "summary__big", text: s.c + " / " + s.total }),
+            h("div", { class: "summary__big", text: s.c + " / " + s.max }),
             h("div", { class: "xsum__parts" }, secNames.map(function (nm, i) {
               return h("div", { class: "xsum__part" }, h("small", { text: nm }), h("strong", { text: s.by[i] + "/" + s.tot[i] }));
             })))
         : h("div", null,
             h("p", { style: "margin:0", text: T("examIntro") }),
-            h("div", { class: "bar-row", style: "margin-top:10px" }, bar(s.answered / s.total, unit.color),
+            h("div", { class: "bar-row", style: "margin-top:10px" }, bar(s.answered / s.total, color),
               h("span", { text: T("answeredOf")(s.answered, s.total) }))),
       nReal ? h("label", { class: "xfilter" },
         h("input", { type: "checkbox", checked: examOnlyReal ? "checked" : null, onchange: function (e) { examOnlyReal = e.target.checked; render(true); } }),
         " 📌 " + T("onlyReal")(nReal)) : null,
-      h("p", { class: "xsum__legend", text: "📌 " + T("realLegend") }));
+      mesa
+        ? graded && h("button", { class: "btn", type: "button", text: T("mesaCopy"), onclick: function () {
+          copyText(T("mesaTitle") + " · " + ex.date + "\n" + T("examScore") + ": " + s.c + "/" + s.max + "\n\n" + report.join("\n\n"));
+        } })
+        : h("p", { class: "xsum__legend", text: "📌 " + T("realLegend") }));
 
     var foot = graded
       ? h("button", { class: "btn btn--block", type: "button", onclick: function () {
@@ -1864,9 +1949,9 @@
         } }, T("grade"));
 
     app.replaceChildren(
-      topbar({ back: "#/" + u, kicker: T("unit") + " " + unit.number + " · " + uTitle(u), title: T("exam"), home: true,
-        right: h("span", { class: "score-pill", text: graded ? "✓ " + s.c + "/" + s.total : s.answered + "/" + s.total }) }),
-      h("main", { class: "wrap exam" + (examOnlyReal ? " only-real" : ""), style: "--c:" + unit.color },
+      topbar({ back: mesa ? "#/" : "#/" + u, kicker: mesa ? "Inglés III · " + ex.date : T("unit") + " " + unit.number + " · " + uTitle(u), title: T(mesa ? "mesaTitle" : "exam"), home: true,
+        right: h("span", { class: "score-pill", text: graded ? "✓ " + s.c + "/" + s.max : s.answered + "/" + s.total }) }),
+      h("main", { class: "wrap exam" + (!mesa && examOnlyReal ? " only-real" : ""), style: "--c:" + color },
         summary, p1, p2, p3, p4,
         h("div", { class: "xfoot" }, foot)));
   }
@@ -1903,7 +1988,8 @@
     var u = parts[0], key = parts[1], n = parts[2];
     var y = window.scrollY;
 
-    if (!u || !DATA[u]) viewHome();
+    if (u === "mesa" && key === "exam" && EXAMS.mesa) viewExam(u);
+    else if (!u || !DATA[u]) viewHome();
     else if (key === "doc" && DOCS[u]) viewDoc(u, n === "es" ? "es" : "en");
     else if ((key === "read" || key === "sync") && DOCS[u]) viewReader(u, parseInt(n, 10) || 1, parts[3], key === "sync");
     else if (key === "summary" && SUMMARIES[u]) viewSummary(u, n, parseInt(parts[3], 10));

@@ -224,6 +224,11 @@
   /* ================= Storage (safe) ================= */
   var progress = {};
   try { progress = JSON.parse(localStorage.getItem(STORE_KEY) || "{}") || {}; } catch (e) { progress = {}; }
+  // The new Unit 5 questions use different answer indices. Keep the old results separately.
+  if (progress.u5 && !progress.u5.version) {
+    progress.u5Legacy = progress.u5;
+    delete progress.u5;
+  }
   function save() { try { localStorage.setItem(STORE_KEY, JSON.stringify(progress)); } catch (e) { /* storage unavailable */ } }
 
   // Notes & highlights: { notes: { u1: ["", ""] }, hl: { "u1-3": [{ id, s: [item, char], e: [item, char], c, t }] } }
@@ -269,7 +274,7 @@
   }
 
   function lvl(u, key) {
-    progress[u] = progress[u] || {};
+    progress[u] = progress[u] || (u === "u5" ? { version: 2 } : {});
     if (!progress[u][key]) {
       progress[u][key] = key === "match" ? { ord: {}, done: {}, miss: {} } : { ans: {}, ord: {} };
     }
@@ -1720,7 +1725,7 @@
 
   function resetLevel(u, key, silent) {
     if (!silent && !confirm(T("confirmRestart"))) return;
-    progress[u] = progress[u] || {};
+    progress[u] = progress[u] || (u === "u5" ? { version: 2 } : {});
     delete progress[u][key];
     save();
     matchSel = null;
@@ -1735,17 +1740,17 @@
   // flat list of every question: id, number (1-55), part (0-3), answer key, real-exam number
   function examItems(u) {
     var ex = EXAMS[u], out = [], n = 0;
-    ex.match.a.forEach(function (it, i) { out.push({ id: "m" + i, n: ++n, sec: 0, k: it.k, real: it.real, accept: it.accept }); });
-    ex.fill.forEach(function (bx, b) {
+    if (!ex.mcOnly) ex.match.a.forEach(function (it, i) { out.push({ id: "m" + i, n: ++n, sec: 0, k: it.k, real: it.real, accept: it.accept }); });
+    if (!ex.mcOnly) ex.fill.forEach(function (bx, b) {
       bx.items.forEach(function (it, i) { out.push({ id: "f" + b + "_" + i, n: ++n, sec: 1, k: it.k, real: it.real }); });
     });
     ex.mc.forEach(function (it, i) { out.push({ id: "c" + i, n: ++n, sec: 2, k: it.k, real: it.real }); });
-    ex.reading.tf.forEach(function (it, i) { out.push({ id: "t" + i, n: ++n, sec: 3, k: it.k }); });
-    ex.reading.gaps.forEach(function (it, i) { out.push({ id: "g" + i, n: ++n, sec: 3, k: it.k }); });
+    if (!ex.mcOnly) ex.reading.tf.forEach(function (it, i) { out.push({ id: "t" + i, n: ++n, sec: 3, k: it.k }); });
+    if (!ex.mcOnly) ex.reading.gaps.forEach(function (it, i) { out.push({ id: "g" + i, n: ++n, sec: 3, k: it.k }); });
     return out;
   }
   function examState(u) {
-    progress[u] = progress[u] || {};
+    progress[u] = progress[u] || (u === "u5" ? { version: 2 } : {});
     if (!progress[u].exam) progress[u].exam = { a: {}, g: false };
     return progress[u].exam;
   }
@@ -1769,9 +1774,9 @@
     return h("a", { class: "level-card exam-card", href: "#/" + u + "/exam", style: "--c:" + color },
       h("div", { class: "level-card__icon", html: ICONS.exam }),
       h("div", { class: "level-card__body" },
-        h("small", { text: mesa ? "Inglés III · " + EXAMS[u].date + " · " + s.total : T("examKicker")(s.total) }),
+        h("small", { text: mesa ? "Inglés III · " + EXAMS[u].date + " · " + s.total : EXAMS[u].mcOnly ? T("lv_mc") + " · " + s.total : T("examKicker")(s.total) }),
         h("h3", { text: T(mesa ? "mesaTitle" : "exam") }),
-        h("div", { class: "muted", style: "font-size:14px", text: mesa ? (lang === "es" ? "Examen digitalizado con corrección y referencias." : "Digitized exam with grading and source references.") : T("examDesc") }),
+        h("div", { class: "muted", style: "font-size:14px", text: mesa ? (lang === "es" ? "Examen digitalizado con corrección y referencias." : "Digitized exam with grading and source references.") : EXAMS[u].mcOnly ? T("ds_mc") : T("examDesc") }),
         nReal ? h("div", { class: "real-note", text: "📌 " + T("examReal")(nReal) }) : null,
         h("div", { class: "bar-row" }, bar(s.answered / s.total, color),
           h("span", { text: st.g ? T("examScore") + ": " + s.c + "/" + s.max : s.answered + "/" + s.total }))),
@@ -1850,7 +1855,7 @@
     function anyReal(list) { return list.some(function (x) { return x.real; }); }
 
     // Part 1 · Matching
-    var p1 = section(T("p1"), "Match the term in Column A with its correct definition in Column B.", anyReal(ex.match.a), [
+    var p1 = !ex.mcOnly && section(T("p1"), "Match the term in Column A with its correct definition in Column B.", anyReal(ex.match.a), [
       h("div", { class: "xmatch" },
         h("div", { class: "xmatch__col" },
           h("h4", { text: "Column A" }),
@@ -1865,7 +1870,7 @@
           })))]);
 
     // Part 2 · Word boxes
-    var p2 = section(T("p2"), "Complete each sentence with the correct option from the box.",
+    var p2 = !ex.mcOnly && section(T("p2"), "Complete each sentence with the correct option from the box.",
       ex.fill.some(function (bx) { return anyReal(bx.items); }),
       ex.fill.map(function (bx, b) {
         return h("div", { class: "xfill" + (anyReal(bx.items) ? " has-real" : "") },
@@ -1877,9 +1882,10 @@
       }));
 
     // Part 3 · Multiple choice
-    var p3 = section(T("p3"), "Choose the best answer for each question.", anyReal(ex.mc),
+    var p3 = section(ex.mcOnly ? T("lv_mc") : T("p3"), ex.mcOnly ? T("ds_mc") : "Choose the best answer for each question.", anyReal(ex.mc),
       ex.mc.map(function (q, i) {
         var id = "c" + i, a = st.a[id];
+        if (lang === "es" && q.es) q = Object.assign({}, q, q.es);
         return item(id, h("div", null,
           h("p", { class: "xmc__q", text: q.q }),
           q.note ? h("p", { class: "xmc__note", text: q.note }) : null,
@@ -1892,7 +1898,7 @@
 
     // Part 4 · Reading comprehension
     var R = ex.reading;
-    var p4 = section(T("p4"), "Read the text, then answer the questions.", false, [
+    var p4 = !ex.mcOnly && section(T("p4"), "Read the text, then answer the questions.", false, [
       h("article", { class: "xread" }, h("h3", { text: R.title }), R.text.map(function (t, i) {
         return h("p", { id: mesa ? "mesa-reading-" + (i + 1) : null, text: t });
       })),
@@ -1922,6 +1928,10 @@
             h("div", { class: "muted", text: T("examScore") }),
             h("div", { class: "summary__big", text: s.c + " / " + s.max }),
             h("div", { class: "xsum__parts" }, secNames.map(function (nm, i) {
+              if (ex.mcOnly) {
+                if (i !== 2) return null;
+                nm = T("lv_mc");
+              }
               return h("div", { class: "xsum__part" }, h("small", { text: nm }), h("strong", { text: s.by[i] + "/" + s.tot[i] }));
             })))
         : h("div", null,
@@ -1951,7 +1961,7 @@
     app.replaceChildren(
       topbar({ back: mesa ? "#/" : "#/" + u, kicker: mesa ? "Inglés III · " + ex.date : T("unit") + " " + unit.number + " · " + uTitle(u), title: T(mesa ? "mesaTitle" : "exam"), home: true,
         right: h("span", { class: "score-pill", text: graded ? "✓ " + s.c + "/" + s.max : s.answered + "/" + s.total }) }),
-      h("main", { class: "wrap exam" + (!mesa && examOnlyReal ? " only-real" : ""), style: "--c:" + color },
+      h("main", { class: "wrap exam" + (!mesa && !ex.mcOnly && examOnlyReal ? " only-real" : ""), style: "--c:" + color },
         summary, p1, p2, p3, p4,
         h("div", { class: "xfoot" }, foot)));
   }

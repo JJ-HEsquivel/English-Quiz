@@ -483,6 +483,13 @@
           h("p", { text: T("hero") })),
         h("section", { class: "units" }, cards),
         EXAMS.mesa ? h("section", { class: "docs-sec" }, examCard("mesa")) : null,
+        window.MESA2 ? h("section", { class: "docs-sec" },
+          h("a", { class: "level-card exam-card", href: "#/mesa2/exam", style: "--c:" + MESA_COLOR },
+            h("div", { class: "level-card__icon", html: ICONS.exam }),
+            h("div", { class: "level-card__body" },
+              h("small", { text: "Inglés III · " + window.MESA2.date + " · 60" }),
+              h("h3", { text: lang === "es" ? "Examen de mesa 2" : "Mesa exam 2" })),
+            h("span", { class: "chev", html: ICONS.chev }))) : null,
         h("p", { class: "foot" },
           T("saved"),
           h("button", { class: "linkbtn", type: "button", text: T("resetAll"), onclick: function () {
@@ -2020,6 +2027,153 @@
         h("div", { class: "xfoot" }, foot)));
   }
 
+
+  function viewMesa2() {
+    var ex = window.MESA2, state = examState("mesa2"), spanish = lang === "es";
+    var title = spanish ? "Examen de mesa 2" : "Mesa exam 2";
+    var total = 0, answered = 0, correct = 0, gradeable = 0, remaining = 0, report = [];
+    var letters = "ABCD";
+    function textParts(s) {
+      return s.split(/(\[\[[\s\S]*?\]\])/).map(function (part) {
+        return part.slice(0, 2) === "[["
+          ? h("span", { class: "exam-reconstructed", title: spanish ? "Fragmento reconstruido" : "Reconstructed fragment", text: part.slice(2, -2) })
+          : part;
+      });
+    }
+    function set(n, value) {
+      if (state.g) return;
+      if (value === "") delete state.a[n]; else state.a[n] = value;
+      save(); render(true);
+    }
+    function reference(ref, paragraph) {
+      if (paragraph) {
+        var label = (spanish ? "Lectura · párrafo " : "Reading · paragraph ") + paragraph;
+        return h("button", { class: "linkbtn", type: "button", onclick: function () {
+          document.getElementById("mesa2-reading-" + paragraph).scrollIntoView({ block: "center" });
+        } }, label);
+      }
+      if (ref) return h("a", { href: "#/u" + ref[0] + "/read/" + ref[1] + "/en" },
+        T("mesaUnitSource") + " " + ref[0] + " · " + T("mesaPageSource") + " " + ref[1] + " · " + ref[2]);
+      return null;
+    }
+    function description(n, key, note, options, ref, paragraph, alternatives) {
+      var value = state.a[n], scored = key !== null;
+      var valid = scored && (value === key || !!(alternatives && alternatives.includes(value)));
+      function answerText(i) {
+        if (i === undefined) return "—";
+        return typeof i === "boolean" ? (i ? "TRUE" : "FALSE") : String.fromCharCode(65 + i) + ". " + options[i];
+      }
+      total++;
+      if (value !== undefined) answered++;
+      if (scored) {
+        gradeable++;
+        if (value === undefined) remaining++;
+      }
+      if (valid) correct++;
+      var label = !scored ? (spanish ? "Sin puntaje" : "Unscored") : valid ? "✓" : T("correctIs") + answerText(key);
+      var source = paragraph ? (spanish ? "Lectura, párrafo " : "Reading, paragraph ") + paragraph :
+        ref ? T("mesaUnitSource") + " " + ref[0] + ", " + T("mesaPageSource") + " " + ref[1] + ", " + ref[2] : "";
+      report.push((n + ". " + answerText(value) + " · " + label).replace(/\[\[([\s\S]*?)\]\]/g, "$1")
+        + "\n" + [note, source].filter(Boolean).join(" "));
+      return {
+        className: "xq" + (state.g && scored ? (valid ? " is-ok" : " is-bad") : ""),
+        feedback: state.g ? h("div", { class: "mesa-source" },
+          h("strong", null, textParts(label)), " ", note, source ? " " : "", reference(ref, paragraph)) : null
+      };
+    }
+    function row(n, detail, body) {
+      return h("div", { class: detail.className },
+        h("div", { class: "xq__n", text: n + "." }),
+        h("div", { class: "xq__body" }, body, detail.feedback));
+    }
+    function option(n, value, key, text, buttonClass, prefix, alternatives) {
+      var selected = state.a[n] === value;
+      var right = value === key || !!(alternatives && alternatives.includes(value));
+      return h("button", { class: "xopt" + buttonClass + (selected ? " is-sel" : "") + (state.g && right ? " is-key" : ""),
+        type: "button", "aria-pressed": String(selected), disabled: state.g, onclick: function () { set(n, value); } },
+        prefix ? h("b", null, prefix + ") ") : null, textParts(text));
+    }
+    function choices(list, first, reading, targetWords) {
+      return list.map(function (q, i) {
+        var n = first + i, detail = description(n, q[2], q[3], q[1], reading ? null : q[4], reading ? q[4] : n === 12 ? 1 : null, q[5]);
+        var prompt = textParts(q[0]), target = targetWords && targetWords[i];
+        var at = target ? q[0].indexOf(target) : -1;
+        if (at >= 0) prompt = [textParts(q[0].slice(0, at)), h("u", null, target), textParts(q[0].slice(at + target.length))];
+        return row(n, detail, [
+          h("p", { class: "xmc__q" }, prompt),
+          h("div", { class: "xmc__o" }, q[1].map(function (o, j) { return option(n, j, q[2], o, "", letters[j], q[5]); }))
+        ]);
+      });
+    }
+    function select(n, words) {
+      return h("select", { class: "xsel", disabled: state.g, "aria-label": T("question") + " " + n,
+        onchange: function (e) { set(n, e.target.value === "" ? "" : Number(e.target.value)); } },
+        h("option", { value: "" }, "—"),
+        words.map(function (_, i) { return h("option", { value: i, selected: state.a[n] === i }, String.fromCharCode(65 + i)); }));
+    }
+    function section(title, body) {
+      return h("section", { class: "card xsec" }, h("h2", { class: "xsec__t", text: title }), body);
+    }
+
+    var first = section("Choose the correct option", choices(ex.choices, 1, false));
+    var second = section("Complete the sentences with the correct word", ex.fill.map(function (box, i) {
+      var first = 21 + i * 5;
+      var selectRows = box.rows.map(function (q, j) {
+        var n = first + j, detail = description(n, q[1], q[2], box.words, q[3], null, q[4]);
+        if (box.passage) return state.g ? row(n, detail, textParts(q[0])) : null;
+        var parts = q[0].split("_____");
+        return row(n, detail, h("p", { class: "xgap" },
+          textParts(parts[0]), " ", select(n, box.words), textParts(parts[1] || "")));
+      });
+      return h("div", { class: "xfill" },
+        h("div", { class: "xbox" }, box.words.map(function (word, j) {
+          return h("span", { class: "xbox__w" }, h("b", null, String.fromCharCode(65 + j) + ". "), textParts(word));
+        })),
+        box.passage ? h("p", { class: "xgap" }, box.passage.map(function (fragment, j) {
+          return j === 0 ? textParts(fragment) : [h("sup", null, String(first + j - 1)), select(first + j - 1, box.words), textParts(fragment)];
+        })) : null,
+        selectRows);
+    }));
+    var third = section("Are these statements true or false?", ex.trueFalse.map(function (q, i) {
+      var n = 36 + i, detail = description(n, q[1], q[2], [], q[3]);
+      return row(n, detail, [
+        h("p", { class: "xmc__q" }, textParts(q[0])),
+        h("div", { class: "xtf__b" }, [true, false].map(function (value) {
+          return option(n, value, q[1], value ? "TRUE" : "FALSE", " xopt--tf");
+        }))
+      ]);
+    }));
+    var fourth = section("Multiple Choice (Comprehension)", [
+      h("article", { class: "xread" }, h("h3", { text: ex.reading.title }),
+        ex.reading.paragraphs.map(function (p, i) { return h("p", { id: "mesa2-reading-" + (i + 1) }, textParts(p)); })),
+      choices(ex.reading.questions, 41, true)
+    ]);
+    var fifth = section("Choose the word or phrase that is closest in meaning to the underlined word from the text.",
+      choices(ex.reading.vocabulary, 51, true, ["revolutionary", "complex", "exponential", "immense", "sensitive", "decoherence", "mitigate", "insights", "improved", "promising"]));
+    var score = state.g ? correct + "/" + gradeable : answered + "/" + total;
+    var summary = h("section", { class: "card xsum" },
+      h("p", { class: "muted", text: spanish ? "Los fragmentos en rojo se completaron a partir de las fotos." : "Red fragments were reconstructed from the photos." }),
+      h("p", { class: "muted", text: spanish ? "Las preguntas 6, 10 y 17 se conservan sin puntaje por ambigüedad." : "Questions 6, 10 and 17 are unscored because the options are ambiguous." }),
+      h("div", { class: "summary__big", text: score }),
+      state.g ? h("button", { class: "btn", type: "button", text: T("mesaCopy"), onclick: function () {
+        copyText(title + " · " + ex.date + "\n" + T("examScore") + ": " + score + "\n\n" + report.join("\n\n"));
+      } }) : null);
+    var action = h("button", { class: "btn btn--primary btn--block", type: "button", onclick: function () {
+      if (state.g) {
+        if (!confirm(T("confirmRetry"))) return;
+        progress.mesa2.exam = { a: {}, g: false };
+      } else {
+        if (remaining && !confirm(T("gradeLeft")(remaining))) return;
+        state.g = true;
+      }
+      save(); render();
+    } }, T(state.g ? "retry" : "grade"));
+    app.replaceChildren(topbar({ back: "#/", kicker: "Inglés III · " + ex.date, title: title, home: true,
+      right: h("span", { class: "score-pill", text: score }) }),
+      h("main", { class: "wrap exam", style: "--c:" + MESA_COLOR },
+        summary, first, second, third, fourth, fifth, h("div", { class: "xfoot" }, action)));
+  }
+
   /* ---------- Toast ---------- */
   var toastEl = null, toastT = null;
   function toast(text) {
@@ -2053,6 +2207,7 @@
     var y = window.scrollY;
 
     if (u === "mesa" && key === "exam" && EXAMS.mesa) viewExam(u);
+    else if (u === "mesa2" && key === "exam" && window.MESA2) viewMesa2();
     else if (u === "otros" && !LEVELS.some(function (L) { return L.key === key; })) viewOtherTopics();
     else if (!u || !DATA[u]) viewHome();
     else if (key === "doc" && DOCS[u]) viewDoc(u, n === "es" ? "es" : "en");

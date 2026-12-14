@@ -596,6 +596,8 @@ a { color: inherit; }
 .xopt:hover:not(:disabled) { border-color: var(--c); }
 .xopt:disabled { cursor: default; }
 .xopt b { color: var(--c); }
+.exam-reconstructed { color: #b42318; font-weight: 650; }
+@media (prefers-color-scheme: dark) { .exam-reconstructed { color: #ff8178; } }
 .xopt.is-sel { border-color: var(--sel); background: var(--sel-bg); }
 .xopt.is-key { border-color: var(--ok); box-shadow: inset 0 0 0 1px var(--ok); }
 .xtf { display: flex; gap: 12px; align-items: center; justify-content: space-between; flex-wrap: wrap; }

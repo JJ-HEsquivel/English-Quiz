@@ -424,6 +424,32 @@
   }
 
   /* ================= Views ================= */
+  function viewOtherTopics() {
+    var spanish = lang === "es";
+    app.replaceChildren(
+      topbar({ back: "#/", kicker: T("mesaTitle") + " · " + EXAMS.mesa.date,
+        title: spanish ? "Otros · Resumen" : "Other topics · Review" }),
+      h("main", { class: "wrap exam", style: "--c:#168b92" },
+        window.MESA_TOPICS.map(function (topic, i) {
+          var copy = topic[lang];
+          return h("article", { class: "card" },
+            h("div", { class: "q-num", text: (spanish ? "Tema " : "Topic ") + (i + 1) }),
+            h("h2", { class: "q-text", text: copy.title }),
+            h("p", { text: copy.summary }),
+            h("p", { class: "muted", text: copy.example }),
+            h("h3", { class: "xsub", text: spanish ? "Pistas del examen" : "Exam clues" }),
+            topic.clues.map(function (row) {
+              return h("div", { class: "xq" },
+                h("strong", { class: "q-num", text: "#" + row[0] }),
+                h("div", null,
+                  h("div", { lang: "en" }, row[1] + " → ", h("strong", { text: row[2] })),
+                  spanish ? h("div", { class: "muted", text: row[3] }) : null));
+            }),
+            copy.note ? h("p", { class: "muted", text: copy.note }) : null);
+        }),
+        h("a", { class: "btn btn--block", href: "#/mesa/exam", text: T("mesaTitle") + " →" })));
+  }
+
   function viewHome() {
     var cards = UNIT_ORDER.map(function (u) {
       var unit = DATA[u], s = unitStats(u);
@@ -435,6 +461,13 @@
         h("div", { class: "bar-row" }, bar(s.answered / s.total, unit.color), h("span", { text: s.answered + "/" + s.total })),
         h("div", { class: "muted", text: T("levels3") + " · " + s.correct + " " + T("correctSoFar") }));
     });
+    cards.push(h("a", { class: "unit-card", href: "#/otros", style: "--c:#168b92" },
+      h("div", { class: "unit-card__num", text: "+" }),
+      h("div", null,
+        h("div", { class: "muted", text: lang === "es" ? "Resumen de mesa" : "Exam review" }),
+        h("h2", { text: lang === "es" ? "Otros" : "Other topics" })),
+      h("div", { class: "muted", text: "Quantum Computing · Edge Computing · 5G" }),
+      h("strong", { text: lang === "es" ? "3 temas · 8 preguntas →" : "3 topics · 8 questions →" })));
     app.replaceChildren(
       h("main", { class: "wrap" },
         h("div", { class: "home-top" }, langToggle()),
@@ -1999,6 +2032,7 @@
     var y = window.scrollY;
 
     if (u === "mesa" && key === "exam" && EXAMS.mesa) viewExam(u);
+    else if (u === "otros") viewOtherTopics();
     else if (!u || !DATA[u]) viewHome();
     else if (key === "doc" && DOCS[u]) viewDoc(u, n === "es" ? "es" : "en");
     else if ((key === "read" || key === "sync") && DOCS[u]) viewReader(u, parseInt(n, 10) || 1, parts[3], key === "sync");

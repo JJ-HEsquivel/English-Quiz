@@ -403,9 +403,9 @@
     sheetBody.appendChild(h("div", { class: "where" },
       row(ICONS.doc, T("document"), unit.doc),
       secRow,
-      row(ICONS.page, pageWord.charAt(0).toUpperCase() + pageWord.slice(1), pageWord.charAt(0).toUpperCase() + pageWord.slice(1) + " " + pages)));
+      ref[0] == null ? null : row(ICONS.page, pageWord.charAt(0).toUpperCase() + pageWord.slice(1), pageWord.charAt(0).toUpperCase() + pageWord.slice(1) + " " + pages)));
     if (about) sheetBody.appendChild(h("p", { class: "where__note", text: about }));
-    sheetBody.appendChild(h("p", { class: "where__note", text: T("tip") }));
+    if (ref[0] != null) sheetBody.appendChild(h("p", { class: "where__note", text: T("tip") }));
     sheet.hidden = false;
     var btn = document.getElementById("sheet-ok"); if (btn) btn.focus();
 
@@ -436,6 +436,7 @@
       topbar({ back: "#/", kicker: T("mesaTitle") + " · " + EXAMS.mesa.date,
         title: spanish ? "Otros temas · Repaso" : "Other topics · Review" }),
       h("main", { class: "wrap exam", style: "--c:#168b92" },
+        h("section", { class: "levels", "aria-label": spanish ? "Ejercicios" : "Exercises" }, levelCards("otros")),
         window.MESA_TOPICS.map(function (topic, i) {
           var copy = topic[lang];
           return h("article", { class: "card" },
@@ -489,9 +490,9 @@
           } }))));
   }
 
-  function viewUnit(u) {
+  function levelCards(u) {
     var unit = DATA[u];
-    var cards = LEVELS.map(function (L) {
+    return LEVELS.map(function (L) {
       var s = stats(u, L.key);
       return h("a", { class: "level-card", href: "#/" + u + "/" + L.key + "/1", style: "--c:" + unit.color },
         h("div", { class: "level-card__icon", html: ICONS[L.key] }),
@@ -503,6 +504,14 @@
             h("span", { text: s.answered + "/" + s.total + " · ✓ " + s.correct }))),
         h("span", { class: "chev", html: ICONS.chev }));
     });
+  }
+
+  function levelHeading(u) {
+    return u === "otros" ? uTitle(u) : T("unit") + " " + DATA[u].number;
+  }
+
+  function viewUnit(u) {
+    var unit = DATA[u], cards = levelCards(u);
     app.replaceChildren(
       topbar({ back: "#/", kicker: T("unit") + " " + unit.number, title: uTitle(u) }),
       h("main", { class: "wrap", style: "--c:" + unit.color },
@@ -1568,7 +1577,8 @@
           h("b", { text: ok ? T("correct") : T("notQuite") }),
           ok ? null : h("span", { text: T("correctAnswer") + correctText }),
           q.clarification ? h("span", { class: "ref", text: q.clarification[lang] }) : null,
-          h("span", { class: "ref", text: T("source") + (secEs || q.r[1]) + " — " + T("page") + " " + q.r[0] })));
+          h("span", { class: "ref", text: T("source") + (secEs || q.r[1]) +
+            (q.r[0] == null ? "" : " — " + T("page") + " " + q.r[0]) })));
     }
 
     var isLast = idx === list.length - 1;
@@ -1593,7 +1603,7 @@
       body, fb, actions);
 
     app.replaceChildren(
-      topbar({ back: "#/" + u, kicker: T("unit") + " " + unit.number + " · " + T("level") + " " + L.n, title: lvName(key), home: true,
+      topbar({ back: "#/" + u, kicker: levelHeading(u) + " · " + T("level") + " " + L.n, title: lvName(key), home: true,
         right: h("span", { class: "score-pill", text: "✓ " + s.correct + "/" + s.total }) }),
       h("main", { class: "wrap", style: "--c:" + unit.color },
         strip, card,
@@ -1694,7 +1704,7 @@
         nextBtn));
 
     app.replaceChildren(
-      topbar({ back: "#/" + u, kicker: T("unit") + " " + unit.number + " · " + T("level") + " 3", title: lvName("match"), home: true,
+      topbar({ back: "#/" + u, kicker: levelHeading(u) + " · " + T("level") + " 3", title: lvName("match"), home: true,
         right: h("span", { class: "score-pill", text: "✓ " + s.correct + "/" + s.total }) }),
       h("main", { class: "wrap", style: "--c:" + unit.color },
         strip, card,
@@ -1752,7 +1762,7 @@
     var nextL = LEVELS[(LEVELS.indexOf(L) + 1) % LEVELS.length];
 
     app.replaceChildren(
-      topbar({ back: "#/" + u, kicker: T("unit") + " " + unit.number + " · " + T("level") + " " + L.n, title: lvName(key) + " — " + T("results"), home: true }),
+      topbar({ back: "#/" + u, kicker: levelHeading(u) + " · " + T("level") + " " + L.n, title: lvName(key) + " — " + T("results"), home: true }),
       h("main", { class: "wrap", style: "--c:" + unit.color },
         h("article", { class: "card summary", style: "margin-top:16px" },
           h("div", { class: "muted", text: T("yourScore") }),
@@ -1763,7 +1773,7 @@
             target !== null ? linkBtn("btn", "#/" + u + "/" + key + "/" + (target + 1), firstOpen !== null ? T("answerMissing") : T("reviewMistakes")) : null,
             h("button", { class: "btn", type: "button", onclick: function () { resetLevel(u, key, true); } }, T("tryAgain")),
             linkBtn("btn btn--primary", "#/" + u + "/" + nextL.key + "/1", T("goLevel") + " " + nextL.n + ": " + lvName(nextL.key)),
-            linkBtn("btn btn--ghost", "#/" + u, T("backUnit") + " " + unit.number)))));
+            linkBtn("btn btn--ghost", "#/" + u, u === "otros" ? uTitle(u) : T("backUnit") + " " + unit.number)))));
   }
 
   function resetLevel(u, key, silent) {
@@ -2043,7 +2053,7 @@
     var y = window.scrollY;
 
     if (u === "mesa" && key === "exam" && EXAMS.mesa) viewExam(u);
-    else if (u === "otros") viewOtherTopics();
+    else if (u === "otros" && !LEVELS.some(function (L) { return L.key === key; })) viewOtherTopics();
     else if (!u || !DATA[u]) viewHome();
     else if (key === "doc" && DOCS[u]) viewDoc(u, n === "es" ? "es" : "en");
     else if ((key === "read" || key === "sync") && DOCS[u]) viewReader(u, parseInt(n, 10) || 1, parts[3], key === "sync");

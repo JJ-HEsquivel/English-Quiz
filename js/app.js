@@ -1417,7 +1417,8 @@
     var showEs = readerLang[keyP] === "es";
     var pageLang = showEs ? "es" : "en";
     function src(l, i) {
-      return "docs/" + u + "/" + l + "/p" + pad(i) + "." + (pageData(u, l).ext || d.imageExt || "jpg");
+      var folder = l === "es" ? (d.readerEsFolder || l) : l;
+      return "docs/" + u + "/" + folder + "/p" + pad(i) + "." + (pageData(u, l).ext || d.imageExt || "jpg");
     }
 
     var img = pageImg(u, pageLang, { class: "reader__img", src: src(pageLang, p), alt: T("pageOf")(p, n) + " — " + (showEs ? T("showingEs") : T("showingEn")),

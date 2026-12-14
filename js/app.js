@@ -224,10 +224,15 @@
   /* ================= Storage (safe) ================= */
   var progress = {};
   try { progress = JSON.parse(localStorage.getItem(STORE_KEY) || "{}") || {}; } catch (e) { progress = {}; }
-  // The new Unit 5 questions use different answer indices. Keep the old results separately.
-  if (progress.u5 && !progress.u5.version) {
-    progress.u5Legacy = progress.u5;
-    delete progress.u5;
+  // Keep results from earlier question banks separate from the new indices.
+  ["u5", "u6"].forEach(function (u) {
+    if (progress[u] && !progress[u].version) {
+      progress[u + "Legacy"] = progress[u];
+      delete progress[u];
+    }
+  });
+  function initProgress(u) {
+    if (!progress[u]) progress[u] = u === "u5" || u === "u6" ? { version: 2 } : {};
   }
   function save() { try { localStorage.setItem(STORE_KEY, JSON.stringify(progress)); } catch (e) { /* storage unavailable */ } }
 
@@ -274,7 +279,7 @@
   }
 
   function lvl(u, key) {
-    progress[u] = progress[u] || (u === "u5" ? { version: 2 } : {});
+    initProgress(u);
     if (!progress[u][key]) {
       progress[u][key] = key === "match" ? { ord: {}, done: {}, miss: {} } : { ans: {}, ord: {} };
     }
@@ -1758,7 +1763,7 @@
 
   function resetLevel(u, key, silent) {
     if (!silent && !confirm(T("confirmRestart"))) return;
-    progress[u] = progress[u] || (u === "u5" ? { version: 2 } : {});
+    initProgress(u);
     delete progress[u][key];
     save();
     matchSel = null;
@@ -1783,7 +1788,7 @@
     return out;
   }
   function examState(u) {
-    progress[u] = progress[u] || (u === "u5" ? { version: 2 } : {});
+    initProgress(u);
     if (!progress[u].exam) progress[u].exam = { a: {}, g: false };
     return progress[u].exam;
   }

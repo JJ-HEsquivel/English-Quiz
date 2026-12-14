@@ -225,15 +225,19 @@
   var progress = {};
   try { progress = JSON.parse(localStorage.getItem(STORE_KEY) || "{}") || {}; } catch (e) { progress = {}; }
   // Keep results from earlier question banks separate from the new indices.
-  var updatedBanks = ["u3", "u5", "u6", "u7"];
+  var updatedBanks = ["u3", "u5", "u6", "u7", "otros"];
   updatedBanks.forEach(function (u) {
     if (progress[u] && !progress[u].version) {
       progress[u + "Legacy"] = progress[u];
       delete progress[u];
     }
   });
+  if (progress.otros && progress.otros.version === 2) {
+    progress.otrosLegacyV2 = progress.otros;
+    delete progress.otros;
+  }
   function initProgress(u) {
-    if (!progress[u]) progress[u] = updatedBanks.includes(u) ? { version: 2 } : {};
+    if (!progress[u]) progress[u] = updatedBanks.includes(u) ? { version: u === "otros" ? 3 : 2 } : {};
   }
   function save() { try { localStorage.setItem(STORE_KEY, JSON.stringify(progress)); } catch (e) { /* storage unavailable */ } }
 
@@ -431,30 +435,30 @@
 
   /* ================= Views ================= */
   function viewOtherTopics() {
-    var spanish = lang === "es";
+    var spanish = lang === "es", l = spanish ? 1 : 0;
     app.replaceChildren(
-      topbar({ back: "#/", kicker: T("mesaTitle") + " · " + EXAMS.mesa.date,
-        title: spanish ? "Otros temas · Repaso" : "Other topics · Review" }),
+      topbar({ back: "#/", kicker: spanish ? "Exámenes de mesa 1 y 2" : "Mesa exams 1 and 2",
+        title: spanish ? "Otros temas · Guía de estudio" : "Other topics · Study guide" }),
       h("main", { class: "wrap exam", style: "--c:#168b92" },
-        h("section", { class: "levels", "aria-label": spanish ? "Ejercicios" : "Exercises" }, levelCards("otros")),
-        window.MESA_TOPICS.map(function (topic, i) {
-          var copy = topic[lang];
+        window.MESA_TOPICS.map(function (topic) {
           return h("article", { class: "card" },
-            h("div", { class: "q-num", text: (spanish ? "Tema " : "Topic ") + (i + 1) }),
-            h("h2", { class: "q-text", text: copy.title }),
-            h("p", { text: copy.summary }),
-            h("p", { class: "muted", text: copy.example }),
-            h("h3", { class: "xsub", text: spanish ? "Pistas del examen" : "Exam clues" }),
-            topic.clues.map(function (row) {
+            h("h2", { class: "q-text", text: topic.title[l] }),
+            topic.lessons.map(function (pair) { return h("p", { text: pair[l] }); }),
+            h("h3", { class: "xsub", text: spanish ? "Cómo aparece en el examen" : "How it appears on the exam" }),
+            topic.exams.map(function (row) {
               return h("div", { class: "xq" },
-                h("strong", { class: "q-num", text: "#" + row[0] }),
-                h("div", null,
-                  h("div", { lang: "en" }, row[1] + " → ", h("strong", { text: row[2] })),
-                  spanish ? h("div", { class: "muted", text: row[3] }) : null));
+                h("div", { class: "xq__body" },
+                  h("strong", { class: "q-num", text: (spanish ? "Mesa " : "Exam ") + row[0] + " · " + (spanish ? "Preguntas " : "Questions ") + row[1] }),
+                  h("p", { text: row[2 + l] })));
             }),
-            copy.note ? h("p", { class: "muted", text: copy.note }) : null);
+            topic.source ? h("p", { class: "mesa-source" }, h("a", { href: topic.source[1], text: topic.source[0] })) : null);
         }),
-        h("a", { class: "btn btn--block", href: "#/mesa/exam", text: T("mesaTitle") + " →" })));
+        h("section", { class: "docs-sec" },
+          h("h2", { class: "sec-title", text: spanish ? "Practicar lo aprendido" : "Practice what you learned" }),
+          h("div", { class: "levels" }, levelCards("otros"))),
+        h("div", { class: "doc-actions" },
+          h("a", { class: "btn btn--block", href: "#/mesa/exam", text: T("mesaTitle") + " →" }),
+          h("a", { class: "btn btn--block", href: "#/mesa2/exam", text: (spanish ? "Examen de mesa 2" : "Mesa exam 2") + " →" }))));
   }
 
   function viewHome() {
@@ -473,8 +477,8 @@
       h("div", null,
         h("div", { class: "muted", text: lang === "es" ? "Resumen de mesa" : "Exam review" }),
         h("h2", { text: lang === "es" ? "Otros temas" : "Other topics" })),
-      h("div", { class: "muted", text: lang === "es" ? "Computación cuántica · Computación en el borde · 5G" : "Quantum Computing · Edge Computing · 5G" }),
-      h("strong", { text: lang === "es" ? "3 temas · 8 preguntas →" : "3 topics · 8 questions →" })));
+      h("div", { class: "muted", text: lang === "es" ? "Computación cuántica, redes y más" : "Quantum computing, networks and more" }),
+      h("strong", { text: lang === "es" ? "7 temas · 60 ejercicios →" : "7 topics · 60 exercises →" })));
     app.replaceChildren(
       h("main", { class: "wrap" },
         h("div", { class: "home-top" }, langToggle()),

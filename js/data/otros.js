@@ -1,130 +1,191 @@
-// Each clue pairs the exam number and English wording with its Spanish translation.
-window.MESA_TOPICS = [
-  {
-    en: {
-      title: "Quantum Computing",
-      summary: "A classical bit stores 0 or 1. A qubit is the basic unit of quantum information. It can be in a superposition of 0 and 1. When you measure it in this basis, you get one result, either 0 or 1.",
-      example: "Imagine a qubit interacting with its surroundings. It can lose the coherence needed for a calculation. This is called decoherence. Quantum error correction uses several physical qubits to protect quantum information.",
-      note: "In #13, “eliminates the tunnel effect” is a clue from the exam. Eliminating quantum tunneling is not a defining feature of a quantum computer."
-    },
-    es: {
-      title: "Computación cuántica",
-      summary: "Un bit clásico almacena un 0 o un 1. Un cúbit es la unidad básica de la información cuántica. Puede encontrarse en una superposición de los estados 0 y 1. Si lo mides en la base formada por esos dos estados, obtienes un único resultado: 0 o 1.",
-      example: "Imagina que un cúbit interactúa con lo que lo rodea. Esa interacción puede hacer que pierda la coherencia necesaria para efectuar un cálculo. A esa pérdida se le llama decoherencia. La corrección de errores cuánticos utiliza varios cúbits físicos para proteger la información cuántica.",
-      note: "En la pregunta 13 del examen, «elimina el efecto túnel» se usa como pista. Eliminar ese efecto, también llamado tunelamiento cuántico, no es una característica que defina a una computadora cuántica."
-    },
-    clues: [
-      [7, "The basic unit of information in quantum computing", "Qubit", "La unidad básica de información en computación cuántica → cúbit"],
-      [13, "It performs multiple simultaneous operations", "Quantum computer", "Realiza varias operaciones simultáneas → computadora cuántica"],
-      [28, "Which technology uses qubits instead of traditional bits?", "Quantum Computing", "¿Qué tecnología usa cúbits en lugar de bits tradicionales? → Computación cuántica"],
-      [40, "The main challenge facing quantum computing", "Decoherence and error correction", "El principal desafío al que se enfrenta la computación cuántica → Decoherencia y corrección de errores"]
-    ]
-  },
-  {
-    en: {
-      title: "Edge Computing",
-      summary: "Edge computing processes data near its source, on the device itself or on a nearby server. In cloud computing, the device can send data to a remote data center for processing.",
-      example: "A camera detects movement locally and sends an alert to the cloud. The camera does the analysis at the edge. Sending just the alert can save bandwidth and reduce the delay before a response."
-    },
-    es: {
-      title: "Computación en el borde",
-      summary: "La computación en el borde procesa los datos cerca de la fuente que los genera, en el propio dispositivo o en un servidor cercano. En la computación en la nube, el dispositivo puede enviar los datos a un centro de datos remoto para que se procesen allí.",
-      example: "Una cámara detecta movimiento en el propio dispositivo y envía una alerta a la nube. En este caso, la cámara hace el análisis en el borde de la red. Enviar solo la alerta puede ahorrar ancho de banda y reducir el tiempo de espera hasta recibir una respuesta."
-    },
-    clues: [
-      [8, "The computational processing of sensor data close to its source", "Edge Computing", "Procesamiento informático de los datos de sensores cerca de la fuente que los genera → Computación en el borde"],
-      [36, "Edge computing differs from cloud computing because", "It processes data closer to the data source", "La computación en el borde se diferencia de la computación en la nube porque… → Procesa los datos más cerca de la fuente que los genera"]
-    ]
-  },
-  {
-    en: {
-      title: "5G mobile networks",
-      summary: "5G is the fifth generation of mobile network technology. It is wireless and can offer lower latency than 4G. Latency is the delay before a response. Bandwidth is the amount of data a connection can carry per second.",
-      example: "In a video call, lower latency means less delay between speaking and being heard. Remember that lower means less delay, not less speed."
-    },
-    es: {
-      title: "Redes móviles 5G",
-      summary: "El 5G es la quinta generación de la tecnología de redes móviles. Es una tecnología inalámbrica que puede ofrecer una latencia menor que la del 4G. La latencia es el tiempo que transcurre hasta recibir una respuesta. El ancho de banda es la cantidad de datos que una conexión puede transmitir por segundo.",
-      example: "En una videollamada, una latencia menor significa que pasa menos tiempo entre el momento en que hablas y el momento en que la otra persona te oye. En este contexto, «lower» significa que el retraso es menor, sin que eso indique una reducción de la velocidad."
-    },
-    clues: [
-      [11, "Wireless network technology that changes the way that people live and work", "5G", "Tecnología de red inalámbrica que cambia la forma en que las personas viven y trabajan → 5G"],
-      [35, "Which statement about 5G technology is TRUE?", "It offers lower latency than 4G", "¿Cuál de las siguientes afirmaciones sobre la tecnología 5G es VERDADERA? → Ofrece una latencia menor que la del 4G"]
-    ]
-  }
-];
-
-// Practice based on the three topics in the review above.
+/* English study notes, faithful Spanish translations, and practice for both mesa exams. */
 (function () {
-  var topics = window.MESA_TOPICS;
-  var multipleChoice = [[0,"A measurement of a qubit in the 0/1 basis returns what?","¿Qué devuelve una medición de un cúbit en la base 0/1?",2,["Both values together","The underlying amplitudes","One value: 0 or 1","The probability of 0"],
-    ["Ambos valores a la vez","Las amplitudes subyacentes","Un valor: 0 o 1","La probabilidad de obtener 0"],"Each measurement in this basis yields one outcome.","Cada medición en esta base da un solo resultado."],
-    [0,"What is lost in the example of decoherence?","¿Qué se pierde en el ejemplo de decoherencia?",0,["Coherence needed for calculation","The latest classical result","The mapping of measurement labels","The physical qubits themselves"],
-    ["Coherencia necesaria para calcular","El último resultado clásico","La correspondencia entre etiquetas","Los propios cúbits físicos"],"Interaction with the surroundings can cause a loss of coherence.","La interacción con el entorno puede causar pérdida de coherencia."],
-    [0,"What resource does the review associate with quantum error correction?","¿Qué recurso asocia el repaso con la corrección de errores cuánticos?",3,["Repeated classical readouts","A remote processing service","A faster classical channel","Several physical qubits"],
-    ["Lecturas clásicas repetidas","Un servicio de procesamiento remoto","Un canal clásico más rápido","Varios cúbits físicos"],"Several physical qubits can be used to protect quantum information.","Se pueden usar varios cúbits físicos para proteger la información cuántica."],
-    [0,"Which description fits a qubit before a 0/1 measurement?","¿Qué descripción corresponde a un cúbit antes de medirlo en la base 0/1?",1,["It stores a pair of classical bits.","It can be in a superposition.","It returns both outputs at once.","It is fixed by the last readout."],
-    ["Almacena un par de bits clásicos.","Puede estar en una superposición.","Devuelve ambas salidas a la vez.","Lo fija la última lectura."],"The qubit can be in a superposition of the two basis states.","El cúbit puede estar en una superposición de los dos estados de la base."],
-    [1,"Where is motion detected in the camera example?","¿Dónde se detecta el movimiento en el ejemplo de la cámara?",1,["On a remote cloud server","On the camera itself","On the recipient’s device","At an Internet exchange"],
-    ["En un servidor remoto de la nube","En la propia cámara","En el dispositivo del receptor","En un punto de intercambio de Internet"],"The camera analyzes motion locally and sends the alert to the cloud.","La cámara analiza el movimiento localmente y envía la alerta a la nube."],
-    [1,"Which choice can cut the bandwidth used by the camera?","¿Qué opción puede reducir el ancho de banda que usa la cámara?",3,["Upload every frame unchanged.","Send each frame for analysis.","Mirror the raw video stream.","Send just the movement alert."],
-    ["Subir cada fotograma sin cambios.","Enviar cada fotograma a analizar.","Duplicar el flujo de video en bruto.","Enviar solo la alerta de movimiento."],"An alert can use less bandwidth than sending the video itself.","Una alerta puede usar menos ancho de banda que el video."],
-    [1,"What best distinguishes edge processing from the cloud example?","¿Qué distingue mejor el procesamiento en el borde del ejemplo de la nube?",0,["It runs near the data source.","It runs at a remote data center.","It runs where alerts are received.","It runs only after data is uploaded."],
-    ["Ocurre cerca de la fuente de datos.","Ocurre en un centro de datos remoto.","Ocurre donde se reciben las alertas.","Ocurre solo después de cargar los datos."],"Edge refers to where data is processed, near the source that generates it.","El borde se refiere a dónde se procesan los datos: cerca de la fuente que los genera."],
-    [2,"In the video-call example, what changes when latency is lower?","En el ejemplo de la videollamada, ¿qué cambia cuando la latencia baja?",2,["The speaker’s voice gets louder.","The video carries more detail.","The listener hears you sooner.","The connection sends more data."],
-    ["La voz del hablante suena más fuerte.","El video muestra más detalles.","El oyente te escucha antes.","La conexión envía más datos."],"Lower latency means a shorter delay before the other person hears you.","Menor latencia significa menos espera hasta que la otra persona te oye."],
-    [2,"Which metric describes how much data a link can carry per second?","¿Qué medida indica cuántos datos puede transportar una conexión por segundo?",1,["Latency","Bandwidth","Signal strength","Response time"],
-    ["Latencia","Ancho de banda","Intensidad de señal","Tiempo de respuesta"],"Bandwidth concerns data per second. Latency concerns the wait for a response.","El ancho de banda mide datos por segundo y la latencia mide la espera hasta una respuesta."],
-    [2,"Which statement matches the review’s comparison of 5G and 4G?","¿Qué afirmación coincide con la comparación de 5G y 4G del repaso?",0,["5G can offer lower latency.","5G always doubles bandwidth.","4G provides the shorter delay.","4G and 5G have equal latency."],
-    ["El 5G puede ofrecer menor latencia.","El 5G siempre duplica el ancho de banda.","El 4G ofrece un retraso más breve.","El 4G y el 5G tienen la misma latencia."],"The review says that 5G can offer lower latency than 4G.","El repaso indica que el 5G puede ofrecer menor latencia que el 4G."]];
-  var trueFalse = [[0,true,"A classical bit stores either 0 or 1.","Un bit clásico almacena un 0 o un 1.","It stores one of the two values.","Almacena uno de los dos valores."],
-    [0,false,"Measuring a qubit in the 0/1 basis returns 0 and 1 together.","Medir un cúbit en la base 0/1 devuelve 0 y 1 al mismo tiempo.","A single measurement returns one outcome.","Una sola medición devuelve un resultado."],
-    [0,true,"Interaction with the surroundings can cause decoherence.","La interacción con el entorno puede causar decoherencia.","This interaction can degrade the coherence needed for computation.","Esa interacción puede degradar la coherencia necesaria para calcular."],
-    [0,false,"Eliminating the tunnel effect defines a quantum computer.","Eliminar el efecto túnel define a una computadora cuántica.","The review identifies this wording as an exam clue, not a defining feature.","El repaso identifica esa frase como una pista del examen y distingue esa pista de una característica definitoria."],
-    [1,true,"A nearby server can perform edge processing.","Un servidor cercano puede realizar procesamiento en el borde.","Processing can run on the device itself or a nearby server.","El procesamiento puede hacerse en el dispositivo o en un servidor cercano."],
-    [1,false,"Sending an alert to the cloud means the motion was detected in the cloud.","Enviar una alerta a la nube significa que el movimiento se detectó en la nube.","In the example, the camera detects motion locally before sending the alert.","En el ejemplo, la cámara detecta el movimiento localmente antes de enviar la alerta."],
-    [1,true,"Sending only an alert can reduce how much data needs to be sent.","Enviar solo una alerta puede reducir la cantidad de datos que hay que transmitir.","The camera can transmit the result of the analysis instead of the video.","La cámara puede transmitir el resultado del análisis en lugar del video."],
-    [2,false,"Bandwidth measures how long you wait for a response.","El ancho de banda mide cuánto esperas una respuesta.","Latency measures delay; bandwidth measures data per second.","La latencia mide la demora y el ancho de banda mide datos por segundo."],
-    [2,true,"5G is a wireless mobile network technology.","El 5G es una tecnología inalámbrica de redes móviles.","The name refers to the fifth generation of mobile technology.","El nombre hace referencia a la quinta generación de la tecnología móvil."],
-    [2,false,"Lower latency necessarily means lower speed.","Una latencia menor significa necesariamente menos velocidad.","Lower latency describes less waiting before a response.","Una latencia menor significa menos espera antes de una respuesta."]];
-  var terms = [[0,"Classical bit","Bit clásico","Stores one of two values, 0 or 1.","Almacena uno de dos valores: 0 o 1."],
+  var study = [
+    {
+      title: ["Quantum Computing","Computación cuántica"],
+      lessons: [
+        ["A classical bit stores either 0 or 1. A qubit is the basic unit of quantum information. It can be in a superposition of the states 0 and 1. Measuring it in that basis yields a single result, 0 or 1. Entanglement produces correlations between qubits that cannot be described by treating each qubit separately. Quantum algorithms can exploit these properties for particular problems.","Un bit clásico almacena un 0 o un 1. Un cúbit es la unidad básica de información cuántica. Puede estar en una superposición de los estados 0 y 1. Al medirlo en esa base se obtiene un solo resultado, 0 o 1. El entrelazamiento produce correlaciones entre cúbits que no se pueden describir tratando cada cúbit por separado. Los algoritmos cuánticos pueden aprovechar estas propiedades para resolver problemas específicos."],
+        ["Disturbances from the environment can cause decoherence, the loss of quantum coherence. Quantum error correction protects encoded information against errors. Superconducting circuits and trapped ions are two ways to build qubits. Superconductors have no electrical resistance under superconducting conditions, while ion traps use electromagnetic fields to confine ions.","Las perturbaciones del entorno pueden causar decoherencia, es decir, la pérdida de coherencia cuántica. La corrección de errores cuánticos protege la información codificada frente a errores. Los circuitos superconductores y los iones atrapados son dos formas de construir cúbits. Los superconductores no tienen resistencia eléctrica en condiciones de superconductividad, mientras que las trampas de iones usan campos electromagnéticos para confinar iones."],
+        ["The reading distinguishes two applications. Materials science uses quantum simulation to study molecules and materials, including the carbon-capture example. Drug discovery uses it to study interactions between drug molecules and biological targets. For vocabulary, revolutionary means transformative, immense means very great, sensitive means easily affected, mitigate means reduce, and promising means showing potential.","La lectura distingue dos aplicaciones. La ciencia de materiales usa la simulación cuántica para estudiar moléculas y materiales, incluido el ejemplo de captura de carbono. El descubrimiento de fármacos la usa para estudiar interacciones entre moléculas de fármacos y objetivos biológicos. En el vocabulario, revolutionary significa transformador, immense significa enorme, sensitive significa que algo se ve afectado con facilidad, mitigate significa reducir y promising significa que muestra potencial."]
+      ],
+      exams: [
+        [1,"7, 13, 28, 40","Qubit is the unit; quantum computing is the technology. Decoherence and error correction are the challenges in Q40. Q13 expects quantum computer from the word bank, but eliminating tunneling is not its defining property.","El cúbit es la unidad y la computación cuántica es la tecnología. La decoherencia y la corrección de errores son los desafíos de la pregunta 40. En la 13, el banco espera quantum computer, pero eliminar el efecto túnel no es una propiedad que la defina."],
+        [2,"12, 25","Choose quantum mechanics applied to computation in Q12 and quantum computers in Q25. The clue is the way information is processed, rather than physical size or general speed.","Elige la mecánica cuántica aplicada a la computación en la 12 y computadoras cuánticas en la 25. La pista es la forma de procesar información, y no el tamaño físico ni la velocidad general."],
+        [2,"41–60","In the reading, paragraph 1 explains qubits, superposition and entanglement; paragraph 2 explains decoherence; paragraph 3 covers hardware and error correction; paragraphs 4 and 5 cover materials and drug discovery.","En la lectura, el párrafo 1 explica los cúbits, la superposición y el entrelazamiento. El 2 explica la decoherencia. El 3 aborda el hardware y la corrección de errores. Los párrafos 4 y 5 tratan los materiales y el descubrimiento de fármacos."]
+      ],
+      source: ["IBM Quantum Learning","https://quantum.cloud.ibm.com/learning/en/courses/quantum-business-foundations/quantum-computing-fundamentals"]
+    },
+    {
+      title: ["Edge Computing","Computación en el borde"],
+      lessons: [
+        ["Edge computing processes data near where it is generated, such as on a device or at a nearby gateway. Cloud computing can send data to a remote data center. A system can use both: make a local decision first and send selected results to the cloud for long-term storage or analysis.","La computación en el borde procesa datos cerca de donde se generan, por ejemplo, en un dispositivo o una puerta de enlace cercana. La computación en la nube puede enviar los datos a un centro remoto. Un sistema puede usar las dos: tomar primero una decisión local y enviar resultados seleccionados a la nube para almacenarlos o analizarlos a largo plazo."],
+        ["A car’s speed readings can require an immediate decision, so processing them locally makes sense. Average temperature over several hours can be stored for later analysis. The exam contrast is the urgency of the decision and where processing happens.","Las lecturas de velocidad de un automóvil pueden exigir una decisión inmediata, por lo que tiene sentido procesarlas localmente. La temperatura media de varias horas puede almacenarse para analizarla después. El contraste del examen está en la urgencia de la decisión y el lugar del procesamiento."]
+      ],
+      exams: [
+        [1,"8, 36","The recurring clue is processing sensor data close to its source. Being more expensive, using more bandwidth or being slower does not define edge computing.","La pista que se repite es procesar los datos de sensores cerca de su fuente. El costo, el mayor uso de ancho de banda y la lentitud no definen la computación en el borde."],
+        [2,"20","Choose the option about car data with short-term implications. The long-term temperature average is the contrasting distractor.","Elige la opción sobre datos del automóvil con consecuencias a corto plazo. El promedio de temperatura a largo plazo es la alternativa que establece el contraste."]
+      ],
+      source: ["NIST SP 800-82 Rev. 3 · Edge computing, p. 27","https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-82r3.pdf#page=44"]
+    },
+    {
+      title: ["5G Mobile Networks","Redes móviles 5G"],
+      lessons: [
+        ["5G is the fifth generation of mobile network technology. Its design supports lower latency, high data rates and large numbers of connected devices. Latency is a delay; throughput is the amount of data transferred per unit of time; connection density is the number of devices supported in an area.","El 5G es la quinta generación de la tecnología de redes móviles. Su diseño admite una menor latencia, altas tasas de transferencia y grandes cantidades de dispositivos conectados. La latencia es un retraso. La tasa de transferencia indica cuántos datos se transfieren por unidad de tiempo. La densidad de conexión indica cuántos dispositivos admite un área."],
+        ["The three IMT-2020 use cases are enhanced mobile broadband (eMBB), ultra-reliable and low-latency communications (URLLC), and massive machine-type communications (mMTC). A time-critical industrial control message points to URLLC; connecting many low-data-rate sensors points to mMTC. Actual coverage and performance depend on the deployment.","Los tres casos de uso de IMT-2020 son la banda ancha móvil mejorada (eMBB), las comunicaciones ultrafiables y de baja latencia (URLLC) y las comunicaciones masivas de tipo máquina (mMTC). Un mensaje de control industrial con un plazo crítico apunta a URLLC. Conectar muchos sensores de baja tasa de transferencia apunta a mMTC. La cobertura y el rendimiento reales dependen del despliegue."]
+      ],
+      exams: [
+        [1,"11, 35","Wireless mobile network generation points to 5G. Lower latency than 4G is the expected comparison. An automatic upgrade of every 4G device and a lower price are not defining conditions.","La pista de una generación de redes móviles inalámbricas apunta a 5G. Una latencia menor que la del 4G es la comparación esperada. La actualización automática de todo dispositivo 4G y un precio menor no son condiciones que definan al 5G."],
+        [2,"22, 40","The crowded-area clue points to 5G in the word bank. It does not guarantee uninterrupted service. The statement about connecting massive IoT refers to mMTC.","La pista sobre los lugares concurridos apunta a 5G en el banco de palabras. No garantiza un servicio sin interrupciones. El enunciado sobre conectar el IoT masivo se refiere a mMTC."]
+      ],
+      source: ["ITU-T Y.3106 · IMT-2020 use cases","https://www.itu.int/epublications/publication/itu-t-y-3106-2019-04-quality-of-service-functional-requirements-for-the-imt-2020-network"]
+    },
+    {
+      title: ["Internet of Things (IoT)","Internet de las cosas (IoT)"],
+      lessons: [
+        ["The Internet of Things is a network of connected physical devices that can collect and exchange data. A sensor measures a physical condition, such as temperature. An actuator changes a physical condition, for example by opening a valve. Devices can exchange data through a gateway or with a cloud service.","El Internet de las cosas es una red de dispositivos físicos conectados que pueden recopilar e intercambiar datos. Un sensor mide una condición física, como la temperatura. Un actuador cambia una condición física, por ejemplo, al abrir una válvula. Los dispositivos pueden intercambiar datos a través de una puerta de enlace o con un servicio en la nube."],
+        ["The exam uses four lifecycle verbs: collect, communicate, analyze and act. In an irrigation system, a sensor collects moisture readings, the network communicates them, a program analyzes whether the soil is dry, and a controller acts by opening a valve.","El examen usa cuatro verbos para el ciclo: recopilar, comunicar, analizar y actuar. En un sistema de riego, un sensor recopila lecturas de humedad, la red las comunica, un programa analiza si el suelo está seco y un controlador actúa abriendo una válvula."]
+      ],
+      exams: [
+        [1,"12, 29","A network of physical objects points to IoT. The full term is Internet of Things.","Una red de objetos físicos apunta a IoT. El término completo es Internet of Things, «Internet de las cosas»."],
+        [2,"18, 21, 26, 38","Q18 expects collect → communicate → analyze → act. The clues about connected devices exchanging information over the internet point to IoT; the word bank in Q26 completes the definition with collective network.","La pregunta 18 espera recopilar → comunicar → analizar → actuar. Las pistas sobre dispositivos conectados que intercambian información por Internet apuntan a IoT. En la 26, el banco completa la definición con collective network, «red colectiva»."]
+      ],
+      source: ["NIST SP 800-183 · Networks of ‘Things’","https://csrc.nist.gov/pubs/sp/800/183/final"]
+    },
+    {
+      title: ["Computer Networks: Bridges and the Physical Layer","Redes: puentes y capa física"],
+      lessons: [
+        ["A bridge connects LAN segments at the data-link layer and forwards frames using MAC addresses. A router connects IP networks and forwards packets using IP addresses. A physical-layer device handles signals on the medium.","Un puente conecta segmentos de LAN en la capa de enlace de datos y reenvía tramas a partir de direcciones MAC. Un router conecta redes IP y reenvía paquetes a partir de direcciones IP. Un dispositivo de la capa física maneja las señales en el medio."],
+        ["The physical layer transmits bits as signals over a medium such as copper, fiber or radio. In the OSI model, bits are associated with the physical layer, frames with the data-link layer and packets with the network layer. The exam sentence uses packets to refer to the data being carried; the physical layer handles the resulting signals.","La capa física transmite bits como señales a través de un medio como cobre, fibra o radio. En el modelo OSI, los bits se asocian con la capa física, las tramas con la capa de enlace y los paquetes con la capa de red. La oración del examen usa packets para referirse a los datos transportados. La capa física maneja las señales resultantes."],
+        ["An analogue signal varies continuously. Across can describe a transmission across a network or link, while along can describe a signal traveling along a cable. Both prepositions can be natural in the exam sentence, depending on how the route is described.","Una señal analógica varía de forma continua. Across puede describir una transmisión a través de una red o enlace, mientras que along puede describir una señal que viaja a lo largo de un cable. Ambas preposiciones pueden resultar naturales en la oración del examen, según cómo se describa el trayecto."]
+      ],
+      exams: [
+        [2,"11, 31–35","Q11 expects the option about connecting two LANs. In Q31–35, identify layer, packets and analogue first: physical layer, the data it carries, and an analogue signal on the telephone line. Then choose the prepositions by reading the whole sentence.","La 11 espera la opción sobre conectar dos LAN. En las preguntas 31–35, identifica primero layer, packets y analogue: la capa física, los datos que transporta y una señal analógica en la línea telefónica. Luego elige las preposiciones leyendo la oración completa."]
+      ],
+      source: ["Cisco · Bridging and switching","https://www.cisco.com/E-Learning/bulk/guest/celc/fwl/ch11/11_2_4/content.html"]
+    },
+    {
+      title: ["Nanotechnology and Microtechnology","Nanotecnología y microtecnología"],
+      lessons: [
+        ["Nanotechnology deals with understanding and controlling matter at roughly 1 to 100 nanometers. A nanometer is one billionth of a meter, while a micrometer is one millionth of a meter. A micrometer equals 1,000 nanometers. Microtechnology generally concerns micrometer-scale structures and devices.","La nanotecnología estudia y controla la materia en escalas de aproximadamente 1 a 100 nanómetros. Un nanómetro es una milmillonésima de metro y un micrómetro es una millonésima de metro. Un micrómetro equivale a 1.000 nanómetros. La microtecnología, en general, se ocupa de estructuras y dispositivos a escala micrométrica."]
+      ],
+      exams: [
+        [2,"6","Microscopic covers a broad range of sizes. It is not enough to choose unambiguously between microtechnology and nanotechnology. A range near 1–100 nm is the more precise clue for nanotechnology. Q6 remains unscored.","Microscópico abarca un rango amplio de tamaños. No basta para elegir con certeza entre microtecnología y nanotecnología. Un intervalo cercano a 1–100 nm es la pista más precisa para nanotecnología. La pregunta 6 queda sin puntaje."]
+      ],
+      source: ["National Nanotechnology Coordination Office · About nanotechnology","https://www.nano.gov/about-nanotechnology/"]
+    },
+    {
+      title: ["Computing Trends","Tendencias informáticas"],
+      lessons: [
+        ["A computing trend is a direction in which technology or its use is changing. Hardware trends concern devices and components. Software trends concern programs and platforms. A trend can involve both: edge computing can rely on local processors and on software that moves some analysis closer to the data source.","Una tendencia informática es una dirección en la que cambia la tecnología o su uso. Las tendencias de hardware se relacionan con dispositivos y componentes. Las de software se relacionan con programas y plataformas. Una tendencia puede incluir ambos: la computación en el borde puede depender de procesadores locales y de software que traslada parte del análisis a un lugar más cercano a la fuente de datos."]
+      ],
+      exams: [
+        [2,"39","The statement says frequently involve hardware and innovation, not always. The exam treats this broad statement as true. It describes a possible feature of trends rather than a formal definition.","El enunciado dice que las tendencias suelen involucrar hardware e innovación, no que siempre lo hagan. El examen considera verdadera esa afirmación general. Describe un posible rasgo de las tendencias y no una definición formal."]
+      ]
+    }
+  ];
+  var multipleChoice = [
+    [0,1,["What makes it difficult to obtain accurate results from qubits?","¿Qué dificulta obtener resultados precisos de los cúbits?"],[["Wave interference","Interferencia ondulatoria"],["Environmental decoherence","Decoherencia por el entorno"],["Classical sampling","Muestreo clásico"],["Individual ion confinement","Confinamiento de iones individuales"]],["The reading says disturbances can cause decoherence and introduce errors.","La lectura afirma que las perturbaciones pueden causar decoherencia e introducir errores."]],
+    [0,2,["Which material property is mentioned in the reading’s description of superconductors?","¿Qué propiedad menciona la lectura al describir los superconductores?"],[["They confine ions with fields.","Confinan iones con campos."],["They create an energy barrier.","Crean una barrera energética."],["They eliminate electrical resistance.","Eliminan la resistencia eléctrica."],["They isolate atoms in a gas.","Aíslan átomos en un gas."]],["The passage attributes elimination of electrical resistance to superconductors and confinement of ions to ion traps.","El pasaje atribuye la eliminación de resistencia eléctrica a los superconductores y el confinamiento de iones a las trampas de iones."]],
+    [0,3,["In the reading, what is the purpose of simulating drug molecule interactions?","En la lectura, ¿para qué se simulan interacciones de moléculas de fármacos?"],[["To design films for carbon capture","Para diseñar películas para capturar carbono"],["To improve the stability of qubits","Para mejorar la estabilidad de los cúbits"],["To build new types of ion traps","Para construir nuevos tipos de trampas de iones"],["To identify promising drug candidates","Para identificar candidatos a fármacos prometedores"]],["The drug-discovery application helps identify candidates; carbon capture is the separate materials science example.","La aplicación al descubrimiento de fármacos ayuda a identificar candidatos. La captura de carbono es el ejemplo distinto de ciencia de materiales."]],
+    [1,0,["Which task is the best candidate for edge processing?","¿Qué tarea es la más adecuada para el procesamiento en el borde?"],[["React to a hazardous speed reading.","Reaccionar a una lectura peligrosa de velocidad."],["Archive a vehicle’s maintenance records.","Archivar los registros de mantenimiento del automóvil."],["Compare annual average temperatures.","Comparar promedios anuales de temperatura."],["Back up historical trip summaries.","Respaldar resúmenes históricos de viajes."]],["An urgent speed reading benefits from a decision near the source.","Una lectura urgente de velocidad se beneficia de una decisión cerca de la fuente."]],
+    [2,2,["Which 5G use case focuses on connecting a very large number of sensors?","¿Qué caso de uso de 5G se centra en conectar una gran cantidad de sensores?"],[["Enhanced mobile broadband (eMBB)","Banda ancha móvil mejorada (eMBB)"],["Ultra-reliable low-latency communications (URLLC)","Comunicaciones ultrafiables de baja latencia (URLLC)"],["Massive machine-type communications (mMTC)","Comunicaciones masivas de tipo máquina (mMTC)"],["Conventional mobile voice service","Servicio móvil convencional de voz"]],["mMTC prioritizes supporting many connections in the same area.","mMTC prioriza admitir muchas conexiones en una misma área."]],
+    [2,1,["Which comparison is supported by the 5G exam material?","¿Qué comparación respalda el material de examen sobre 5G?"],[["All 4G phones can use 5G.","Todos los teléfonos 4G pueden usar 5G."],["5G can offer lower latency.","El 5G puede ofrecer una latencia menor."],["5G requires the same infrastructure.","El 5G requiere la misma infraestructura."],["5G guarantees a lower service price.","El 5G garantiza un menor precio del servicio."]],["Lower latency is a design capability. Price and device compatibility are separate matters.","La menor latencia es una capacidad de diseño. El precio y la compatibilidad son cuestiones distintas."]],
+    [3,3,["In an IoT lifecycle, what happens after transmission and before taking action?","En el ciclo de IoT, ¿qué ocurre después de transmitir los datos y antes de actuar?"],[["Collect a sensor reading.","Recopilar una lectura del sensor."],["Connect the sensor to power.","Conectar el sensor a la energía."],["Send the reading over the network.","Enviar la lectura por la red."],["Analyze the reading to make a decision.","Analizar la lectura para tomar una decisión."]],["The sequence is collect, communicate, analyze and act.","El orden es recopilar, comunicar, analizar y actuar."]],
+    [4,0,["Which option describes a network bridge?","¿Qué opción describe un puente de red?"],[["A connection between two LAN segments","Una conexión entre dos segmentos de LAN"],["A connection from a cable to an outlet","Una conexión de un cable a una toma"],["A connection selected by an IP router","Una conexión elegida por un router IP"],["A connection between an application and its server","Una conexión entre una aplicación y su servidor"]],["Mesa 2, Q11: a bridge connects segments of a local area network.","Mesa 2, pregunta 11: un puente conecta segmentos de una red de área local."]],
+    [5,2,["The exam asks about technology at microscopic dimensions. If the range is about 1–100 nm, which option fits?","El examen pregunta por la tecnología a dimensiones microscópicas. Si el intervalo es de unos 1–100 nm, ¿qué opción encaja?"],[["Microtechnology","Microtecnología"],["Micromachinery","Micromaquinaria"],["Nanotechnology","Nanotecnología"],["Macrotechnology","Macrotecnología"]],["Mesa 2, Q6 is ambiguous as printed. The added size range makes nanotechnology the specific answer.","La pregunta 6 de la Mesa 2 es ambigua tal como está impresa. El intervalo añadido hace de nanotecnología la respuesta específica."]],
+    [0,1,["In the reading, what lets a quantum computer work with many possibilities?","Según la lectura, ¿qué permite que una computadora cuántica trabaje con muchas posibilidades?"],[["Cooling and shielding","Refrigeración y blindaje"],["Superposition and entanglement","Superposición y entrelazamiento"],["Storage and transmission","Almacenamiento y transmisión"],["Measurement and decoding","Medición y decodificación"]],["Mesa 2, Q42: the first paragraph names superposition and entanglement.","Mesa 2, pregunta 42: el primer párrafo menciona la superposición y el entrelazamiento."]],
+    [0,2,["Which technology for making qubits is NOT named in the reading?","¿Qué tecnología para fabricar cúbits NO se menciona en la lectura?"],[["Superconductors","Superconductores"],["Ion traps","Trampas de iones"],["Silicon chips","Chips de silicio"],["Electromagnetic fields used in ion traps","Campos electromagnéticos usados en trampas de iones"]],["Mesa 2, Q44: the third paragraph mentions the other options, including fields used in ion traps.","Mesa 2, pregunta 44: el tercer párrafo menciona las demás opciones, incluidos los campos usados en trampas de iones."]],
+    [0,3,["What are Microsoft and Quantinuum working on according to the reading?","Según la lectura, ¿en qué trabajan Microsoft y Quantinuum?"],[["New materials for carbon capture","Nuevos materiales para capturar carbono"],["Techniques for screening drug candidates","Técnicas para evaluar candidatos a fármacos"],["New types of classical processors","Nuevos tipos de procesadores clásicos"],["Quantum error correction","Corrección de errores cuánticos"]],["Mesa 2, Q46: paragraph 3 links both companies with correcting errors associated with decoherence.","Mesa 2, pregunta 46: el párrafo 3 relaciona a ambas empresas con la corrección de errores asociados a la decoherencia."]],
+    [1,1,["Edge computing differs from cloud computing chiefly because it…","La computación en el borde se diferencia de la computación en la nube principalmente porque…"],[["Uses a remote center to analyze data.","Usa un centro remoto para analizar datos."],["Processes data near its source.","Procesa datos cerca de su fuente."],["Sends every reading to a central store.","Envía cada lectura a un almacén central."],["Delays analysis until a batch is complete.","Posterga el análisis hasta completar un lote."]],["Mesa 1, Q36: the defining clue is where processing happens.","Mesa 1, pregunta 36: la pista decisiva es dónde se realiza el procesamiento."]],
+    [1,2,["Which use case most clearly calls for processing at the edge?","¿Qué caso requiere más claramente procesamiento en el borde?"],[["Comparing monthly fuel use across a fleet","Comparar el consumo mensual de combustible de una flota"],["Keeping a long-term record of cabin temperature","Guardar un historial de temperatura del habitáculo"],["Using a speed reading for an immediate response","Usar una lectura de velocidad para responder de inmediato"],["Preparing an annual report on engine performance","Preparar un informe anual sobre rendimiento del motor"]],["Mesa 2, Q20: the key distinction is data with immediate consequences versus data for later analysis.","Mesa 2, pregunta 20: la diferencia clave es entre datos con consecuencias inmediatas y datos para un análisis posterior."]],
+    [1,0,["A vehicle evaluates a sensor reading locally and sends the result to a data center. Where did the evaluation take place?","Un vehículo evalúa localmente una lectura de sensor y envía el resultado a un centro de datos. ¿Dónde ocurrió la evaluación?"],[["At the edge","En el borde"],["In the central cloud","En la nube central"],["In a batch archive","En un archivo por lotes"],["On a remote analytics server","En un servidor remoto de análisis"]],["The processing is still at the edge even if the result is sent to the cloud later.","El procesamiento sigue ocurriendo en el borde aunque el resultado se envíe después a la nube."]],
+    [2,3,["Which mobile generation matches the exam clue about serving a crowded area?","¿Qué generación móvil coincide con la pista del examen sobre dar servicio en un lugar concurrido?"],[["2G","2G"],["3G","3G"],["4G","4G"],["5G","5G"]],["Mesa 2, Q22: the word bank expects 5G. Actual service depends on network deployment.","Mesa 2, pregunta 22: el banco espera 5G. El servicio real depende del despliegue de la red."]],
+    [2,0,["Which 5G use case fits an industrial control signal that must arrive reliably and with little delay?","¿Qué caso de uso de 5G corresponde a una señal de control industrial que debe llegar de forma fiable y con poco retraso?"],[["URLLC","URLLC"],["eMBB","eMBB"],["mMTC","mMTC"],["LTE","LTE"]],["URLLC is the use case for ultra-reliable, low-latency communications.","URLLC es el caso de uso de comunicaciones ultrafiables y de baja latencia."]],
+    [3,2,["Which sequence matches the IoT lifecycle in the exam?","¿Qué secuencia coincide con el ciclo de IoT del examen?"],[["Communicate, collect, act, analyze","Comunicar, recopilar, actuar, analizar"],["Collect, analyze, act, communicate","Recopilar, analizar, actuar, comunicar"],["Collect, communicate, analyze, act","Recopilar, comunicar, analizar, actuar"],["Analyze, communicate, collect, act","Analizar, comunicar, recopilar, actuar"]],["Mesa 2, Q18: the system gathers data, transfers it, interprets it and then acts.","Mesa 2, pregunta 18: el sistema recopila, transmite e interpreta los datos y después actúa."]],
+    [3,0,["Which term describes physical devices connected to exchange data over the internet?","¿Qué término describe dispositivos físicos conectados para intercambiar datos por Internet?"],[["Internet of Things","Internet de las cosas"],["Quantum computing","Computación cuántica"],["Augmented reality","Realidad aumentada"],["Virtual reality","Realidad virtual"]],["Mesa 1, Q12 and Q29, and Mesa 2, Q21 and Q38, point to IoT.","Las preguntas 12 y 29 de la Mesa 1 y las preguntas 21 y 38 de la Mesa 2 apuntan a IoT."]],
+    [6,3,["Which statement matches the exam’s description of computing trends?","¿Qué afirmación coincide con la descripción de las tendencias informáticas en el examen?"],[["They apply only to programming syntax.","Solo se aplican a la sintaxis de programación."],["They primarily describe network outages.","Describen principalmente interrupciones de red."],["They describe a fixed hardware specification.","Describen una especificación fija de hardware."],["They often involve hardware and innovation.","Suelen involucrar hardware e innovación."]],["Mesa 2, Q39: the statement says frequently, so it identifies a common feature rather than a universal rule.","Mesa 2, pregunta 39: el enunciado dice «suelen», así que identifica una característica frecuente y no una regla universal."]]
+  ];
+  var trueFalse = [
+    [0,false,"A single measurement of a qubit in the 0/1 basis reveals both values.","Una sola medición de un cúbit en la base 0/1 revela ambos valores.","Each measurement yields one result.","Cada medición da un solo resultado."],
+    [0,true,"The reading presents superconductors and ion traps as technologies for building qubits.","La lectura presenta superconductores y trampas de iones como tecnologías para construir cúbits.","Both are mentioned in paragraph 3.","Ambas se mencionan en el párrafo 3."],
+    [0,false,"The carbon-capture example belongs to the paragraph on drug discovery.","El ejemplo de captura de carbono aparece en el párrafo sobre descubrimiento de fármacos.","It illustrates materials science instead.","Es un ejemplo de ciencia de materiales."],
+    [1,true,"An edge system can respond locally and send selected results to the cloud.","Un sistema en el borde puede responder localmente y enviar resultados seleccionados a la nube.","Local processing and cloud storage can coexist.","El procesamiento local y el almacenamiento en la nube pueden coexistir."],
+    [2,false,"Lower latency and greater connection density mean the same thing.","Menor latencia y mayor densidad de conexión significan lo mismo.","Latency measures a delay. Density counts devices in an area.","La latencia mide un retraso. La densidad indica cuántos dispositivos hay en un área."],
+    [3,true,"In the exam’s IoT cycle, transmitting a reading is part of the communicate stage.","En el ciclo de IoT del examen, transmitir una lectura forma parte de la etapa de comunicar.","The network sends the data so another component can use it.","La red envía los datos para que otro componente pueda usarlos."],
+    [3,false,"A valve that opens in response to a command is the sensor in an irrigation system.","Una válvula que se abre al recibir una orden es el sensor de un sistema de riego.","It is an actuator. The moisture sensor measures a condition.","Es un actuador. El sensor de humedad mide una condición."],
+    [4,true,"A network bridge can connect two LAN segments.","Un puente de red puede conectar dos segmentos de LAN.","Mesa 2, Q11: the intended option is a connection of two LANs.","Mesa 2, pregunta 11: la opción esperada es una conexión entre dos LAN."],
+    [5,false,"The word “microscopic” alone is enough to distinguish microtechnology from nanotechnology.","La palabra «microscópico» basta por sí sola para distinguir microtecnología de nanotecnología.","Mesa 2, Q6: the printed question needs a more precise scale. Around 1–100 nm points to nanotechnology.","Mesa 2, pregunta 6: el enunciado impreso necesita una escala más precisa. Unos 1–100 nm apuntan a la nanotecnología."],
+    [6,true,"Computer trends frequently involve hardware and the release of something new and innovative.","Las tendencias informáticas suelen involucrar hardware y la aparición de algo nuevo e innovador.","Mesa 2, Q39 is broadly true because it says frequently, not always.","La pregunta 39 de la Mesa 2 se toma como verdadera porque dice «suelen», no «siempre»."],
+    [0,true,"The carbon-capture example is about developing new materials.","El ejemplo de captura de carbono trata del desarrollo de nuevos materiales.","Mesa 2, Q50: the passage connects carbon capture with materials science.","Mesa 2, pregunta 50: el pasaje relaciona la captura de carbono con la ciencia de materiales."],
+    [0,false,"The reading says that quantum disturbance improves the accuracy of calculations.","La lectura dice que las perturbaciones cuánticas mejoran la precisión de los cálculos.","Mesa 2, Q43 and Q49: perturbations can cause decoherence and introduce errors.","Mesa 2, preguntas 43 y 49: las perturbaciones pueden causar decoherencia e introducir errores."],
+    [0,true,"In the reading, “mitigate” means to reduce the effects of decoherence.","En la lectura, «mitigate» significa reducir los efectos de la decoherencia.","Mesa 2, Q57: reduce is the closest option.","Mesa 2, pregunta 57: reduce es la alternativa más cercana."],
+    [1,true,"Vehicle speed readings with short-term consequences are a plausible use of edge computing.","Las lecturas de velocidad de un automóvil con consecuencias a corto plazo son un uso posible de la computación en el borde.","Mesa 2, Q20: local processing supports a timely decision.","Mesa 2, pregunta 20: el procesamiento local facilita una decisión a tiempo."],
+    [1,false,"Processing sensor data exclusively at a distant cloud data center is edge computing.","Procesar datos de sensores exclusivamente en un centro de datos lejano es computación en el borde.","Mesa 1, Q8 and Q36: the processing in the definition occurs close to the source.","Mesa 1, preguntas 8 y 36: el procesamiento de la definición ocurre cerca de la fuente."],
+    [1,true,"A gateway near the sensors can analyze readings before sending a summary to the cloud.","Una puerta de enlace cercana a los sensores puede analizar las lecturas antes de enviar un resumen a la nube.","The location of the initial analysis makes this edge processing.","El lugar del análisis inicial hace que sea procesamiento en el borde."],
+    [2,true,"The exam identifies lower latency than 4G as a capability of 5G.","El examen identifica una latencia menor que la del 4G como una capacidad del 5G.","Mesa 1, Q35: lower latency is the expected comparison.","Mesa 1, pregunta 35: menor latencia es la comparación esperada."],
+    [2,false,"The 5G clue about crowded areas guarantees uninterrupted service at every location.","La pista de 5G sobre lugares concurridos garantiza un servicio ininterrumpido en cualquier lugar.","Mesa 2, Q22 points to 5G, but real coverage and capacity depend on the deployment.","La pregunta 22 de la Mesa 2 apunta a 5G, pero la cobertura y la capacidad reales dependen del despliegue."],
+    [2,false,"Massive machine-type communications are intended mainly to connect a small number of high-bandwidth devices.","Las comunicaciones masivas de tipo máquina están pensadas principalmente para conectar pocos dispositivos que usan mucho ancho de banda.","Mesa 2, Q40: mMTC is associated with large numbers of connected devices.","Mesa 2, pregunta 40: mMTC se asocia con una gran cantidad de dispositivos conectados."],
+    [3,true,"IoT devices can exchange data with other devices or with a cloud service.","Los dispositivos de IoT pueden intercambiar datos con otros dispositivos o con un servicio en la nube.","Mesa 2, Q21, Q26 and Q38: the common clue is communication among connected devices and systems.","Mesa 2, preguntas 21, 26 y 38: la pista común es la comunicación entre dispositivos y sistemas conectados."]
+  ];
+  var terms = [
+    [0,"Superposition","Superposición","A state expressed as a combination of basis states.","Estado expresado como una combinación de estados de la base."],
+    [0,"Entanglement","Entrelazamiento","Correlations between qubits that cannot be described by considering each separately.","Correlaciones entre cúbits que no se pueden describir considerando cada uno por separado."],
+    [0,"Decoherence","Decoherencia","Loss of quantum coherence due to interaction with the surroundings.","Pérdida de coherencia cuántica por interacción con el entorno."],
+    [0,"Superconductors","Superconductores","Materials with no electrical resistance under superconducting conditions.","Materiales sin resistencia eléctrica en condiciones de superconductividad."],
+    [0,"Ion traps","Trampas de iones","Systems that use electromagnetic fields to confine ions.","Sistemas que usan campos electromagnéticos para confinar iones."],
     [0,"Qubit","Cúbit","Basic unit of quantum information.","Unidad básica de información cuántica."],
-    [0,"Superposition","Superposición","A qubit state combining the two basis states.","Estado de un cúbit que combina los dos estados de la base."],
-    [0,"Decoherence","Decoherencia","Loss of coherence through interaction with the surroundings.","Pérdida de coherencia por interacción con el entorno."],
-    [0,"Quantum error correction","Corrección de errores cuánticos","Protects quantum information using several physical qubits.","Protege información cuántica mediante varios cúbits físicos."],
-    [1,"Edge computing","Computación en el borde","Processes information near where it is generated.","Procesa información cerca de donde se genera."],
-    [1,"Cloud computing","Computación en la nube","Can process device data in a remote data center.","Puede procesar los datos de un dispositivo en un centro remoto."],
-    [2,"5G","5G","Fifth generation of mobile network technology.","Quinta generación de tecnología de redes móviles."],
-    [2,"Latency","Latencia","Time that passes before a response.","Tiempo que transcurre hasta que llega una respuesta."],
-    [2,"Bandwidth","Ancho de banda","Amount of data a connection can carry per second.","Cantidad de datos que una conexión puede transportar por segundo."]];
+    [1,"Edge computing","Computación en el borde","Processing data close to where it is generated.","Procesamiento de datos cerca de donde se generan."],
+    [1,"Near the data source","Cerca de la fuente de datos","Location that distinguishes edge processing from remote cloud analysis.","Lugar que distingue el procesamiento en el borde del análisis remoto en la nube."],
+    [1,"Short-term implications","Consecuencias a corto plazo","A speed reading in a car that can require an immediate decision.","Lectura de velocidad de un automóvil que puede exigir una decisión inmediata."],
+    [1,"Long-term storage","Almacenamiento a largo plazo","Keeping temperature averages for later analysis.","Conservar promedios de temperatura para analizarlos después."],
+    [2,"mMTC","mMTC","5G use case for a large number of connected devices.","Caso de uso de 5G para una gran cantidad de dispositivos conectados."],
+    [2,"5G","5G","Fifth generation of wireless mobile network technology.","Quinta generación de tecnología de redes móviles inalámbricas."],
+    [2,"Lower latency","Menor latencia","A shorter delay before a response.","Un retraso más breve antes de recibir una respuesta."],
+    [2,"URLLC","URLLC","5G scenario for reliable communication with a short delay.","Escenario de 5G para comunicaciones fiables con poco retraso."],
+    [3,"Actuator","Actuador","Component that changes a physical condition in response to a command.","Componente que cambia una condición física al recibir una orden."],
+    [3,"Internet of Things","Internet de las cosas","Network of connected physical devices that exchange data.","Red de dispositivos físicos conectados que intercambian datos."],
+    [3,"Analyze","Analizar","Interpret the data after it has been communicated and before acting.","Interpretar los datos después de comunicarlos y antes de actuar."],
+    [4,"Bridge","Puente","Device that forwards frames between LAN segments based on MAC addresses.","Dispositivo que reenvía tramas entre segmentos de LAN a partir de direcciones MAC."],
+    [5,"Nanotechnology","Nanotecnología","Study and control of matter at approximately 1–100 nanometers.","Estudio y control de la materia en escalas de aproximadamente 1 a 100 nanómetros."],
+    [6,"Computing trends","Tendencias informáticas","Developments that can involve new hardware and other innovations.","Cambios que pueden incluir hardware nuevo y otras innovaciones."]
+  ];
 
-  function practice(language) {
-    var es = language === "es";
+  function bank(spanish) {
+    var l = spanish ? 1 : 0;
     function reference(topic) {
-      return es ? topics[topic].es.title : [null, topics[topic].en.title];
+      return spanish ? study[topic].title[1] : [null, study[topic].title[0]];
+    }
+    function explanation(pair) {
+      return { en: pair[0], es: pair[1] };
     }
     return {
-      title: es ? "Otros temas" : "Other topics",
-      doc: "Other topics · Review",
+      title: spanish ? "Otros temas" : "Other topics",
+      doc: "Other topics · Study guide",
       color: "#168b92",
       mc: multipleChoice.map(function (row) {
-        return { q: row[es ? 2 : 1], o: row[es ? 5 : 4], a: row[3], r: reference(row[0]),
-          clarification: { en: row[6], es: row[7] } };
+        return { q: row[2][l], o: row[3].map(function (option) { return option[l]; }),
+          a: row[1], r: reference(row[0]), clarification: explanation(row[4]) };
       }),
       tf: trueFalse.map(function (row) {
-        return { s: row[es ? 3 : 2], a: row[1], r: reference(row[0]),
-          clarification: { en: row[4], es: row[5] } };
+        return { s: row[2 + l], a: row[1], r: reference(row[0]), clarification: explanation(row.slice(4)) };
       }),
-      match: [0, 5].map(function (start) {
+      match: [0, 5, 10, 15].map(function (start, i) {
         return {
-          title: start ? (es ? "Borde, nube y redes móviles" : "Edge, cloud and mobile networks") : topics[0][language].title,
+          title: [
+            study[0].title[l],
+            spanish ? "Cúbits y computación en el borde" : "Qubits and edge computing",
+            spanish ? "5G e Internet de las cosas" : "5G and the Internet of Things",
+            spanish ? "IoT y otros conceptos de mesa" : "IoT and other exam concepts"
+          ][i],
           pairs: terms.slice(start, start + 5).map(function (row) {
-            return { l: row[es ? 2 : 1], rt: row[es ? 4 : 3], r: reference(row[0]) };
+            return { l: row[1 + l], rt: row[3 + l], r: reference(row[0]) };
           })
         };
       })
     };
   }
-  window.QUIZ_DATA.otros = practice("en");
-  window.QUIZ_ES.otros = practice("es");
+
+  window.MESA_TOPICS = study;
+  window.QUIZ_DATA.otros = bank(false);
+  window.QUIZ_ES.otros = bank(true);
 })();

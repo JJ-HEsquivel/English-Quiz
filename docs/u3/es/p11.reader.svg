@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="1697" viewBox="0 0 1200 1697" font-family="Arial, sans-serif"><rect width="1200" height="1697" fill="white"/><path d="M80 48H1120" stroke="#3f7693" stroke-width="4"/><text x="80" y="94" font-size="20" font-weight="normal" fill="#202534" textLength="430.98" lengthAdjust="spacingAndGlyphs">7. Las principales tareas de un agente de IA son</text>
+<path d="M80 120 h1040" stroke="#b8c5ce"/>
+<path d="M80 150 h1040" stroke="#b8c5ce"/>
+<text x="80" y="181" font-size="20" font-weight="normal" fill="#202534" textLength="316.00" lengthAdjust="spacingAndGlyphs">8. La inteligencia artificial débil es…</text>
+<path d="M80 207 h1040" stroke="#b8c5ce"/>
+<path d="M80 237 h1040" stroke="#b8c5ce"/>
+<text x="80" y="278" font-size="24" font-weight="bold" fill="#305f79" textLength="664.92" lengthAdjust="spacingAndGlyphs">PRÁCTICA 2. PREGUNTAS DE INTELIGENCIA ARTIFICIAL</text>
+<text x="80" y="319" font-size="20" font-weight="normal" fill="#202534" textLength="975.00" lengthAdjust="spacingAndGlyphs">1. ¿Cómo se llama la información que se envía desde los sensores de un robot a los controladores del robot?</text>
+<text x="80" y="350" font-size="20" font-weight="normal" fill="#202534" textLength="133.00" lengthAdjust="spacingAndGlyphs">a) temperatura</text>
+<text x="80" y="381" font-size="20" font-weight="normal" fill="#202534" textLength="89.00" lengthAdjust="spacingAndGlyphs">b) presión</text>
+<text x="80" y="412" font-size="20" font-weight="normal" fill="#202534" textLength="176.00" lengthAdjust="spacingAndGlyphs">c) retroalimentación</text>
+<text x="80" y="443" font-size="20" font-weight="normal" fill="#202534" textLength="71.00" lengthAdjust="spacingAndGlyphs">d) señal</text>
+<text x="80" y="483" font-size="20" font-weight="normal" fill="#202534" textLength="843.00" lengthAdjust="spacingAndGlyphs">2. ¿Cuál de los siguientes términos se refiere al movimiento de rotación del brazo de un robot?</text>
+<text x="80" y="514" font-size="20" font-weight="normal" fill="#202534" textLength="57.00" lengthAdjust="spacingAndGlyphs">a) giro</text>
+<text x="80" y="545" font-size="20" font-weight="normal" fill="#202534" textLength="50.00" lengthAdjust="spacingAndGlyphs">b) eje</text>
+<text x="80" y="576" font-size="20" font-weight="normal" fill="#202534" textLength="116.00" lengthAdjust="spacingAndGlyphs">c) retrógrado</text>
+<text x="80" y="607" font-size="20" font-weight="normal" fill="#202534" textLength="83.00" lengthAdjust="spacingAndGlyphs">d) alabeo</text>
+<text x="80" y="647" font-size="20" font-weight="normal" fill="#202534" textLength="886.00" lengthAdjust="spacingAndGlyphs">3. ¿Cuál de los siguientes términos NO corresponde a una de las cinco partes básicas de un robot?</text>
+<text x="80" y="678" font-size="20" font-weight="normal" fill="#202534" textLength="239.00" lengthAdjust="spacingAndGlyphs">a) herramientas periféricas</text>
+<text x="80" y="709" font-size="20" font-weight="normal" fill="#202534" textLength="170.00" lengthAdjust="spacingAndGlyphs">b) efectores finales</text>
+<text x="80" y="740" font-size="20" font-weight="normal" fill="#202534" textLength="123.00" lengthAdjust="spacingAndGlyphs">c) controlador</text>
+<text x="80" y="771" font-size="20" font-weight="normal" fill="#202534" textLength="152.00" lengthAdjust="spacingAndGlyphs">d) accionamiento</text>
+<text x="80" y="811" font-size="20" font-weight="normal" fill="#202534" textLength="1034.00" lengthAdjust="spacingAndGlyphs">4. Los programas de apoyo a la toma de decisiones están diseñados para ayudar a los gerentes a elaborar o tomar:</text>
+<text x="80" y="842" font-size="20" font-weight="normal" fill="#202534" textLength="289.00" lengthAdjust="spacingAndGlyphs">a) proyecciones presupuestarias</text>
+<text x="80" y="873" font-size="20" font-weight="normal" fill="#202534" textLength="236.00" lengthAdjust="spacingAndGlyphs">b) presentaciones visuales</text>
+<text x="80" y="904" font-size="20" font-weight="normal" fill="#202534" textLength="247.00" lengthAdjust="spacingAndGlyphs">c) decisiones empresariales</text>
+<text x="80" y="935" font-size="20" font-weight="normal" fill="#202534" textLength="258.00" lengthAdjust="spacingAndGlyphs">d) calendarios de vacaciones</text>
+<text x="80" y="975" font-size="20" font-weight="normal" fill="#202534" textLength="1029.98" lengthAdjust="spacingAndGlyphs">5. PROLOG es un lenguaje de programación de IA que resuelve problemas mediante una forma de lógica simbólica</text>
+<text x="80" y="1000" font-size="20" font-weight="normal" fill="#202534" textLength="995.00" lengthAdjust="spacingAndGlyphs">conocida como cálculo de predicados. Fue desarrollado en 1972 en la Universidad de Marsella por un equipo de</text>
+<text x="80" y="1025" font-size="20" font-weight="normal" fill="#202534" textLength="618.00" lengthAdjust="spacingAndGlyphs">especialistas. ¿Puedes nombrar a la persona que dirigió este equipo?</text>
+<text x="80" y="1056" font-size="20" font-weight="normal" fill="#202534" textLength="176.98" lengthAdjust="spacingAndGlyphs">a) Alain Colmerauer</text>
+<text x="80" y="1087" font-size="20" font-weight="normal" fill="#202534" textLength="151.00" lengthAdjust="spacingAndGlyphs">b) Nicklaus Wirth</text>
+<text x="80" y="1118" font-size="20" font-weight="normal" fill="#202534" textLength="168.00" lengthAdjust="spacingAndGlyphs">c) Seymour Papert</text>
+<text x="80" y="1149" font-size="20" font-weight="normal" fill="#202534" textLength="159.00" lengthAdjust="spacingAndGlyphs">d) John McCarthy</text>
+<text x="80" y="1189" font-size="20" font-weight="normal" fill="#202534" textLength="1017.00" lengthAdjust="spacingAndGlyphs">6. El número de articulaciones móviles de la base, el brazo y los efectores finales del robot determina __________</text>
+<text x="80" y="1220" font-size="20" font-weight="normal" fill="#202534" textLength="184.00" lengthAdjust="spacingAndGlyphs">a) grados de libertad</text>
+<text x="80" y="1251" font-size="20" font-weight="normal" fill="#202534" textLength="229.00" lengthAdjust="spacingAndGlyphs">b) capacidad de carga útil</text>
+<text x="80" y="1282" font-size="20" font-weight="normal" fill="#202534" textLength="179.00" lengthAdjust="spacingAndGlyphs">c) límites operativos</text>
+<text x="80" y="1313" font-size="20" font-weight="normal" fill="#202534" textLength="115.00" lengthAdjust="spacingAndGlyphs">d) flexibilidad</text>
+<text x="80" y="1353" font-size="20" font-weight="normal" fill="#202534" textLength="872.00" lengthAdjust="spacingAndGlyphs">7. ¿En cuál de los siguientes lugares sería MENOS probable encontrar robots en funcionamiento?</text>
+<text x="80" y="1384" font-size="20" font-weight="normal" fill="#202534" textLength="99.00" lengthAdjust="spacingAndGlyphs">a) almacén</text>
+<text x="80" y="1415" font-size="20" font-weight="normal" fill="#202534" textLength="75.00" lengthAdjust="spacingAndGlyphs">b) factor</text>
+<text x="80" y="1446" font-size="20" font-weight="normal" fill="#202534" textLength="112.00" lengthAdjust="spacingAndGlyphs">c) hospitales</text>
+<text x="80" y="1477" font-size="20" font-weight="normal" fill="#202534" textLength="205.00" lengthAdjust="spacingAndGlyphs">d) hogares particulares</text>
+<text x="80" y="1517" font-size="20" font-weight="normal" fill="#202534" textLength="983.00" lengthAdjust="spacingAndGlyphs">8. Para que una unidad robótica se considere un robot industrial funcional, ¿cuántos grados de libertad tendría</text>
+<text x="80" y="1542" font-size="20" font-weight="normal" fill="#202534" textLength="117.00" lengthAdjust="spacingAndGlyphs">normalmente</text><text x="1120" y="1660" font-size="19" fill="#305f79" text-anchor="end">11 / 12</text></svg>

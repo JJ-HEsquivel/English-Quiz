@@ -225,14 +225,15 @@
   var progress = {};
   try { progress = JSON.parse(localStorage.getItem(STORE_KEY) || "{}") || {}; } catch (e) { progress = {}; }
   // Keep results from earlier question banks separate from the new indices.
-  ["u5", "u6"].forEach(function (u) {
+  var updatedBanks = ["u3", "u5", "u6", "u7"];
+  updatedBanks.forEach(function (u) {
     if (progress[u] && !progress[u].version) {
       progress[u + "Legacy"] = progress[u];
       delete progress[u];
     }
   });
   function initProgress(u) {
-    if (!progress[u]) progress[u] = u === "u5" || u === "u6" ? { version: 2 } : {};
+    if (!progress[u]) progress[u] = updatedBanks.includes(u) ? { version: 2 } : {};
   }
   function save() { try { localStorage.setItem(STORE_KEY, JSON.stringify(progress)); } catch (e) { /* storage unavailable */ } }
 
@@ -1565,6 +1566,7 @@
         h("div", null,
           h("b", { text: ok ? T("correct") : T("notQuite") }),
           ok ? null : h("span", { text: T("correctAnswer") + correctText }),
+          q.clarification ? h("span", { class: "ref", text: q.clarification[lang] }) : null,
           h("span", { class: "ref", text: T("source") + (secEs || q.r[1]) + " — " + T("page") + " " + q.r[0] })));
     }
 
@@ -1582,6 +1584,8 @@
       h("div", { class: "q-head" },
         h("div", { class: "grow" },
           h("div", { class: "q-num", text: T("question") + " " + (idx + 1) + " " + T("of") + " " + list.length }),
+          q.real ? h("span", { class: "real-badge", text: T("realQ")(q.real) }) : null,
+          q.adapted ? h("span", { class: "real-badge", text: (lang === "es" ? "Adaptada de mesa " : "Adapted from exam ") + "#" + q.adapted }) : null,
           h("div", { class: "q-text", text: mainText }),
           lang === "es" ? h("div", { class: "q-orig" }, h("small", { text: T("showOriginal") }), original) : null),
         infoButton(unit, q.r, null, secEs)),
@@ -1926,6 +1930,7 @@
         if (lang === "es" && q.es) q = Object.assign({}, q, q.es);
         return item(id, h("div", null,
           h("p", { class: "xmc__q", text: q.q }),
+          graded && q.clarification ? h("p", { class: "xmc__note", text: q.clarification[lang] }) : null,
           q.note ? h("p", { class: "xmc__note", text: q.note }) : null,
           h("div", { class: "xmc__o" }, q.o.map(function (o, oi) {
             var cls = "xopt" + (a === oi ? " is-sel" : "") + (graded && oi === q.k ? " is-key" : "");
@@ -1999,7 +2004,7 @@
     app.replaceChildren(
       topbar({ back: mesa ? "#/" : "#/" + u, kicker: mesa ? "Inglés III · " + ex.date : T("unit") + " " + unit.number + " · " + uTitle(u), title: T(mesa ? "mesaTitle" : "exam"), home: true,
         right: h("span", { class: "score-pill", text: graded ? "✓ " + s.c + "/" + s.max : s.answered + "/" + s.total }) }),
-      h("main", { class: "wrap exam" + (!mesa && !ex.mcOnly && examOnlyReal ? " only-real" : ""), style: "--c:" + color },
+      h("main", { class: "wrap exam" + (!mesa && nReal && examOnlyReal ? " only-real" : ""), style: "--c:" + color },
         summary, p1, p2, p3, p4,
         h("div", { class: "xfoot" }, foot)));
   }

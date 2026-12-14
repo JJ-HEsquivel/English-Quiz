@@ -434,7 +434,7 @@
     var spanish = lang === "es";
     app.replaceChildren(
       topbar({ back: "#/", kicker: T("mesaTitle") + " · " + EXAMS.mesa.date,
-        title: spanish ? "Otros · Resumen" : "Other topics · Review" }),
+        title: spanish ? "Otros temas · Repaso" : "Other topics · Review" }),
       h("main", { class: "wrap exam", style: "--c:#168b92" },
         window.MESA_TOPICS.map(function (topic, i) {
           var copy = topic[lang];
@@ -471,8 +471,8 @@
       h("div", { class: "unit-card__num", text: "+" }),
       h("div", null,
         h("div", { class: "muted", text: lang === "es" ? "Resumen de mesa" : "Exam review" }),
-        h("h2", { text: lang === "es" ? "Otros" : "Other topics" })),
-      h("div", { class: "muted", text: "Quantum Computing · Edge Computing · 5G" }),
+        h("h2", { text: lang === "es" ? "Otros temas" : "Other topics" })),
+      h("div", { class: "muted", text: lang === "es" ? "Computación cuántica · Computación en el borde · 5G" : "Quantum Computing · Edge Computing · 5G" }),
       h("strong", { text: lang === "es" ? "3 temas · 8 preguntas →" : "3 topics · 8 questions →" })));
     app.replaceChildren(
       h("main", { class: "wrap" },

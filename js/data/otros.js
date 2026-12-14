@@ -1,4 +1,4 @@
-// Each clue pairs the exam number and English wording with a Spanish gloss.
+// Each clue pairs the exam number and English wording with its Spanish translation.
 window.MESA_TOPICS = [
   {
     en: {
@@ -9,15 +9,15 @@ window.MESA_TOPICS = [
     },
     es: {
       title: "Computación cuántica",
-      summary: "Un bit clásico almacena 0 o 1. Un cúbit es la unidad básica de información cuántica. Puede estar en una superposición de 0 y 1. Al medirlo en esa base, obtienes un solo resultado, 0 o 1.",
-      example: "Imagina un cúbit que interactúa con su entorno. Puede perder la coherencia necesaria para un cálculo. A esto se le llama decoherencia. La corrección de errores cuánticos utiliza varios cúbits físicos para proteger la información cuántica.",
-      note: "En la pregunta 13, «eliminates the tunnel effect» es una pista del examen. Eliminar el efecto túnel no es una característica que defina a una computadora cuántica."
+      summary: "Un bit clásico almacena un 0 o un 1. Un cúbit es la unidad básica de la información cuántica. Puede encontrarse en una superposición de los estados 0 y 1. Si lo mides en la base formada por esos dos estados, obtienes un único resultado: 0 o 1.",
+      example: "Imagina que un cúbit interactúa con lo que lo rodea. Esa interacción puede hacer que pierda la coherencia necesaria para efectuar un cálculo. A esa pérdida se le llama decoherencia. La corrección de errores cuánticos utiliza varios cúbits físicos para proteger la información cuántica.",
+      note: "En la pregunta 13 del examen, «elimina el efecto túnel» se usa como pista. Eliminar ese efecto, también llamado tunelamiento cuántico, no es una característica que defina a una computadora cuántica."
     },
     clues: [
       [7, "The basic unit of information in quantum computing", "Qubit", "La unidad básica de información en computación cuántica → cúbit"],
       [13, "It performs multiple simultaneous operations", "Quantum computer", "Realiza varias operaciones simultáneas → computadora cuántica"],
       [28, "Which technology uses qubits instead of traditional bits?", "Quantum Computing", "¿Qué tecnología usa cúbits en lugar de bits tradicionales? → Computación cuántica"],
-      [40, "The main challenge facing quantum computing", "Decoherence and error correction", "El principal desafío de la computación cuántica → decoherencia y corrección de errores"]
+      [40, "The main challenge facing quantum computing", "Decoherence and error correction", "El principal desafío al que se enfrenta la computación cuántica → Decoherencia y corrección de errores"]
     ]
   },
   {
@@ -28,12 +28,12 @@ window.MESA_TOPICS = [
     },
     es: {
       title: "Computación en el borde",
-      summary: "La computación en el borde procesa los datos cerca de su origen, en el propio dispositivo o en un servidor cercano. En la computación en la nube, el dispositivo puede enviar los datos a un centro de datos remoto para procesarlos.",
-      example: "Una cámara detecta movimiento localmente y envía una alerta a la nube. La cámara realiza el análisis en el borde. Enviar solo la alerta puede ahorrar ancho de banda y reducir la demora antes de recibir una respuesta."
+      summary: "La computación en el borde procesa los datos cerca de la fuente que los genera, en el propio dispositivo o en un servidor cercano. En la computación en la nube, el dispositivo puede enviar los datos a un centro de datos remoto para que se procesen allí.",
+      example: "Una cámara detecta movimiento en el propio dispositivo y envía una alerta a la nube. En este caso, la cámara hace el análisis en el borde de la red. Enviar solo la alerta puede ahorrar ancho de banda y reducir el tiempo de espera hasta recibir una respuesta."
     },
     clues: [
-      [8, "The computational processing of sensor data close to its source", "Edge Computing", "Procesamiento de datos de sensores cerca de su origen → computación en el borde"],
-      [36, "Edge computing differs from cloud computing because", "It processes data closer to the data source", "La computación en el borde se diferencia de la nube porque procesa los datos más cerca de su origen."]
+      [8, "The computational processing of sensor data close to its source", "Edge Computing", "Procesamiento informático de los datos de sensores cerca de la fuente que los genera → Computación en el borde"],
+      [36, "Edge computing differs from cloud computing because", "It processes data closer to the data source", "La computación en el borde se diferencia de la computación en la nube porque… → Procesa los datos más cerca de la fuente que los genera"]
     ]
   },
   {
@@ -44,12 +44,12 @@ window.MESA_TOPICS = [
     },
     es: {
       title: "Redes móviles 5G",
-      summary: "5G es la quinta generación de tecnología de redes móviles. Es inalámbrica y puede ofrecer menor latencia que 4G. La latencia es la demora antes de recibir una respuesta. El ancho de banda es la cantidad de datos que una conexión puede transportar por segundo.",
-      example: "En una videollamada, una menor latencia significa menos demora entre hablar y ser escuchado. Recuerda que aquí «lower» significa menos demora, no menos velocidad."
+      summary: "El 5G es la quinta generación de la tecnología de redes móviles. Es una tecnología inalámbrica que puede ofrecer una latencia menor que la del 4G. La latencia es el tiempo que transcurre hasta recibir una respuesta. El ancho de banda es la cantidad de datos que una conexión puede transmitir por segundo.",
+      example: "En una videollamada, una latencia menor significa que pasa menos tiempo entre el momento en que hablas y el momento en que la otra persona te oye. En este contexto, «lower» significa que el retraso es menor, sin que eso indique una reducción de la velocidad."
     },
     clues: [
       [11, "Wireless network technology that changes the way that people live and work", "5G", "Tecnología de red inalámbrica que cambia la forma en que las personas viven y trabajan → 5G"],
-      [35, "Which statement about 5G technology is TRUE?", "It offers lower latency than 4G", "¿Qué afirmación sobre la tecnología 5G es verdadera? → Ofrece menor latencia que 4G."]
+      [35, "Which statement about 5G technology is TRUE?", "It offers lower latency than 4G", "¿Cuál de las siguientes afirmaciones sobre la tecnología 5G es VERDADERA? → Ofrece una latencia menor que la del 4G"]
     ]
   }
 ];

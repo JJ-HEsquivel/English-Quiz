@@ -632,6 +632,11 @@ a { color: inherit; }
 .study-topic ul { list-style: disc; }
 .study-topic ol { list-style: decimal; }
 .study-exams { background: var(--surface-2); border-left: 4px solid var(--c); border-radius: 10px; padding: 15px; margin: 22px 0 12px; }
-.study-exams div { margin-top: 12px; }
-.study-exams strong { font-size: 14px; color: var(--ink-2); }
+.study-question { border-top: 1px solid var(--line); padding: 12px 0; }
+.study-question summary { cursor: pointer; line-height: 1.5; }
+.study-question summary strong { font-size: 14px; color: var(--ink-2); }
+.study-question summary span { display: block; margin-top: 3px; }
+.study-question summary .exam-reconstructed { display: inline; }
+.study-question h4 { margin: 14px 0 5px; }
+.study-question li + li { margin-top: 8px; }
 .study-exams p { margin: 3px 0 0; line-height: 1.5; }

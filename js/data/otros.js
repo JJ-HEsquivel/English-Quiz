@@ -12,9 +12,9 @@
         {"title": ["Reading vocabulary", "Vocabulario de la lectura"], "points": [["Revolutionary — transformative", "Revolutionary — transformador"], ["Immense — very great", "Immense — enorme"], ["Sensitive — easily affected", "Sensitive — que se ve afectado con facilidad"], ["Mitigate — reduce", "Mitigate — reducir"], ["Promising — showing potential", "Promising — prometedor, que muestra potencial"]]}
       ],
       exams: [
-        [1,"7, 13, 28, 40","Qubit is the unit; quantum computing is the technology. Decoherence and error correction are the challenges in Q40. Q13 expects quantum computer from the word bank, but eliminating tunneling is not its defining property.","El cúbit es la unidad y la computación cuántica es la tecnología. La decoherencia y la corrección de errores son los desafíos de la pregunta 40. En la 13, el banco espera quantum computer, pero eliminar el efecto túnel no es una propiedad que la defina."],
-        [2,"12, 25","Choose quantum mechanics applied to computation in Q12 and quantum computers in Q25. The clue is the way information is processed, rather than physical size or general speed.","Elige la mecánica cuántica aplicada a la computación en la 12 y computadoras cuánticas en la 25. La pista es la forma de procesar información, y no el tamaño físico ni la velocidad general."],
-        [2,"41–60","In the reading, paragraph 1 explains qubits, superposition and entanglement; paragraph 2 explains decoherence; paragraph 3 covers hardware and error correction; paragraphs 4 and 5 cover materials and drug discovery.","En la lectura, el párrafo 1 explica los cúbits, la superposición y el entrelazamiento. El 2 explica la decoherencia. El 3 aborda el hardware y la corrección de errores. Los párrafos 4 y 5 tratan los materiales y el descubrimiento de fármacos."]
+        [1, [7, 13, 28, 40]],
+        [2, [12, 25]],
+        [2, [41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60]]
       ],
       source: ["IBM Quantum Learning","https://quantum.cloud.ibm.com/learning/en/courses/quantum-business-foundations/quantum-computing-fundamentals"]
     },
@@ -25,8 +25,8 @@
         {"title": ["Immediate decisions and later analysis", "Decisiones inmediatas y análisis posterior"], "points": [["A car’s speed readings can require an immediate decision, so processing them locally makes sense.", "Las lecturas de velocidad de un automóvil pueden exigir una decisión inmediata, por lo que tiene sentido procesarlas localmente."], ["Average temperature over several hours can be stored for later analysis.", "La temperatura media de varias horas puede almacenarse para analizarla después."], ["The exam contrast is the urgency of the decision and where processing happens.", "El contraste del examen está en la urgencia de la decisión y el lugar del procesamiento."]]}
       ],
       exams: [
-        [1,"8, 36","The recurring clue is processing sensor data close to its source. Being more expensive, using more bandwidth or being slower does not define edge computing.","La pista que se repite es procesar los datos de sensores cerca de su fuente. El costo, el mayor uso de ancho de banda y la lentitud no definen la computación en el borde."],
-        [2,"20","Choose the option about car data with short-term implications. The long-term temperature average is the contrasting distractor.","Elige la opción sobre datos del automóvil con consecuencias a corto plazo. El promedio de temperatura a largo plazo es la alternativa que establece el contraste."]
+        [1, [8, 36]],
+        [2, [20]]
       ],
       source: ["NIST SP 800-82 Rev. 3 · Edge computing, p. 27","https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-82r3.pdf#page=44"]
     },
@@ -38,8 +38,8 @@
         {"title": ["IMT-2020 use cases", "Casos de uso de IMT-2020"], "points": [["eMBB — Enhanced mobile broadband.", "eMBB — Banda ancha móvil mejorada."], ["URLLC — Ultra-reliable and low-latency communications, such as a time-critical industrial control message.", "URLLC — Comunicaciones ultrafiables y de baja latencia, como un mensaje de control industrial con un plazo crítico."], ["mMTC — Massive machine-type communications, such as connecting many low-data-rate sensors.", "mMTC — Comunicaciones masivas de tipo máquina, como la conexión de muchos sensores con bajas tasas de transferencia."], ["Actual coverage and performance depend on the deployment.", "La cobertura y el rendimiento reales dependen del despliegue."]]}
       ],
       exams: [
-        [1,"11, 35","Wireless mobile network generation points to 5G. Lower latency than 4G is the expected comparison. An automatic upgrade of every 4G device and a lower price are not defining conditions.","La pista de una generación de redes móviles inalámbricas apunta a 5G. Una latencia menor que la del 4G es la comparación esperada. La actualización automática de todo dispositivo 4G y un precio menor no son condiciones que definan al 5G."],
-        [2,"22, 40","The crowded-area clue points to 5G in the word bank. It does not guarantee uninterrupted service. The statement about connecting massive IoT refers to mMTC.","La pista sobre los lugares concurridos apunta a 5G en el banco de palabras. No garantiza un servicio sin interrupciones. El enunciado sobre conectar el IoT masivo se refiere a mMTC."]
+        [1, [11, 35]],
+        [2, [22, 40]]
       ],
       source: ["ITU-T Y.3106 · IMT-2020 use cases","https://www.itu.int/epublications/publication/itu-t-y-3106-2019-04-quality-of-service-functional-requirements-for-the-imt-2020-network"]
     },
@@ -50,8 +50,8 @@
         {"title": ["Four steps in an irrigation system", "Cuatro pasos en un sistema de riego"], "points": [["Collect — A sensor measures soil moisture.", "Recopilar (collect) — Un sensor mide la humedad del suelo."], ["Communicate — The network sends the readings.", "Comunicar (communicate) — La red envía las lecturas."], ["Analyze — A program checks whether the soil is dry.", "Analizar (analyze) — Un programa comprueba si el suelo está seco."], ["Act — A controller opens a valve.", "Actuar (act) — Un controlador abre una válvula."]], "ordered": true}
       ],
       exams: [
-        [1,"12, 29","A network of physical objects points to IoT. The full term is Internet of Things.","Una red de objetos físicos apunta a IoT. El término completo es Internet of Things, «Internet de las cosas»."],
-        [2,"18, 21, 26, 38","Q18 expects collect → communicate → analyze → act. The clues about connected devices exchanging information over the internet point to IoT; the word bank in Q26 completes the definition with collective network.","La pregunta 18 espera recopilar → comunicar → analizar → actuar. Las pistas sobre dispositivos conectados que intercambian información por Internet apuntan a IoT. En la 26, el banco completa la definición con collective network, «red colectiva»."]
+        [1, [12, 29]],
+        [2, [18, 21, 26, 38]]
       ],
       source: ["NIST SP 800-183 · Networks of ‘Things’","https://csrc.nist.gov/pubs/sp/800/183/final"]
     },
@@ -63,7 +63,7 @@
         {"title": ["Signals and the words “across” and “along”", "Señales y uso de «across» y «along»"], "points": [["An analogue signal varies continuously.", "Una señal analógica varía de forma continua."], ["Across can describe a transmission across a network or link, while along can describe a signal traveling along a cable.", "Across puede describir una transmisión a través de una red o enlace, mientras que along puede describir una señal que viaja a lo largo de un cable."], ["Both prepositions can be natural in the exam sentence, depending on how the route is described.", "Ambas preposiciones pueden resultar naturales en la oración del examen, según cómo se describa el trayecto."]]}
       ],
       exams: [
-        [2,"11, 31–35","Q11 expects the option about connecting two LANs. In Q31–35, identify layer, packets and analogue first: physical layer, the data it carries, and an analogue signal on the telephone line. Then choose the prepositions by reading the whole sentence.","La 11 espera la opción sobre conectar dos LAN. En las preguntas 31–35, identifica primero layer, packets y analogue: la capa física, los datos que transporta y una señal analógica en la línea telefónica. Luego elige las preposiciones leyendo la oración completa."]
+        [2, [11, 31, 32, 33, 34, 35]]
       ],
       source: ["Cisco · Bridging and switching","https://www.cisco.com/E-Learning/bulk/guest/celc/fwl/ch11/11_2_4/content.html"]
     },
@@ -73,7 +73,7 @@
         {"title": null, "points": [["Nanotechnology deals with understanding and controlling matter at roughly 1 to 100 nanometers.", "La nanotecnología estudia y controla la materia en escalas de aproximadamente 1 a 100 nanómetros."], ["A nanometer is one billionth of a meter, while a micrometer is one millionth of a meter.", "Un nanómetro es una milmillonésima de metro y un micrómetro es una millonésima de metro."], ["A micrometer equals 1,000 nanometers.", "Un micrómetro equivale a 1.000 nanómetros."], ["Microtechnology generally concerns micrometer-scale structures and devices.", "La microtecnología, en general, se ocupa de estructuras y dispositivos a escala micrométrica."]]}
       ],
       exams: [
-        [2,"6","Microscopic covers a broad range of sizes. It is not enough to choose unambiguously between microtechnology and nanotechnology. A range near 1–100 nm is the more precise clue for nanotechnology. Q6 remains unscored.","Microscópico abarca un rango amplio de tamaños. No basta para elegir con certeza entre microtecnología y nanotecnología. Un intervalo cercano a 1–100 nm es la pista más precisa para nanotecnología. La pregunta 6 queda sin puntaje."]
+        [2, [6]]
       ],
       source: ["National Nanotechnology Coordination Office · About nanotechnology","https://www.nano.gov/about-nanotechnology/"]
     },
@@ -83,7 +83,7 @@
         {"title": null, "points": [["A computing trend is a direction in which technology or its use is changing.", "Una tendencia informática es una dirección en la que cambia la tecnología o su uso."], ["Hardware trends concern devices and components.", "Las tendencias de hardware se relacionan con dispositivos y componentes."], ["Software trends concern programs and platforms.", "Las de software se relacionan con programas y plataformas."], ["A trend can involve both: edge computing can rely on local processors and on software that moves some analysis closer to the data source.", "Una tendencia puede incluir ambos: la computación en el borde puede depender de procesadores locales y de software que traslada parte del análisis a un lugar más cercano a la fuente de datos."]]}
       ],
       exams: [
-        [2,"39","The statement says frequently involve hardware and innovation, not always. The exam treats this broad statement as true. It describes a possible feature of trends rather than a formal definition.","El enunciado dice que las tendencias suelen involucrar hardware e innovación, no que siempre lo hagan. El examen considera verdadera esa afirmación general. Describe un posible rasgo de las tendencias y no una definición formal."]
+        [2, [39]]
       ]
     }
   ];

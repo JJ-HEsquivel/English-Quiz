@@ -537,14 +537,14 @@
           h("h1", { text: T("appTitle") }),
           h("p", { text: T("hero") })),
         h("section", { class: "units" }, cards),
-        EXAMS.mesa ? h("section", { class: "docs-sec" }, examCard("mesa")) : null,
+        EXAMS.mesa ? h("section", { class: "docs-sec" }, examCard("mesa"), mesaPracticeLink(1)) : null,
         window.MESA2 ? h("section", { class: "docs-sec" },
           h("a", { class: "level-card exam-card", href: "#/mesa2/exam", style: "--c:" + MESA_COLOR },
             h("div", { class: "level-card__icon", html: ICONS.exam }),
             h("div", { class: "level-card__body" },
               h("small", { text: "Inglés III · " + window.MESA2.date + " · 60" }),
               h("h3", { text: lang === "es" ? "Examen de mesa 2" : "Mesa exam 2" })),
-            h("span", { class: "chev", html: ICONS.chev }))) : null,
+            h("span", { class: "chev", html: ICONS.chev })), mesaPracticeLink(2)) : null,
         h("p", { class: "foot" },
           T("saved"),
           h("button", { class: "linkbtn", type: "button", text: T("resetAll"), onclick: function () {
@@ -569,7 +569,28 @@
   }
 
   function levelHeading(u) {
-    return u === "otros" ? uTitle(u) : T("unit") + " " + DATA[u].number;
+    return u === "otros" || u.startsWith("mesa-practice-") ? uTitle(u) : T("unit") + " " + DATA[u].number;
+  }
+
+  function mesaPracticeLink(exam) {
+    var unit = "mesa-practice-" + exam;
+    return h("a", { class: "level-card", href: "#/" + unit, style: "--c:" + DATA[unit].color },
+      h("div", { class: "level-card__icon", html: ICONS.match }),
+      h("div", { class: "level-card__body" },
+        h("h3", { text: uTitle(unit) }),
+        h("div", { class: "muted", text: lang === "es" ? "60 ejercicios · 20 por cada tipo" : "60 exercises · 20 per type" })),
+      h("span", { class: "chev", html: ICONS.chev }));
+  }
+
+  function viewMesaPractice(u) {
+    var second = u === "mesa-practice-2";
+    app.replaceChildren(
+      topbar({ back: "#/", title: uTitle(u) }),
+      h("main", { class: "wrap" },
+        h("section", { class: "levels" }, levelCards(u)),
+        h("div", { class: "doc-actions" },
+          h("a", { class: "btn btn--block", href: second ? "#/mesa2/exam" : "#/mesa/exam",
+            text: lang === "es" ? "Abre el examen original" : "Open the original exam" }))));
   }
 
   function viewUnit(u) {
@@ -2082,7 +2103,8 @@
         right: h("span", { class: "score-pill", text: graded ? "✓ " + s.c + "/" + s.max : s.answered + "/" + s.total }) }),
       h("main", { class: "wrap exam" + (!mesa && nReal && examOnlyReal ? " only-real" : ""), style: "--c:" + color },
         summary, p1, p2, p3, p4,
-        h("div", { class: "xfoot" }, foot)));
+        h("div", { class: "xfoot" }, foot),
+        mesa ? mesaPracticeLink(1) : null));
   }
 
 
@@ -2225,7 +2247,7 @@
     app.replaceChildren(topbar({ back: "#/", kicker: "Inglés III · " + ex.date, title: title, home: true,
       right: h("span", { class: "score-pill", text: score }) }),
       h("main", { class: "wrap exam", style: "--c:" + MESA_COLOR },
-        summary, first, second, third, fourth, fifth, h("div", { class: "xfoot" }, action)));
+        summary, first, second, third, fourth, fifth, h("div", { class: "xfoot" }, action), mesaPracticeLink(2)));
   }
 
   /* ---------- Toast ---------- */
@@ -2263,6 +2285,7 @@
     if (u === "mesa" && key === "exam" && EXAMS.mesa) viewExam(u);
     else if (u === "mesa2" && key === "exam" && window.MESA2) viewMesa2();
     else if (u === "otros" && !LEVELS.some(function (L) { return L.key === key; })) viewOtherTopics();
+    else if (DATA[u] && u.startsWith("mesa-practice-") && !LEVELS.some(function (L) { return L.key === key; })) viewMesaPractice(u);
     else if (!u || !DATA[u]) viewHome();
     else if (key === "doc" && DOCS[u]) viewDoc(u, n === "es" ? "es" : "en");
     else if ((key === "read" || key === "sync") && DOCS[u]) viewReader(u, parseInt(n, 10) || 1, parts[3], key === "sync");

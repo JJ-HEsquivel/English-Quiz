@@ -615,3 +615,23 @@ a { color: inherit; }
 /* "only real exam questions" filter */
 .only-real .xsec:not(.has-real), .only-real .xfill:not(.has-real), .only-real .xq:not(.is-real) { display: none; }
 
+
+/* Other topics study guide */
+.study-index { display: grid; gap: 5px; }
+.study-index h2 { font-size: 19px; margin-bottom: 6px; }
+.study-index button { font: inherit; text-align: left; background: var(--surface-2); color: var(--ink); padding: 10px 14px; border: 0; border-radius: 9px; cursor: pointer; }
+.study-index button:hover { color: var(--accent); }
+.study-topic h2 { scroll-margin-top: 100px; font-size: clamp(21px, 4vw, 26px); line-height: 1.25; border-bottom: 1px solid var(--line); padding-bottom: 14px; }
+.study-topic h2 small { display: block; text-transform: uppercase; font-size: 13px; letter-spacing: .08em; margin-bottom: 6px; }
+.study-topic h2 small, .study-topic h3 span, .study-topic li::marker { color: var(--accent); font-weight: 700; }
+.study-topic h3 { font-size: 18px; line-height: 1.35; }
+.study-topic h3 span { margin-right: 10px; }
+.study-topic section { margin-top: 20px; }
+.study-topic ul, .study-topic ol { padding-left: 24px; margin: 8px 0 0; }
+.study-topic li { display: list-item; padding-left: 4px; margin: 6px 0; line-height: 1.55; }
+.study-topic ul { list-style: disc; }
+.study-topic ol { list-style: decimal; }
+.study-exams { background: var(--surface-2); border-left: 4px solid var(--c); border-radius: 10px; padding: 15px; margin: 22px 0 12px; }
+.study-exams div { margin-top: 12px; }
+.study-exams strong { font-size: 14px; color: var(--ink-2); }
+.study-exams p { margin: 3px 0 0; line-height: 1.5; }

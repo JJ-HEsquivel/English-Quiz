@@ -440,17 +440,36 @@
       topbar({ back: "#/", kicker: spanish ? "Exámenes de mesa 1 y 2" : "Mesa exams 1 and 2",
         title: spanish ? "Otros temas · Guía de estudio" : "Other topics · Study guide" }),
       h("main", { class: "wrap exam", style: "--c:#168b92" },
-        window.MESA_TOPICS.map(function (topic) {
-          return h("article", { class: "card" },
-            h("h2", { class: "q-text", text: topic.title[l] }),
-            topic.lessons.map(function (pair) { return h("p", { text: pair[l] }); }),
-            h("h3", { class: "xsub", text: spanish ? "Cómo aparece en el examen" : "How it appears on the exam" }),
-            topic.exams.map(function (row) {
-              return h("div", { class: "xq" },
-                h("div", { class: "xq__body" },
-                  h("strong", { class: "q-num", text: (spanish ? "Mesa " : "Exam ") + row[0] + " · " + (spanish ? "Preguntas " : "Questions ") + row[1] }),
-                  h("p", { text: row[2 + l] })));
+        h("nav", { class: "card study-index", "aria-label": spanish ? "Índice" : "Contents" },
+          h("h2", { text: spanish ? "Índice de temas" : "Contents" }),
+          window.MESA_TOPICS.map(function (topic, i) {
+            return h("button", { type: "button", text: (i + 1) + ". " + topic.title[l], onclick: function () {
+              var heading = document.getElementById("study-" + i);
+              heading.focus({ preventScroll: true });
+              heading.scrollIntoView({ block: "start" });
+            } });
+          })),
+        window.MESA_TOPICS.map(function (topic, i) {
+          return h("article", { class: "card study-topic" },
+            h("h2", { id: "study-" + i, tabindex: "-1" },
+              h("small", { text: (spanish ? "Tema " : "Topic ") + (i + 1) }), topic.title[l]),
+            topic.lessons.map(function (lesson, j) {
+              return h("section", null,
+                lesson.title ? h("h3", null, h("span", { text: (i + 1) + "." + (j + 1) }), lesson.title[l]) : null,
+                h(lesson.ordered ? "ol" : "ul", null, lesson.points.map(function (point) {
+                  var parts = point[l].split(" — ");
+                  return h("li", null, parts.length === 1 ? point[l] : [h("strong", { text: parts[0] }), " — " + parts.slice(1).join(" — ")]);
+                })));
             }),
+            h("aside", { class: "study-exams" },
+              h("h3", { text: spanish ? "Cómo aparece en el examen" : "How it appears on the exam" }),
+              topic.exams.map(function (row) {
+                var single = /^\d+$/.test(row[1]);
+                var label = spanish ? (single ? "Pregunta " : "Preguntas ") : (single ? "Question " : "Questions ");
+                return h("div", null,
+                  h("strong", { text: (spanish ? "Mesa " : "Exam ") + row[0] + " · " + label + row[1] }),
+                  h("p", { text: row[2 + l] }));
+              })),
             topic.source ? h("p", { class: "mesa-source" }, h("a", { href: topic.source[1], text: topic.source[0] })) : null);
         }),
         h("section", { class: "docs-sec" },
